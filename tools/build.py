@@ -71,7 +71,7 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/logo-
 {a("maagalim/","המעגלים","m")}{a("nosim/","נושאים","n")}{a("kalafim/","הקלפים","k")}<a href="{up}#apropos">עליי</a><a href="{up}#faq">שאלות</a><a class="btn" href="{WA_JOIN}" rel="noopener">הצטרפות</a>
 </nav></header>
 <main id="main">
-<svg class="sentier" aria-hidden="true" focusable="false" viewBox="0 0 100 1000" preserveAspectRatio="none"><path class="sentier-trace" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/></svg>
+<svg class="sentier" aria-hidden="true" focusable="false" viewBox="0 0 100 1000" preserveAspectRatio="none"><path class="sentier-ghost" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/><path class="sentier-trace" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/></svg>
 {body}
 </main>
 <footer class="pied">
@@ -91,7 +91,17 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/logo-
 PH = {"cercle-large":(1500,642,"אנשים יושבים במעגל סביב אש בשעת שקיעה, בין עצים וגבעות"),
       "cercle-detail":(1000,526,"אנשים יושבים זה לצד זה במעגל וקשובים זה לזה"),
       "ciel-arbres":(1500,388,"שמיים בשקיעה וענפי עצים חשופים מעל מקום המפגש"),
-      "feu":(816,684,"מדורה על החוף בלילה, ובה צללית של אנשים יושבים סביבה")}
+      "feu":(816,684,"מדורה על החוף בלילה, ובה צללית של אנשים יושבים סביבה"),
+      "etoiles":(1200,540,"שמיים זרועי כוכבים בלילה מעל החוף"),
+      "silhouettes":(744,432,"צללים של אנשים יושבים יחד סביב אש בלילה")}
+PHX = json.loads((ROOT/"data/photos.json").read_text(encoding="utf-8")).get("extra", []) if (ROOT/"data/photos.json").exists() else []
+def extra_ph(page, pre=""):
+    out = ""
+    for e in PHX:
+        if page in e.get("pages", []) and (ROOT/f"img/ph-{e['key']}.jpg").exists():
+            leg = "נוצרה בבינה מלאכותית" if e.get("ai") else "תמונה להמחשה"
+            out += f'<div class="wrap band" style="padding-block:16px"><figure class="ph ph-band"><img src="{pre}img/ph-{e["key"]}.jpg" alt="{E(e["alt"])}" loading="lazy" width="{e.get("w",1500)}" height="{e.get("h",640)}"><span class="legende">{leg}</span></figure></div>\n'
+    return out
 def ph(key, pre="", cls="", lazy=True):
     w,h,alt = PH[key]
     return (f'<figure class="ph {cls}"><img src="{pre}img/ph-{key}.jpg" width="{w}" height="{h}" alt="{alt}"'
@@ -180,7 +190,7 @@ home = f'''
 <section id="faq" class="wrap narrow rev"><h2>שאלות נפוצות</h2>{faq_html(fa)}</section>
 
 <div class="wrap band">{ph("ciel-arbres","","ph-band")}</div>
-
+{extra_ph("home")}
 <section id="contact" class="wrap cta-band rev"><h2>הצטרפות</h2>
  <p>שלחו לי הודעה עם השם והמעגל שמעניין אתכם, ואחזור אליכם עם התאריך הקרוב. אני לא שולח שום דבר אחר.</p>{cta("אני רוצה להצטרף", WA_JOIN)}</section>
 '''
@@ -205,6 +215,8 @@ mg = f'''
  <div class="panel"><h3>מעגל פתוח</h3><p>ערב של דיבור והקשבה, לכל מי שרוצה להיות חלק.</p></div>
  <div class="panel"><h3>סדנאות</h3><p>מפגש ממוקד סביב נושא אחד, עם תרגילים מהמסורת של מעגל ההקשבה.</p></div>
  <div class="panel"><h3>ליווי אישי</h3><p>שיחה אחד על אחד, בקצב שלך.</p></div></div>
+{extra_ph("maagalim","../")}
+ <div style="margin-top:30px">{ph("silhouettes","../","ph-band")}</div>
  <p style="margin-top:26px">רוצים להבין מה קורה במעגל? <a href="../nosim/">קראו על הקשבה, הד ודיבור</a>, או <a href="../kalafim/">נסו כמה קלפים</a>.</p></section>
 '''
 page("maagalim/index.html", "מעגלי הקשבה בקדימה-צורן והשרון | מעגל גברים | לב מדבר",
@@ -218,6 +230,7 @@ hub = f'''<section class="wrap narrow"><p class="crumbs"><a href="../">לב מד
  <p class="lead">חמישה רעיונות קצרים שמלווים את המעגלים שלנו בשרון ובעמק חפר. קריאה של דקה או שתיים, ואפשר לנסות כבר היום.</p>
  {ph("feu","../","ph-band ph-short",False)}
  <ul class="links" style="margin-top:28px">{hub_links}</ul>
+{extra_ph("nosim","../")}
  <p style="margin-top:28px">רוצים לחוות את זה? <a href="../maagalim/">המעגלים הקרובים</a> · <a href="../kalafim/">הקלפים</a></p></section>'''
 page("nosim/index.html","נושאי מעגל הקשבה: דיבור והקשבה מהלב | לב מדבר",
      "חמישה נושאים קצרים ממעגל ההקשבה: הקשבה, דיבור ספונטני, הד בלי עצות, טקסי יומיום וטקסי מעבר. מעגלים בשרון ובעמק חפר.",
@@ -241,6 +254,7 @@ data = json.dumps(CARTES, ensure_ascii=False).replace("</","<\\/")
 kal = f'''<section class="wrap narrow"><p class="crumbs"><a href="../">לב מדבר</a> › הקלפים</p>
  <h1>קלפי מעגל הקשבה: לנסות בחינם, ולהזמין את החפיסה</h1>
  <p class="lead">יש חפיסת קלפים פיזית לשאלות ולהזמנות במעגל. כאן אפשר לנסות כמה מהקלפים, לבד או עם מישהו, ואם זה מדבר אליכם, להזמין את החפיסה בוואטסאפ.</p></section>
+<div class="wrap band" style="padding-top:0;padding-bottom:20px">{ph("etoiles","../","ph-band ph-short",False)}</div>
 <section class="wrap" style="padding-top:0;text-align:center">
  <fieldset style="border:0;padding:0;margin:0"><legend class="sr">בחירת סוג הקלפים</legend>
  <div class="modes"><input type="radio" name="mode" id="m1" value="solo" checked><label for="m1">לבד: לב</label><input type="radio" name="mode" id="m2" value="group"><label for="m2">שניים או קבוצה: לב והד</label></div></fieldset>
@@ -260,6 +274,7 @@ kal = f'''<section class="wrap narrow"><p class="crumbs"><a href="../">לב מד
  <p>אפשר לשחק גם לבד: קלף אחד, כמה נשימות, ומחברת. החפיסה הפיזית כוללת קלפים נוספים, כולל קלפי פתיחה, צ׳ק-אין וסיום, והסבר קצר איך משחקים. {('מחיר החפיסה: '+S['jeu']['prix']+'. ההזמנה בהודעה בוואטסאפ, ואחזור אליכם עם דרך המסירה.') if S['jeu']['prix'] else 'את המחיר ודרך המסירה אשלח בהודעה.'}</p>
  <div class="actions">{cta("להזמין את החפיסה בוואטסאפ", WA_DECK)}{cta("על המעגלים", "../maagalim/", "ghost")}</div></div>
  {ph("cercle-detail","../","ph-arch")}</div></div></section>
+{extra_ph("kalafim","../")}
 <script type="application/json" id="cartes-data">{data}</script>
 '''
 prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי מעגל הקשבה","description":"חפיסת קלפים עם שאלות והזמנות לדבר מהלב ולהקשיב מהלב, ללוות מעגל הקשבה או התבוננות אישית.","image":BASE+"/img/dos-carte.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}

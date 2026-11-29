@@ -14,7 +14,7 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   pg.on('console',m=>{if(m.type()==='error')errs.push(`${name} console: ${m.text()}`)}); pg.on('pageerror',e=>errs.push(`${name} js: ${e.message}`));
   for (const u of pages) {
     await pg.goto(base+u,{waitUntil:'load'});
-    await pg.evaluate(()=>{document.querySelectorAll('.rev,.st').forEach(e=>e.classList.add('on'));document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')});
+    await pg.evaluate(()=>{document.querySelectorAll('.rev,.st,.ph-rv').forEach(e=>e.classList.add('on'));document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')});
     await pg.waitForLoadState('networkidle');
     const r = await pg.evaluate(()=>({dir:getComputedStyle(document.body).direction,over:document.documentElement.scrollWidth-innerWidth,
       broken:[...document.images].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src.split('/').pop())}));
@@ -38,6 +38,8 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   }
   // animations perceptibles : le sentier se dessine, les photos bougent, le trait des titres apparaît
   await pg.goto(base+'/'); await pg.waitForTimeout(300);
+  await pg.evaluate(()=>document.querySelector('.ph').scrollIntoView({block:'center'})); await pg.waitForTimeout(700);
+  const revealed=await pg.evaluate(()=>document.querySelectorAll('.ph-rv.on').length); if(revealed<1)errs.push(`${name}: les photos ne se dévoilent pas au défilement`);
   const off0=await pg.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.sentier-trace')).strokeDashoffset));
   await pg.evaluate(()=>scrollTo(0,document.body.scrollHeight*0.5)); await pg.waitForTimeout(900);
   const info=await pg.evaluate(()=>({off:parseFloat(getComputedStyle(document.querySelector('.sentier-trace')).strokeDashoffset),
@@ -47,7 +49,11 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
     h2:getComputedStyle(document.querySelector('.rev.on h2'),'::after').transform}));
   if(!(info.off<off0-0.05))errs.push(`${name}: sentier ne se dessine pas (${off0} -> ${info.off})`);
   if(info.sw<2)errs.push(`${name}: sentier trop fin (${info.sw})`); if(info.ph<3)errs.push(`${name}: moins de 3 photos sur l'accueil`);
-  if(!info.moved)errs.push(`${name}: photos immobiles`); if(info.h2==='matrix(0, 0, 1, 0, 0, 0)'||info.h2==='none'&&false)errs.push(`${name}: trait de titre non tracé`);
+  if(!info.moved)errs.push(`${name}: photos immobiles`);
+  const sc=await pg.evaluate(()=>({jal:document.querySelectorAll('.jalon').length,on:document.querySelectorAll('.jalon.on').length,cur:document.querySelectorAll('.jalon.cur').length,curh:document.querySelectorAll('.cur-h').length,bar:getComputedStyle(document.documentElement).getPropertyValue('--p'),
+    ghost:!!document.querySelector('.sentier-ghost'),rv:document.querySelectorAll('.ph-rv').length}));
+  if(sc.jal<4)errs.push(`${name}: jalons ${sc.jal} (<4)`); if(sc.on<1)errs.push(`${name}: aucun jalon atteint au scroll`); if(sc.cur!==1||sc.curh!==1)errs.push(`${name}: chapitre actif ${sc.cur}/${sc.curh}`);
+  if(!(parseFloat(sc.bar)>0.2))errs.push(`${name}: barre de lecture ${sc.bar}`); if(!sc.ghost||sc.rv<3)errs.push(`${name}: tracé fantôme/photos à dévoiler absents`); if(info.h2==='matrix(0, 0, 1, 0, 0, 0)'||info.h2==='none'&&false)errs.push(`${name}: trait de titre non tracé`);
   const ctx2=await b.newContext({viewport:vp,reducedMotion:'reduce'}); const p2=await ctx2.newPage(); await p2.goto(base+'/');
   const rm=await p2.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.sentier-trace')).strokeDashoffset)); if(rm!==0)errs.push(`${name}: reduced-motion : sentier non posé (${rm})`); await ctx2.close();
   await ctx.close();

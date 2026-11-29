@@ -150,3 +150,29 @@ h2{font-weight:400;letter-spacing:-.008em}
 header.top nav a:not(.logo):not(.btn){transition:border-color .5s,color .4s}.logo-img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.logo:hover .logo-img{transform:rotate(-6deg) scale(1.04)}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.st{opacity:1;transform:none;transition:none}.rev h2::before{transform:rotate(45deg) scale(1);transition:none}.btn,.btn::after,.deck,.logo-img,.faq summary{transition:none}.btn:active{transform:none}}
 .article .ph{margin:10px 0 44px}.hub-ph{margin-bottom:8px}
+
+/* ================= Scrollytelling : fil narratif lisible, jalons, chapitre actif, barre de lecture ================= */
+.sentier{width:96px;inset-inline-end:6px}
+.sentier-ghost{fill:none;stroke:#b58a35;stroke-width:1.6;stroke-dasharray:.004 .011;stroke-linecap:round;opacity:.32}
+.sentier-trace{stroke:#a37620;stroke-width:3.4;opacity:1;filter:drop-shadow(0 0 5px rgba(201,164,92,.55))}
+.jalon{position:absolute;z-index:4;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #b58a35;background:var(--paper);box-shadow:0 0 0 0 rgba(201,164,92,0);transition:background .7s,transform .7s cubic-bezier(.3,.7,.2,1),box-shadow .9s;pointer-events:none}
+.jalon::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#b58a35;transform:scale(0);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.jalon.on::after{transform:scale(1)}
+.jalon.cur{transform:scale(1.5);box-shadow:0 0 0 9px rgba(201,164,92,.24)}
+/* chapitre actif : le titre en cours se colore, son losange s'agrandit, son trait se prolonge */
+main h1,main h2{transition:color .8s}
+.cur-h{color:var(--sage-d)}
+.rev.on h2.cur-h::before{transform:rotate(45deg) scale(1.7)}
+.rev.on h2.cur-h::after{width:240px}
+.rev h2::after{transition:transform 1.6s cubic-bezier(.3,.7,.2,1) .25s,width 1s cubic-bezier(.3,.7,.2,1)}
+/* barre de lecture fine sous l'en-tête */
+header.top::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:3px;background:linear-gradient(to left,#b58a35,#d8bd7a);transform:scaleX(var(--p,0));transform-origin:right;transition:transform .15s linear}
+/* révélations franches : titres glissent depuis la droite, cartes montent, photos se dévoilent */
+.rev h2{opacity:0;transform:translateX(34px);transition:opacity 1s ease .05s,transform 1.1s cubic-bezier(.2,.7,.2,1) .05s,color .8s}
+.rev.on h2{opacity:1;transform:none}
+.st{transform:translateY(54px) scale(.97)}.st.on{transform:none}
+.ph-rv img{clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.3,.7,.2,1),filter 1.6s;filter:saturate(.6) brightness(1.15)}
+.ph-rv.on img{clip-path:inset(0 0 0 0);filter:none}
+@media (max-width:860px){.sentier{width:20px;inset-inline-end:0}.sentier-trace{stroke-width:3}.jalon{width:14px;height:14px;margin:-7px 0 0 -7px;border-width:2px}.jalon::after{inset:2px}.jalon.cur{transform:scale(1.4);box-shadow:0 0 0 6px rgba(201,164,92,.24)}.rev.on h2.cur-h::after{width:160px}}
+@media (prefers-reduced-motion:reduce){header.top::after{display:none}.rev h2{opacity:1;transform:none;transition:none}.st{transform:none}.ph-rv img{clip-path:none;filter:none;transition:none}.jalon,.jalon::after{transition:none}.jalon::after{transform:scale(1)}.jalon.cur{transform:none;box-shadow:none}}
+main{overflow-x:clip}

@@ -11,6 +11,8 @@ CROPS = {
  "ph-cercle-detail": (S, (.17, .25, .95, .98), 1000), # les personnes assises
  "ph-ciel-arbres": (S, (0, 0, 1, .46), 1500),      # ciel et arbres
  "ph-feu": (H, (.12, .60, .80, .98), 1000),        # le feu et les silhouettes sur la plage
+ "ph-etoiles": (H, (0, .04, 1, .34), 1500),        # ciel étoilé
+ "ph-silhouettes": (H, (.10, .68, .72, .92), 1200), # silhouettes assises autour du feu
 }
 def chaud(im):
     im = ImageEnhance.Color(im).enhance(.94); r, g, b = im.split()
@@ -20,3 +22,14 @@ for n, (src, (a, b, c, d), w) in CROPS.items():
     if im.width > w: im = im.resize((w, round(im.height*w/im.width)), Image.LANCZOS)
     chaud(im).save(R/f"{n}.jpg", quality=72, optimize=True, progressive=True)
     print(n, im.size)
+
+# ---- photos supplémentaires : déposer un fichier dans img/source/ et le déclarer dans data/photos.json ----
+import json
+M = R.parent/"data/photos.json"
+if M.exists():
+    for e in json.loads(M.read_text(encoding="utf-8")).get("extra", []):
+        f = R.parent/e["src"]
+        if not f.exists(): print("absent :", e["src"]); continue
+        im = Image.open(f).convert("RGB"); w = e.get("largeur", 1500)
+        if im.width > w: im = im.resize((w, round(im.height*w/im.width)), Image.LANCZOS)
+        im.save(R/f"ph-{e['key']}.jpg", quality=72, optimize=True, progressive=True); print("extra", e["key"], im.size)
