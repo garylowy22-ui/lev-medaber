@@ -71,6 +71,7 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/logo-
 {a("maagalim/","המעגלים","m")}{a("nosim/","נושאים","n")}{a("kalafim/","הקלפים","k")}<a href="{up}#apropos">עליי</a><a href="{up}#faq">שאלות</a><a class="btn" href="{WA_JOIN}" rel="noopener">הצטרפות</a>
 </nav></header>
 <main id="main">
+<svg class="sentier" aria-hidden="true" focusable="false" viewBox="0 0 100 1000" preserveAspectRatio="none"><path class="sentier-trace" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/></svg>
 {body}
 </main>
 <footer class="pied">
@@ -86,6 +87,15 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/logo-
 </html>
 '''
     PAGES.append((path, out, prio))
+
+PH = {"cercle-large":(1500,642,"אנשים יושבים במעגל סביב אש בשעת שקיעה, בין עצים וגבעות"),
+      "cercle-detail":(1000,526,"אנשים יושבים זה לצד זה במעגל וקשובים זה לזה"),
+      "ciel-arbres":(1500,388,"שמיים בשקיעה וענפי עצים חשופים מעל מקום המפגש"),
+      "feu":(816,684,"מדורה על החוף בלילה, ובה צללית של אנשים יושבים סביבה")}
+def ph(key, pre="", cls="", lazy=True):
+    w,h,alt = PH[key]
+    return (f'<figure class="ph {cls}"><img src="{pre}img/ph-{key}.jpg" width="{w}" height="{h}" alt="{alt}"'
+            f'{" loading=\"lazy\"" if lazy else ""}><span class="legende">תמונה להמחשה</span></figure>')
 
 def cta(label, href, cls=""): return f'<a class="btn {cls}" href="{href}" rel="noopener">{label}</a>'
 def faq_items():
@@ -130,6 +140,8 @@ home = f'''
  <p style="margin-top:22px"><a href="nosim/">לקרוא עוד על ההקשבה, ההד והדיבור במעגל</a></p>
 </section>
 
+<div class="wrap band">{ph("cercle-large","", "ph-band")}</div>
+
 <section class="sec-alt"><div class="wrap rev" id="services">
  <h2>המעגלים</h2>
  <p class="lead">המפגשים הראשונים הם פנים אל פנים, בקבוצות קטנות. אונליין יתאפשר בהמשך.</p>
@@ -147,8 +159,9 @@ home = f'''
 </div></section>
 
 <section class="wrap rev">
- <h2>איפה, ולמי</h2>
- <p class="lead">אנחנו מתחילים ב{E(CH['ville'])}, בלב השרון. מי שמגיע מנתניה, מרעננה, מחדרה, מעמק חפר או מהקיבוצים והמושבים שבסביבה מוזמן להצטרף. אם יהיו מעגלים נוספים, נעדכן כאן.</p>
+ <div class="split"><div><h2>איפה, ולמי</h2>
+ <p class="lead">אנחנו מתחילים ב{E(CH['ville'])}, בלב השרון. מי שמגיע מנתניה, מרעננה, מחדרה, מעמק חפר או מהקיבוצים והמושבים שבסביבה מוזמן להצטרף. אם יהיו מעגלים נוספים, נעדכן כאן.</p></div>
+ {ph("cercle-detail","","ph-arch")}</div>
 </section>
 
 <section class="sec-alt"><div class="wrap rev">
@@ -178,12 +191,14 @@ mg = f'''
 <section class="wrap narrow"><p class="crumbs"><a href="../">לב מדבר</a> › המעגלים</p>
  <h1>מעגלי הקשבה ב{E(CH['ville'])} ובשרון</h1>
  <p class="lead">קבוצות קטנות, פנים אל פנים. יושבים במעגל, אחד מדבר וכולם מקשיבים. מי שמגיע מנתניה, רעננה, חדרה, עמק חפר או היישובים שבסביבה מוזמן.</p></section>
+<div class="wrap band" style="padding-top:0;padding-bottom:36px">{ph("ciel-arbres","../","ph-band",False)}</div>
 <section class="wrap narrow" style="padding-top:0"><div class="feature" style="grid-template-columns:1fr">
  <div><p class="eyebrow">המעגל הקרוב</p><h2>מעגל גברים ב{E(CH['ville'])}: מחזור של {CH['rencontres']} מפגשים</h2>
- <p>מרחב בין גברים: כנות, שקט ואחווה. אנחנו נפגשים באותה קבוצה {CH['rencontres']} פעמים, כדי שיהיה זמן להכיר, להאט, ולאט לאט לדבר ביותר אמת. מתחילים ב{CH['date_he']}.</p></div>
+ <p>מרחב בין גברים: כנות, שקט ואחווה. אנחנו נפגשים באותה קבוצה {CH['rencontres']} פעמים, כדי שיהיה זמן להכיר, להאט, ולאט לאט לדבר ביותר אמת.</p></div>
  {men_meta}
  <div class="actions">{cta("להרשמה בוואטסאפ", WA_MEN)}</div>
  <p style="color:var(--soft);font-size:16px;margin:8px 0 0">מועדי חמשת המפגשים הבאים {CH.get('dates_suite','יימסרו בהרשמה')}. ההרשמה בהודעה אחת, בלי טפסים.</p></div></section>
+<div class="wrap band" style="padding-top:0;padding-bottom:36px">{ph("cercle-large","../","ph-band")}</div>
 <section class="wrap narrow" style="padding-top:0"><h2>סוגי המפגשים</h2><div class="grid">
  <div class="panel"><h3>מעגל פתוח</h3><p>ערב של דיבור והקשבה, לכל מי שרוצה להיות חלק.</p></div>
  <div class="panel"><h3>סדנאות</h3><p>מפגש ממוקד סביב נושא אחד, עם תרגילים מהמסורת של מעגל ההקשבה.</p></div>
@@ -199,7 +214,8 @@ hub_links = "".join(f'<li><a href="{n["slug"]}/"><strong>{E(n["titre"])}</strong
 hub = f'''<section class="wrap narrow"><p class="crumbs"><a href="../">לב מדבר</a> › נושאים</p>
  <h1>נושאים במעגל הקשבה: דיבור והקשבה מהלב</h1>
  <p class="lead">חמישה רעיונות קצרים שמלווים את המעגלים שלנו בשרון ובעמק חפר. קריאה של דקה או שתיים, ואפשר לנסות כבר היום.</p>
- <ul class="links">{hub_links}</ul>
+ {ph("feu","../","ph-band ph-short",False)}
+ <ul class="links" style="margin-top:28px">{hub_links}</ul>
  <p style="margin-top:28px">רוצים לחוות את זה? <a href="../maagalim/">המעגלים הקרובים</a> · <a href="../kalafim/">הקלפים</a></p></section>'''
 page("nosim/index.html","נושאי מעגל הקשבה: דיבור והקשבה מהלב | לב מדבר",
      "חמישה נושאים קצרים ממעגל ההקשבה: הקשבה, דיבור ספונטני, הד בלי עצות, טקסי יומיום וטקסי מעבר. מעגלים בשרון ובעמק חפר.",
@@ -209,6 +225,7 @@ for i,n in enumerate(NOSIM):
     words = len(" ".join(n["corps"]).split())
     body = f'''<article class="wrap narrow article"><p class="crumbs"><a href="../../">לב מדבר</a> › <a href="../">נושאים</a> › {E(n["titre"])}</p>
  <h1>{E(n["h1"])}</h1><p class="lead">{E(n["intro"])}</p>
+ {ph(["ciel-arbres","feu","cercle-detail","ciel-arbres","cercle-large"][i],"../../","ph-band ph-short",False)}
  {"".join(f"<p>{E(p)}</p>" for p in n["corps"])}
  <p>{E(n["local"].replace("{ville}",CH["ville"]))}</p>
  <p class="tip">{E(n["tip"])}</p>
@@ -236,10 +253,11 @@ kal = f'''<section class="wrap narrow"><p class="crumbs"><a href="../">לב מד
  <p class="note" style="margin:36px auto 0">לא כל הקלפים נמצאים כאן. חלק מהם שמורים למעגלים עצמם, ולמפגשים פנים אל פנים.</p>
 </section>
 <section class="sec-alt"><div class="wrap narrow">
- <h2>על החפיסה</h2>
+ <div class="split"><div><h2>על החפיסה</h2>
  <p>החפיסה נועדה ללוות מעגל: פותחים בנר ובשקט, שולפים קלף, מי שמחזיק את חפץ הדיבור מדבר, וכולם מקשיבים. קלפי <strong>לב</strong> מזמינים לדבר מהלב, בגוף ראשון. קלפי <strong>הד</strong> מזמינים להחזיר למי שדיבר מה ששמענו, בלי עצות.</p>
  <p>אפשר לשחק גם לבד: קלף אחד, כמה נשימות, ומחברת. החפיסה הפיזית כוללת קלפים נוספים, כולל קלפי פתיחה, צ׳ק-אין וסיום, והסבר קצר איך משחקים. {('מחיר החפיסה: '+S['jeu']['prix']+'. ההזמנה בהודעה בוואטסאפ, ואחזור אליכם עם דרך המסירה.') if S['jeu']['prix'] else 'את המחיר ודרך המסירה אשלח בהודעה.'}</p>
- <div class="actions">{cta("להזמין את החפיסה בוואטסאפ", WA_DECK)}{cta("על המעגלים", "../maagalim/", "ghost")}</div></div></section>
+ <div class="actions">{cta("להזמין את החפיסה בוואטסאפ", WA_DECK)}{cta("על המעגלים", "../maagalim/", "ghost")}</div></div>
+ {ph("cercle-detail","../","ph-arch")}</div></div></section>
 <script type="application/json" id="cartes-data">{data}</script>
 '''
 prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי מעגל הקשבה","description":"חפיסת קלפים עם שאלות והזמנות לדבר מהלב ולהקשיב מהלב, ללוות מעגל הקשבה או התבוננות אישית.","image":BASE+"/img/dos-carte.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}

@@ -35,3 +35,16 @@ help.textContent=HELP[mode];
 (function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches,els=document.querySelectorAll('.rev');
 if(r||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
 var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.1});els.forEach(function(e){o.observe(e)});})();
+
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var path=document.querySelector('.sentier-trace'),main=document.querySelector('main'),imgs=[].slice.call(document.querySelectorAll('.ph img')),tick=false;
+if(reduce){if(path)path.style.strokeDashoffset=0;return}
+function upd(){tick=false;var vh=innerHeight;
+ if(path&&main){var r=main.getBoundingClientRect(),p=(vh*.7-r.top)/r.height;p=Math.max(0,Math.min(1,p));
+  if(p>(upd.max||0))upd.max=p; path.style.strokeDashoffset=1-upd.max}  /* le tracé reste posé : il ne se rétracte pas */
+ imgs.forEach(function(im){var b=im.parentNode.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;
+  var k=((b.top+b.height/2)/vh-.5);im.style.transform='scale(1.08) translateY('+(k*-14).toFixed(1)+'px)'})}
+function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+})();

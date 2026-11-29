@@ -90,3 +90,27 @@ footer.pied{border-top:1px solid var(--line);text-align:center;color:var(--soft)
 @media (max-width:860px){.hero,.feature,.about{grid-template-columns:1fr;gap:28px}.wrap{padding:52px 20px}.hero figure{max-width:420px}}
 
 .logo-img{display:block;height:54px;width:auto}.logo:has(.logo-img){display:flex;align-items:center;gap:10px}
+
+/* ---- photos ---- */
+.ph{margin:0;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 32px rgba(90,70,40,.13);background:var(--paper2)}
+.ph img{display:block;width:100%;height:auto;transform:scale(1.08);will-change:transform}
+.ph-short img{max-height:340px;object-fit:cover;width:100%}
+.ph-arch{border-radius:160px 160px 18px 18px}
+.band{padding-block:24px}
+.split{display:grid;gap:44px;grid-template-columns:1.1fr 1fr;align-items:center}
+/* ---- sentier : tracé fin qui se dessine au défilement, puis reste posé ---- */
+main{position:relative}
+.sentier{position:absolute;inset-block:0;inset-inline-end:14px;width:56px;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.sentier-trace{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.55}
+main>section,main>div,main>article{position:relative;z-index:1}
+/* titres : un trait s'esquisse sous le titre (de droite à gauche, sens RTL) */
+.rev h2::after,.wrap>h2::after{content:"";display:block;width:72px;height:2px;margin-top:10px;background:linear-gradient(to left,var(--gold),transparent);transform:scaleX(0);transform-origin:right;transition:transform 1.5s ease .3s}
+.rev.on h2::after{transform:none}
+/* survol : une ligne chaude se trace au bas de la fiche */
+.panel,.links a{transition:background .6s,border-color .6s,transform .2s}
+.panel::after,.links a::after{content:"";position:absolute;inset-inline:22px;bottom:0;height:2px;background:linear-gradient(to left,var(--gold),transparent);transform:scaleX(0);transform-origin:right;transition:transform .9s ease}
+.links a{position:relative}
+.panel:hover,.links a:hover{background:#fdf8ee}
+.panel:hover::after,.links a:hover::after{transform:none}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:26px}.sentier{width:16px;inset-inline-end:2px;opacity:.9}.ph-arch{border-radius:110px 110px 16px 16px}}
+@media (prefers-reduced-motion:reduce){.sentier-trace{stroke-dashoffset:0!important}.rev h2::after{transform:none;transition:none}.ph img{transform:none!important}.panel::after,.links a::after{transition:none}}
