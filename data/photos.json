@@ -1,4 +1,69 @@
 {
- "_mode_d_emploi": "1) déposer la photo dans img/source/  2) ajouter une entrée ci-dessous  3) python3 tools/photos.py && python3 tools/build.py. 'ai': true affiche « נוצרה בבינה מלאכותית » au lieu de « תמונה להמחשה ». Pages : home, maagalim, nosim, kalafim.",
- "extra": []
+ "_mode_d_emploi": "1) déposer la photo dans img/source/  2) ajouter une entrée  3) python3 tools/photos.py && python3 tools/build.py. crop = [gauche, haut, droite, bas] en fractions. ai_generated:true affiche « נוצרה בבינה מלאכותית ». page : home, maagalim, nosim, kalafim, ou vide si la photo sert dans une fiche thème (voir ARTICLE_PHOTOS dans tools/build.py). Attention aux visages : recadrer ou demander l'accord des personnes.",
+ "photos": [
+  {
+   "id": "circle-thread-center",
+   "source_file": "img/source/circle-thread-center.jpg",
+   "crop": [
+    0.08,
+    0.31,
+    0.92,
+    0.69
+   ],
+   "slot": "maagalim_center_thread",
+   "page": "maagalim",
+   "alt_he": "מרכז מעגל הקשבה: נר, פרחים, קערה טיבטית ואבנים, וחוט סגול שמחבר בין המשתתפים",
+   "caption_he": "החוט שמחבר בין הקולות במרכז המעגל",
+   "ai_generated": false,
+   "pos": "50% 50%"
+  },
+  {
+   "id": "circle-cards-altar",
+   "source_file": "img/source/circle-cards-altar.jpg",
+   "crop": [
+    0,
+    0.15,
+    1,
+    0.8
+   ],
+   "slot": "kalafim_center_ritual",
+   "page": "kalafim",
+   "alt_he": "מרכז מעגל ערוך עם נר, פרחים לבנים, קערה טיבטית ואבנים, וקלפים מאוירים מסביב",
+   "caption_he": "הקלפים, הנר והאבנים במרכז המפגש",
+   "ai_generated": false,
+   "pos": "50% 45%"
+  },
+  {
+   "id": "circle-thread-hands",
+   "source_file": "img/source/circle-thread-hands.jpg",
+   "crop": [
+    0,
+    0.22,
+    0.62,
+    0.68
+   ],
+   "slot": "home_thread_hands",
+   "page": "home",
+   "alt_he": "ידיים אוחזות בחוט סגול סביב מרכז המעגל, עם נר ופרחים על בד ורוד",
+   "caption_he": "חוט אחד בין כולנו",
+   "ai_generated": false,
+   "pos": "50% 55%"
+  },
+  {
+   "id": "altar-candle",
+   "source_file": "img/source/circle-cards-altar.jpg",
+   "crop": [
+    0.14,
+    0.19,
+    0.84,
+    0.67
+   ],
+   "slot": "nosim_altar",
+   "page": "nosim",
+   "alt_he": "נר דולק בין פרחים לבנים על מפית תחרה, ומסביב אבנים, קונכייה וקערה טיבטית",
+   "caption_he": "נר אחד במרכז",
+   "ai_generated": false,
+   "pos": "50% 50%"
+  }
+ ]
 }

@@ -86,3 +86,39 @@ addEventListener('load',init);init();
 if(!reduce&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.15});
  document.querySelectorAll('.ph').forEach(function(p){p.classList.add('ph-rv');o.observe(p)})}
 })();
+
+(function(){
+/* menu burger : ouvre le tiroir, ferme avec Échap, le fond ou un lien ; le focus reste dans le tiroir */
+var bg=document.getElementById('burger'),dr=document.getElementById('drawer'),bd=document.getElementById('backdrop'),cl=document.getElementById('drawer-close');
+if(!bg||!dr)return;
+function open(){dr.hidden=false;bd.hidden=false;requestAnimationFrame(function(){dr.classList.add('open');bd.classList.add('open')});
+ bg.setAttribute('aria-expanded','true');bg.setAttribute('aria-label','סגירת התפריט');document.body.classList.add('menu-open');setTimeout(function(){cl.focus()},50)}
+function close(back){dr.classList.remove('open');bd.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.setAttribute('aria-label','פתיחת התפריט');document.body.classList.remove('menu-open');
+ setTimeout(function(){if(!dr.classList.contains('open')){dr.hidden=true;bd.hidden=true}},400);if(back!==false)bg.focus()}
+bg.addEventListener('click',function(){bg.getAttribute('aria-expanded')==='true'?close():open()});
+cl.addEventListener('click',function(){close()});bd.addEventListener('click',function(){close()});
+dr.addEventListener('click',function(e){if(e.target.closest('a'))close(false)});
+document.addEventListener('keydown',function(e){if(bg.getAttribute('aria-expanded')!=='true')return;
+ if(e.key==='Escape'){close();return}
+ if(e.key==='Tab'){var f=[].slice.call(dr.querySelectorAll('a,button')).filter(function(x){return x.offsetParent!==null});if(!f.length)return;
+  var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+addEventListener('resize',function(){if(innerWidth>860&&bg.getAttribute('aria-expanded')==='true')close(false)});
+})();
+(function(){
+/* WhatsApp flottant : se retire dès qu'une ligne de texte, un bouton ou une image passe dessous ; réapparaît dans les espaces libres */
+var w=document.querySelector('.wa');if(!w)return;var tick=false;
+var SEL='main p,main h1,main h2,main h3,main li,main summary,main label,main .legende,main .num,footer p,.after';
+function hit(a,b,m){return !(b.right<a.left-m||b.left>a.right+m||b.bottom<a.top-m||b.top>a.bottom+m)}
+function check(){tick=false;var r=w.getBoundingClientRect();
+ if(w.classList.contains('cache')){w.classList.remove('cache');r=w.getBoundingClientRect()}  /* mesure à plein état */
+ var blocked=false,vh=innerHeight;
+ if(document.body.classList.contains('menu-open'))blocked=true;
+ if(!blocked){document.querySelectorAll('main a.btn,main button.btn,main .ph,.deck,.card.shown,.modes,main .feature').forEach(function(e){var q=e.getBoundingClientRect();if(q.bottom>0&&q.top<vh&&hit(r,q,8))blocked=true})}
+ if(!blocked){var els=document.querySelectorAll(SEL);for(var i=0;i<els.length&&!blocked;i++){var e=els[i],q=e.getBoundingClientRect();
+   if(q.bottom<0||q.top>vh||!hit(r,q,8))continue;
+   var rg=document.createRange();rg.selectNodeContents(e);var rs=rg.getClientRects();
+   for(var k=0;k<rs.length;k++){if(rs[k].width>0&&hit(r,rs[k],8)){blocked=true;break}}}}
+ w.classList.toggle('cache',blocked)}
+function req(){if(!tick){tick=true;requestAnimationFrame(check)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);document.addEventListener('click',function(){setTimeout(req,50)});req();
+})();

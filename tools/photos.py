@@ -23,13 +23,16 @@ for n, (src, (a, b, c, d), w) in CROPS.items():
     chaud(im).save(R/f"{n}.jpg", quality=72, optimize=True, progressive=True)
     print(n, im.size)
 
-# ---- photos supplémentaires : déposer un fichier dans img/source/ et le déclarer dans data/photos.json ----
+# ---- photos du cercle : déposer le fichier dans img/source/ et le déclarer dans data/photos.json ----
 import json
 M = R.parent/"data/photos.json"
 if M.exists():
-    for e in json.loads(M.read_text(encoding="utf-8")).get("extra", []):
-        f = R.parent/e["src"]
-        if not f.exists(): print("absent :", e["src"]); continue
-        im = Image.open(f).convert("RGB"); w = e.get("largeur", 1500)
+    for e in json.loads(M.read_text(encoding="utf-8")).get("photos", []):
+        f = R.parent/e["source_file"]
+        if not f.exists(): print("absent :", e["source_file"]); continue
+        from PIL import ImageOps
+        im = ImageOps.exif_transpose(Image.open(f)).convert("RGB"); W, Hh = im.size
+        a, b, c, d = e.get("crop", [0, 0, 1, 1]); im = im.crop((int(a*W), int(b*Hh), int(c*W), int(d*Hh)))
+        w = e.get("largeur", 1400)
         if im.width > w: im = im.resize((w, round(im.height*w/im.width)), Image.LANCZOS)
-        im.save(R/f"ph-{e['key']}.jpg", quality=72, optimize=True, progressive=True); print("extra", e["key"], im.size)
+        im.save(R/f"ph-{e['id']}.jpg", quality=74, optimize=True, progressive=True); print("photo", e["id"], im.size)

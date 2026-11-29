@@ -48,6 +48,10 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/logo-
         cur = ' aria-current="page"' if nav==key else ""
         return f'<a href="{up}{href}"{cur}>{label}</a>'
     t, d = E(title), E(desc)
+    _items = [("maagalim/","המעגלים","m"),("nosim/","נושאים","n"),("kalafim/","הקלפים","k"),("#apropos","עליי",""),("#faq","שאלות","")]
+    _cur = lambda k: ' aria-current="page"' if (k and nav==k) else ""
+    NAVL = "".join(f'<a href="{up}{h}"{_cur(k)}>{l}</a>' for h,l,k in _items)
+    DRAWER = "".join(f'<li><a href="{up}{h}"{_cur(k)}>{l}</a></li>' for h,l,k in _items) + f'<li><a class="btn" href="{WA_JOIN}" rel="noopener">הצטרפות</a></li>'
     out = f'''<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -68,8 +72,14 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/logo-
 <a class="skip" href="#main">דלגו לתוכן</a>
 <header class="top"><nav aria-label="תפריט ראשי">
 <a class="logo" href="{up or './'}">{f'<img class="logo-img" src="{up}assets/logo-embleme.png" alt="" width="54" height="54"><span>{NOM}</span>' if LOGO else NOM}</a>
-{a("maagalim/","המעגלים","m")}{a("nosim/","נושאים","n")}{a("kalafim/","הקלפים","k")}<a href="{up}#apropos">עליי</a><a href="{up}#faq">שאלות</a><a class="btn" href="{WA_JOIN}" rel="noopener">הצטרפות</a>
+<div class="nav-links">{NAVL}</div>
+<a class="btn nav-cta" href="{WA_JOIN}" rel="noopener">הצטרפות</a>
+<button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="פתיחת התפריט"><span class="bars" aria-hidden="true"></span></button>
 </nav></header>
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="תפריט ניווט" hidden>
+<button class="drawer-close" type="button" id="drawer-close" aria-label="סגירת התפריט">×</button>
+<ul>{DRAWER}</ul></aside>
 <main id="main">
 <svg class="sentier" aria-hidden="true" focusable="false" viewBox="0 0 100 1000" preserveAspectRatio="none"><path class="sentier-ghost" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/><path class="sentier-trace" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/></svg>
 {body}
@@ -78,7 +88,7 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/logo-
 {f'<img src="{up}assets/logo.png" width="150" height="156" alt="לוגו לב מדבר: מדורה ולב מעשן בתוך מעגל" loading="lazy" style="width:150px;height:auto;margin-bottom:10px">' if LOGO else ''}
 <p>אנו שואפים שהאתר יהיה נגיש לכולם. נתקלתם בקושי? <a href="{WA_JOIN}" rel="noopener">כתבו לנו</a></p>
 <p>האתר אינו אוסף מידע אישי; פנייה בוואטסאפ מועברת ישירות אליי. המפגשים אינם טיפול ואינם תחליף לטיפול.</p>
-<p>תמונות להמחשה · צילומים: <bdi>Pexels (Pexels License)</bdi></p>
+<p>חלק מהצילומים: <bdi>Pexels (Pexels License)</bdi> · חלק מהמעגלים עצמם</p>
 <p>© {S['annee']} {NOM}</p>
 </footer>
 <a class="wa" href="{WA_JOIN}" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">וואטסאפ</a>
@@ -94,18 +104,26 @@ PH = {"cercle-large":(1500,642,"אנשים יושבים במעגל סביב אש
       "feu":(816,684,"מדורה על החוף בלילה, ובה צללית של אנשים יושבים סביבה"),
       "etoiles":(1200,540,"שמיים זרועי כוכבים בלילה מעל החוף"),
       "silhouettes":(744,432,"צללים של אנשים יושבים יחד סביב אש בלילה")}
-PHX = json.loads((ROOT/"data/photos.json").read_text(encoding="utf-8")).get("extra", []) if (ROOT/"data/photos.json").exists() else []
+from PIL import Image as _Im
+PHX = {e["id"]: e for e in json.loads((ROOT/"data/photos.json").read_text(encoding="utf-8")).get("photos", [])} if (ROOT/"data/photos.json").exists() else {}
+def _leg(txt, ai=False):
+    txt = "נוצרה בבינה מלאכותית" if ai else txt
+    return f'<figcaption class="legende">{E(txt)}</figcaption>' if txt else ""
+def phx(key, pre="", cls="", lazy=True):
+    """photo du cercle déclarée dans data/photos.json (rien si le fichier est absent)"""
+    e = PHX.get(key); f = ROOT/f"img/ph-{key}.jpg"
+    if not e or not f.exists(): return ""
+    w, h = _Im.open(f).size
+    return (f'<figure class="ph {cls}"><img class="fit" src="{pre}img/ph-{key}.jpg" width="{w}" height="{h}" alt="{E(e["alt_he"])}"'
+            f'{" loading=\"lazy\"" if lazy else ""} style="object-position:{e.get("pos","50% 50%")}">{_leg(e.get("caption_he",""), e.get("ai_generated"))}</figure>')
 def extra_ph(page, pre=""):
-    out = ""
-    for e in PHX:
-        if page in e.get("pages", []) and (ROOT/f"img/ph-{e['key']}.jpg").exists():
-            leg = "נוצרה בבינה מלאכותית" if e.get("ai") else "תמונה להמחשה"
-            out += f'<div class="wrap band" style="padding-block:16px"><figure class="ph ph-band"><img src="{pre}img/ph-{e["key"]}.jpg" alt="{E(e["alt"])}" loading="lazy" width="{e.get("w",1500)}" height="{e.get("h",640)}"><span class="legende">{leg}</span></figure></div>\n'
-    return out
+    return "".join(f'<div class="wrap band" style="padding-block:16px">{phx(k, pre, "ph-band")}</div>\n' for k,e in PHX.items() if e.get("page")==page)
+ARTICLE_PHOTOS = {"hakshava":"circle-thread-hands","dibur-mitaem":"cercle-detail","had":"circle-thread-center","yomyom":"altar-candle","maavar":"feu"}
 def ph(key, pre="", cls="", lazy=True):
+    if key in PHX: return phx(key, pre, cls, lazy)
     w,h,alt = PH[key]
     return (f'<figure class="ph {cls}"><img src="{pre}img/ph-{key}.jpg" width="{w}" height="{h}" alt="{alt}"'
-            f'{" loading=\"lazy\"" if lazy else ""}><span class="legende">תמונה להמחשה</span></figure>')
+            f'{" loading=\"lazy\"" if lazy else ""}></figure>')
 
 def cta(label, href, cls=""): return f'<a class="btn {cls}" href="{href}" rel="noopener">{label}</a>'
 def faq_items():
@@ -134,7 +152,7 @@ home = f'''
   <p class="pill">המעגלים הראשונים בתרומה חופשית (דאנה)</p>
   <div class="actions">{cta("אני רוצה להצטרף", WA_JOIN)}{cta("לנסות את הקלפים", "kalafim/", "ghost")}</div>
  </div>
- <figure><img src="img/hero.jpg" width="1200" height="1800" fetchpriority="high" alt="אנשים יושבים במעגל סביב מדורה על החוף בשעת ערב"><span class="legende">תמונה להמחשה</span></figure>
+ <figure><img src="img/hero.jpg" width="1200" height="1800" fetchpriority="high" alt="אנשים יושבים במעגל סביב מדורה על החוף בשעת ערב"></figure>
 </section>
 
 <section id="principes" class="wrap rev">
@@ -240,7 +258,7 @@ for i,n in enumerate(NOSIM):
     words = len(" ".join(n["corps"]).split())
     body = f'''<article class="wrap narrow article"><p class="crumbs"><a href="../../">לב מדבר</a> › <a href="../">נושאים</a> › {E(n["titre"])}</p>
  <h1>{E(n["h1"])}</h1><p class="lead">{E(n["intro"])}</p>
- {ph(["ciel-arbres","feu","cercle-detail","ciel-arbres","cercle-large"][i],"../../","ph-band ph-short",False)}
+ {ph(ARTICLE_PHOTOS[n["slug"]],"../../","ph-band ph-short",False)}
  {"".join(f"<p>{E(p)}</p>" for p in n["corps"])}
  <p>{E(n["local"].replace("{ville}",CH["ville"]))}</p>
  <p class="tip">{E(n["tip"])}</p>
@@ -268,13 +286,13 @@ kal = f'''<section class="wrap narrow"><p class="crumbs"><a href="../">לב מד
  </div>
  <p class="note" style="margin:36px auto 0">לא כל הקלפים נמצאים כאן. חלק מהם שמורים למעגלים עצמם, ולמפגשים פנים אל פנים.</p>
 </section>
+{extra_ph("kalafim","../")}
 <section class="sec-alt"><div class="wrap narrow">
  <div class="split"><div><h2>על החפיסה</h2>
  <p>החפיסה נועדה ללוות מעגל: פותחים בנר ובשקט, שולפים קלף, מי שמחזיק את חפץ הדיבור מדבר, וכולם מקשיבים. קלפי <strong>לב</strong> מזמינים לדבר מהלב, בגוף ראשון. קלפי <strong>הד</strong> מזמינים להחזיר למי שדיבר מה ששמענו, בלי עצות.</p>
  <p>אפשר לשחק גם לבד: קלף אחד, כמה נשימות, ומחברת. החפיסה הפיזית כוללת קלפים נוספים, כולל קלפי פתיחה, צ׳ק-אין וסיום, והסבר קצר איך משחקים. {('מחיר החפיסה: '+S['jeu']['prix']+'. ההזמנה בהודעה בוואטסאפ, ואחזור אליכם עם דרך המסירה.') if S['jeu']['prix'] else 'את המחיר ודרך המסירה אשלח בהודעה.'}</p>
  <div class="actions">{cta("להזמין את החפיסה בוואטסאפ", WA_DECK)}{cta("על המעגלים", "../maagalim/", "ghost")}</div></div>
  {ph("cercle-detail","../","ph-arch")}</div></div></section>
-{extra_ph("kalafim","../")}
 <script type="application/json" id="cartes-data">{data}</script>
 '''
 prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי מעגל הקשבה","description":"חפיסת קלפים עם שאלות והזמנות לדבר מהלב ולהקשיב מהלב, ללוות מעגל הקשבה או התבוננות אישית.","image":BASE+"/img/dos-carte.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}

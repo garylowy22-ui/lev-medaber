@@ -18,14 +18,20 @@
 <a class="skip" href="#main">דלגו לתוכן</a>
 <header class="top"><nav aria-label="תפריט ראשי">
 <a class="logo" href="../"><img class="logo-img" src="../assets/logo-embleme.png" alt="" width="54" height="54"><span>לב מדבר</span></a>
-<a href="../maagalim/">המעגלים</a><a href="../nosim/">נושאים</a><a href="../kalafim/" aria-current="page">הקלפים</a><a href="../#apropos">עליי</a><a href="../#faq">שאלות</a><a class="btn" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">הצטרפות</a>
+<div class="nav-links"><a href="../maagalim/">המעגלים</a><a href="../nosim/">נושאים</a><a href="../kalafim/" aria-current="page">הקלפים</a><a href="../#apropos">עליי</a><a href="../#faq">שאלות</a></div>
+<a class="btn nav-cta" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">הצטרפות</a>
+<button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="פתיחת התפריט"><span class="bars" aria-hidden="true"></span></button>
 </nav></header>
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="תפריט ניווט" hidden>
+<button class="drawer-close" type="button" id="drawer-close" aria-label="סגירת התפריט">×</button>
+<ul><li><a href="../maagalim/">המעגלים</a></li><li><a href="../nosim/">נושאים</a></li><li><a href="../kalafim/" aria-current="page">הקלפים</a></li><li><a href="../#apropos">עליי</a></li><li><a href="../#faq">שאלות</a></li><li><a class="btn" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">הצטרפות</a></li></ul></aside>
 <main id="main">
 <svg class="sentier" aria-hidden="true" focusable="false" viewBox="0 0 100 1000" preserveAspectRatio="none"><path class="sentier-ghost" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/><path class="sentier-trace" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/></svg>
 <section class="wrap narrow"><p class="crumbs"><a href="../">לב מדבר</a> › הקלפים</p>
  <h1>קלפי מעגל הקשבה: לנסות בחינם, ולהזמין את החפיסה</h1>
  <p class="lead">יש חפיסת קלפים פיזית לשאלות ולהזמנות במעגל. כאן אפשר לנסות כמה מהקלפים, לבד או עם מישהו, ואם זה מדבר אליכם, להזמין את החפיסה בוואטסאפ.</p></section>
-<div class="wrap band" style="padding-top:0;padding-bottom:20px"><figure class="ph ph-band ph-short"><img src="../img/ph-etoiles.jpg" width="1200" height="540" alt="שמיים זרועי כוכבים בלילה מעל החוף"><span class="legende">תמונה להמחשה</span></figure></div>
+<div class="wrap band" style="padding-top:0;padding-bottom:20px"><figure class="ph ph-band ph-short"><img src="../img/ph-etoiles.jpg" width="1200" height="540" alt="שמיים זרועי כוכבים בלילה מעל החוף"></figure></div>
 <section class="wrap" style="padding-top:0;text-align:center">
  <fieldset style="border:0;padding:0;margin:0"><legend class="sr">בחירת סוג הקלפים</legend>
  <div class="modes"><input type="radio" name="mode" id="m1" value="solo" checked><label for="m1">לבד: לב</label><input type="radio" name="mode" id="m2" value="group"><label for="m2">שניים או קבוצה: לב והד</label></div></fieldset>
@@ -39,13 +45,14 @@
  </div>
  <p class="note" style="margin:36px auto 0">לא כל הקלפים נמצאים כאן. חלק מהם שמורים למעגלים עצמם, ולמפגשים פנים אל פנים.</p>
 </section>
+<div class="wrap band" style="padding-block:16px"><figure class="ph ph-band"><img class="fit" src="../img/ph-circle-cards-altar.jpg" width="1400" height="1213" alt="מרכז מעגל ערוך עם נר, פרחים לבנים, קערה טיבטית ואבנים, וקלפים מאוירים מסביב" loading="lazy" style="object-position:50% 45%"><figcaption class="legende">הקלפים, הנר והאבנים במרכז המפגש</figcaption></figure></div>
+
 <section class="sec-alt"><div class="wrap narrow">
  <div class="split"><div><h2>על החפיסה</h2>
  <p>החפיסה נועדה ללוות מעגל: פותחים בנר ובשקט, שולפים קלף, מי שמחזיק את חפץ הדיבור מדבר, וכולם מקשיבים. קלפי <strong>לב</strong> מזמינים לדבר מהלב, בגוף ראשון. קלפי <strong>הד</strong> מזמינים להחזיר למי שדיבר מה ששמענו, בלי עצות.</p>
  <p>אפשר לשחק גם לבד: קלף אחד, כמה נשימות, ומחברת. החפיסה הפיזית כוללת קלפים נוספים, כולל קלפי פתיחה, צ׳ק-אין וסיום, והסבר קצר איך משחקים. מחיר החפיסה: 89 ₪. ההזמנה בהודעה בוואטסאפ, ואחזור אליכם עם דרך המסירה.</p>
  <div class="actions"><a class="btn " href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%97%D7%A4%D7%99%D7%A1%D7%AA%20%D7%94%D7%A7%D7%9C%D7%A4%D7%99%D7%9D%20%D7%9C%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A9%D7%91%D7%94.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%95%D7%90%D7%99%D7%9A%20%D7%9E%D7%A7%D7%91%D7%9C%D7%99%D7%9D" rel="noopener">להזמין את החפיסה בוואטסאפ</a><a class="btn ghost" href="../maagalim/" rel="noopener">על המעגלים</a></div></div>
- <figure class="ph ph-arch"><img src="../img/ph-cercle-detail.jpg" width="1000" height="526" alt="אנשים יושבים זה לצד זה במעגל וקשובים זה לזה" loading="lazy"><span class="legende">תמונה להמחשה</span></figure></div></div></section>
-
+ <figure class="ph ph-arch"><img src="../img/ph-cercle-detail.jpg" width="1000" height="526" alt="אנשים יושבים זה לצד זה במעגל וקשובים זה לזה" loading="lazy"></figure></div></div></section>
 <script type="application/json" id="cartes-data">[{"id": "lev-1", "famille": "lev", "label": "לב", "texte": "לספר על רגע שבו העזתי לעשות משהו שפחדתי ממנו."}, {"id": "lev-2", "famille": "lev", "label": "לב", "texte": "מישהו הקשיב לי באמת פעם. מה קרה אז?"}, {"id": "lev-3", "famille": "lev", "label": "לב", "texte": "איזה כוח יש בי שלא תמיד רואים?"}, {"id": "lev-4", "famille": "lev", "label": "לב", "texte": "לספר על רגע שבו הרגשתי בבית."}, {"id": "lev-5", "famille": "lev", "label": "לב", "texte": "מה יש לי לומר לאדם שהייתי לפני עשר שנים?"}, {"id": "lev-6", "famille": "lev", "label": "לב", "texte": "לספר על מפגש ששינה את הדרך שבה אני רואה דברים."}, {"id": "lev-7", "famille": "lev", "label": "לב", "texte": "איזה מקום בטבע לימד אותי משהו? לספר עליו."}, {"id": "had-1", "famille": "had", "label": "הד", "texte": "לומר למישהו מה מחבר אותי אליו."}, {"id": "had-2", "famille": "had", "label": "הד", "texte": "אם רוצים, לקום מול מישהו ולהישאר רגע במבט, בלי מילים."}, {"id": "had-3", "famille": "had", "label": "הד", "texte": "לחזור על מילה או דימוי שנגעו בי במה שנאמר."}, {"id": "had-4", "famille": "had", "label": "הד", "texte": "לנקוב בתכונה שראיתי אצל מי שדיבר."}, {"id": "had-5", "famille": "had", "label": "הד", "texte": "לספר סיפור קצר שמהדהד את מה ששמעתי."}, {"id": "had-6", "famille": "had", "label": "הד", "texte": "לומר מה שמעתי מתחת למילים של מישהו."}, {"id": "had-7", "famille": "had", "label": "הד", "texte": "לתת למעגל מילה אחת למה שמתעורר בי עכשיו."}]</script>
 
 </main>
@@ -53,7 +60,7 @@
 <img src="../assets/logo.png" width="150" height="156" alt="לוגו לב מדבר: מדורה ולב מעשן בתוך מעגל" loading="lazy" style="width:150px;height:auto;margin-bottom:10px">
 <p>אנו שואפים שהאתר יהיה נגיש לכולם. נתקלתם בקושי? <a href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">כתבו לנו</a></p>
 <p>האתר אינו אוסף מידע אישי; פנייה בוואטסאפ מועברת ישירות אליי. המפגשים אינם טיפול ואינם תחליף לטיפול.</p>
-<p>תמונות להמחשה · צילומים: <bdi>Pexels (Pexels License)</bdi></p>
+<p>חלק מהצילומים: <bdi>Pexels (Pexels License)</bdi> · חלק מהמעגלים עצמם</p>
 <p>© 2026 לב מדבר</p>
 </footer>
 <a class="wa" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">וואטסאפ</a>

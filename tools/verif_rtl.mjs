@@ -54,6 +54,30 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
     ghost:!!document.querySelector('.sentier-ghost'),rv:document.querySelectorAll('.ph-rv').length}));
   if(sc.jal<4)errs.push(`${name}: jalons ${sc.jal} (<4)`); if(sc.on<1)errs.push(`${name}: aucun jalon atteint au scroll`); if(sc.cur!==1||sc.curh!==1)errs.push(`${name}: chapitre actif ${sc.cur}/${sc.curh}`);
   if(!(parseFloat(sc.bar)>0.2))errs.push(`${name}: barre de lecture ${sc.bar}`); if(!sc.ghost||sc.rv<3)errs.push(`${name}: tracé fantôme/photos à dévoiler absents`); if(info.h2==='matrix(0, 0, 1, 0, 0, 0)'||info.h2==='none'&&false)errs.push(`${name}: trait de titre non tracé`);
+  if(name==='mobile'){
+    await pg.goto(base+'/'); await pg.waitForTimeout(300);
+    const hh=await pg.evaluate(()=>document.querySelector('header.top').getBoundingClientRect().height); if(hh>76)errs.push(`mobile: en-tête sur plusieurs lignes (${hh}px)`);
+    const vis=await pg.evaluate(()=>({links:getComputedStyle(document.querySelector('.nav-links')).display,burger:getComputedStyle(document.getElementById('burger')).display}));
+    if(vis.links!=='none'||vis.burger==='none')errs.push('mobile: menu burger absent ou liens non repliés');
+    await pg.click('#burger'); await pg.waitForTimeout(600);
+    let st=await pg.evaluate(()=>({exp:document.getElementById('burger').getAttribute('aria-expanded'),open:document.getElementById('drawer').classList.contains('open'),n:document.querySelectorAll('#drawer a').length,vis:getComputedStyle(document.getElementById('drawer')).visibility}));
+    if(st.exp!=='true'||!st.open||st.vis!=='visible')errs.push('burger: ne s\'ouvre pas'); if(st.n<6)errs.push(`burger: ${st.n} liens (<6)`);
+    await pg.keyboard.press('Escape'); await pg.waitForTimeout(600);
+    st=await pg.evaluate(()=>({exp:document.getElementById('burger').getAttribute('aria-expanded'),vis:getComputedStyle(document.getElementById('drawer')).visibility})); if(st.exp!=='false'||st.vis==='visible')errs.push('burger: Échap ne ferme pas');
+    await pg.click('#burger'); await pg.waitForTimeout(500); await pg.mouse.click(40,600); await pg.waitForTimeout(600);
+    st=await pg.evaluate(()=>document.getElementById('burger').getAttribute('aria-expanded')); if(st!=='false')errs.push('burger: le fond ne ferme pas');
+    await pg.click('#burger'); await pg.waitForTimeout(500); await pg.click('#drawer a[href$="#faq"]'); await pg.waitForTimeout(700);
+    st=await pg.evaluate(()=>document.getElementById('burger').getAttribute('aria-expanded')); if(st!=='false')errs.push('burger: un lien ne ferme pas le tiroir');
+    // WhatsApp : jamais par-dessus un bouton d'action ou du texte
+    for (const u of ['/','/maagalim/','/kalafim/','/nosim/had/']) { await pg.goto(base+u); const H=await pg.evaluate(()=>document.body.scrollHeight);
+      for (let y=0;y<H;y+=380){ await pg.evaluate(y=>scrollTo(0,y),y); await pg.waitForTimeout(420);
+        const o=await pg.evaluate(()=>{const w=document.querySelector('.wa');if(getComputedStyle(w).opacity<.5)return null;const r=w.getBoundingClientRect();
+          const hit=q=>!(q.right<r.left||q.left>r.right||q.bottom<r.top||q.top>r.bottom);const bad=[];
+          document.querySelectorAll('main a.btn, main button.btn').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&q.bottom>0&&q.top<innerHeight&&hit(q))bad.push('BTN:'+e.textContent.trim().slice(0,20))});
+          document.querySelectorAll('main p,main h1,main h2,main h3,main li,main summary,.after').forEach(e=>{const rg=document.createRange();rg.selectNodeContents(e);for(const q of rg.getClientRects()){if(q.width>0&&q.bottom>0&&q.top<innerHeight&&hit(q)){bad.push(e.tagName+':'+(e.textContent||'').trim().slice(0,20));break}}});
+          return bad});
+        if(o&&o.length){errs.push(`WhatsApp chevauche ${u} @${y}: ${o.slice(0,2)}`);break} } }
+  }
   const ctx2=await b.newContext({viewport:vp,reducedMotion:'reduce'}); const p2=await ctx2.newPage(); await p2.goto(base+'/');
   const rm=await p2.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.sentier-trace')).strokeDashoffset)); if(rm!==0)errs.push(`${name}: reduced-motion : sentier non posé (${rm})`); await ctx2.close();
   await ctx.close();

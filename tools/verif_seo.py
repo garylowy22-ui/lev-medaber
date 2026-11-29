@@ -48,6 +48,8 @@ for f in sorted(pages):
     if re.search(r"[A-Za-z]{4,}", re.sub(r"<(script|style)[\s\S]*?</\1>|<[^>]+>|&\w+;","",raw)): 
         txt=re.sub(r"<(script|style)[\s\S]*?</\1>|<[^>]+>|&\w+;","",raw); lat=set(re.findall(r"[A-Za-z]{4,}",txt)); lat-= {"Pexels","License"}
         if lat: warns.append(f"{rel}: mots latins dans le texte: {sorted(lat)[:5]}")
+    if 'להמחשה' in raw: e("étiquette « להמחשה » à retirer")
+    if re.search(r'<img[^>]*alt=""[^>]*class="fit"', raw): e('photo sans alt')
     # sauts de niveaux de titre
     for a,b in zip(p.hs,p.hs[1:]):
         if b-a>1: warns.append(f"{rel}: saut de titre h{a}->h{b}")
