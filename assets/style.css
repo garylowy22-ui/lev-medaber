@@ -114,3 +114,39 @@ main>section,main>div,main>article{position:relative;z-index:1}
 .panel:hover::after,.links a:hover::after{transform:none}
 @media (max-width:860px){.split{grid-template-columns:1fr;gap:26px}.sentier{width:18px;inset-inline-end:1px}.ph-arch{border-radius:110px 110px 16px 16px}}
 @media (prefers-reduced-motion:reduce){.sentier-trace{stroke-dashoffset:0!important}.rev h2::after{transform:none;transition:none}.ph img{transform:none!important}.panel::after,.links a::after{transition:none}}
+
+/* ================= Édition : typographie, scrollytelling, micro-interactions ================= */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+/* typographie de revue : titres plus fins et plus aérés, filet devant le surtitre, texte à mesure confortable */
+h1{font-weight:400;letter-spacing:-.012em;line-height:1.1;font-size:clamp(36px,5.8vw,66px)}
+h2{font-weight:400;letter-spacing:-.008em}
+.eyebrow{display:flex;align-items:center;gap:14px;text-transform:none;letter-spacing:.08em;font-size:14px;color:var(--ochre)}
+.eyebrow::before{content:"";width:38px;height:1px;background:#b58a35;flex:none}
+.lead{font-size:clamp(18px,1.8vw,21px);line-height:1.95;max-width:34em}
+.wrap{padding-block:clamp(64px,9vw,120px)}
+.article{max-width:680px}.article p{font-size:19.5px;line-height:2;margin-bottom:1.3em}.article .lead{font-size:23px;line-height:1.7;color:var(--ink);margin-bottom:1.4em}
+.tip{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",Georgia,serif;font-size:21px!important;line-height:1.7!important;border-inline-start:2px solid #b58a35;background:transparent;border-radius:0;padding:6px 22px;color:var(--sage-d)}
+.panel .num{font-weight:300;font-size:56px}
+.panel h3{letter-spacing:-.005em}
+.legende{letter-spacing:.04em}
+/* jalon : un petit losange se pose devant chaque titre de section quand elle apparaît */
+.rev h2::before{content:"";display:inline-block;width:9px;height:9px;background:#b58a35;transform:rotate(45deg) scale(0);margin-inline-end:14px;vertical-align:middle;position:relative;top:-3px;transition:transform .9s cubic-bezier(.3,.7,.2,1) .1s}
+.rev.on h2::before{transform:rotate(45deg) scale(1)}
+/* défilement éditorial : les éléments se posent un à un, avec une inertie douce */
+.st{opacity:0;transform:translateY(20px);transition:opacity 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.st.on{opacity:1;transform:none}
+.panel.st.on:hover,.links a.st.on:hover{transform:translateY(-4px)}
+/* micro-interactions : posées, chaleureuses, sans à-coups */
+.btn{position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),background .5s,box-shadow .5s}
+.btn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) 120%,rgba(255,236,190,.38),transparent 62%);opacity:0;transition:opacity .6s}
+.btn:hover{box-shadow:0 10px 24px rgba(79,98,68,.28)}.btn:hover::after{opacity:1}
+.btn:active{transform:translateY(1px) scale(.985);transition-duration:.12s}
+.btn.ghost:hover{box-shadow:0 6px 18px rgba(120,90,40,.14)}
+.article a,.lead a,.crumbs a,main p>a:not(.btn){text-decoration:none;background:linear-gradient(#b58a35,#b58a35) 100% 100%/0 1px no-repeat;transition:background-size .6s cubic-bezier(.2,.7,.2,1),color .4s;padding-bottom:2px}
+.article a:hover,.lead a:hover,.crumbs a:hover,main p>a:not(.btn):hover{background-size:100% 1px}
+.deck{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.deck:hover{transform:rotate(-1.5deg)}.deck:active{transform:scale(.98)}
+.modes label{transition:background .5s,color .5s}.faq summary{transition:color .4s,padding .5s cubic-bezier(.2,.7,.2,1)}.faq summary:hover{padding-inline-start:10px;color:var(--ochre)}
+header.top nav a:not(.logo):not(.btn){transition:border-color .5s,color .4s}.logo-img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.logo:hover .logo-img{transform:rotate(-6deg) scale(1.04)}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.st{opacity:1;transform:none;transition:none}.rev h2::before{transform:rotate(45deg) scale(1);transition:none}.btn,.btn::after,.deck,.logo-img,.faq summary{transition:none}.btn:active{transform:none}}
+.article .ph{margin:10px 0 44px}.hub-ph{margin-bottom:8px}

@@ -14,7 +14,7 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   pg.on('console',m=>{if(m.type()==='error')errs.push(`${name} console: ${m.text()}`)}); pg.on('pageerror',e=>errs.push(`${name} js: ${e.message}`));
   for (const u of pages) {
     await pg.goto(base+u,{waitUntil:'load'});
-    await pg.evaluate(()=>{document.querySelectorAll('.rev').forEach(e=>e.classList.add('on'));document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')});
+    await pg.evaluate(()=>{document.querySelectorAll('.rev,.st').forEach(e=>e.classList.add('on'));document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')});
     await pg.waitForLoadState('networkidle');
     const r = await pg.evaluate(()=>({dir:getComputedStyle(document.body).direction,over:document.documentElement.scrollWidth-innerWidth,
       broken:[...document.images].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src.split('/').pop())}));
