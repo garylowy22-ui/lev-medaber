@@ -9,11 +9,24 @@
     "date_iso": "2027-01-06",
     "date_he": "יום רביעי, 6 בינואר 2027",
     "rencontres": 6,
-    "heure": "",
-    "adresse": "",
+    "heure": "20:30 עד 22:30",
+    "adresse": "מתנ״ס קדימה-צורן",
     "prix": "דאנה (תרומה חופשית)",
-    "_note": "heure et adresse vides = non communiquées : le site écrit « envoyées aux inscrits » et n'émet pas de données inventées."
+    "_note": "heure et adresse vides = non communiquées : le site écrit « envoyées aux inscrits » et n'émet pas de données inventées.",
+    "dates_suite": "ייקבעו בהמשך",
+    "start_iso": "2027-01-06T20:30:00+02:00",
+    "end_iso": "2027-01-06T22:30:00+02:00"
   },
-  "jeu": { "prix": "", "_note": "prix vide = « sur demande par WhatsApp »" },
-  "zones": ["השרון", "עמק חפר", "נתניה", "רעננה", "חדרה", "קדימה-צורן"]
+  "jeu": {
+    "prix": "89 ₪",
+    "_note": "prix vide = « sur demande par WhatsApp »"
+  },
+  "zones": [
+    "השרון",
+    "עמק חפר",
+    "נתניה",
+    "רעננה",
+    "חדרה",
+    "קדימה-צורן"
+  ]
 }

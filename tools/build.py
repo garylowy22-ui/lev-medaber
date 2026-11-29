@@ -6,6 +6,7 @@ from urllib.parse import quote
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/"tools"))
 from contenu import NOSIM
+LOGO = (ROOT/'assets/logo.png').exists()
 S = json.loads((ROOT/"data/site.json").read_text(encoding="utf-8"))
 CARTES = json.loads((ROOT/"data/cartes.json").read_text(encoding="utf-8"))
 BASE, NOM, CH = S["base_url"], S["nom"], S["cercle_hommes"]
@@ -20,13 +21,15 @@ def jl(o): return '<script type="application/ld+json">'+json.dumps(o, ensure_asc
 PAGES = []  # (path, html, priority)
 
 def heure_adresse():
-    h = f"שעה: {CH['heure']}" if CH["heure"] else "השעה והכתובת המדויקת נשלחות לנרשמים"
+    h = f"בשעות {CH['heure']}" if CH["heure"] else "השעה נשלחת לנרשמים"
+    if CH["adresse"]: h += f", ב{CH['adresse']}"
+    elif not CH["heure"]: h = "השעה והכתובת המדויקת נשלחות לנרשמים"
     return h
 def event_ld():
     return {"@context":"https://schema.org","@type":"Event","name":f"מעגל גברים ב{CH['ville']}: מחזור של {CH['rencontres']} מפגשים",
-     "description":"מעגל הקשבה לגברים: מקום לדבר מהלב ולהקשיב מהלב, במחזור של שישה מפגשים.","startDate":CH["date_iso"],
+     "description":"מעגל הקשבה לגברים: מקום לדבר מהלב ולהקשיב מהלב, במחזור של שישה מפגשים.","startDate":CH.get("start_iso",CH["date_iso"]),"endDate":CH.get("end_iso",CH["date_iso"]),
      "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
-     "location":{"@type":"Place","name":CH["ville"],"address":{"@type":"PostalAddress","addressLocality":CH["ville"],"addressCountry":"IL"}},
+     "location":{"@type":"Place","name":CH["adresse"] or CH["ville"],"address":{"@type":"PostalAddress","addressLocality":CH["ville"],"addressCountry":"IL"}},
      "organizer":{"@type":"Person","name":"גארי","url":BASE+"/"},"url":BASE+"/maagalim/"}
 def biz_ld():
     return {"@context":"https://schema.org","@type":"LocalBusiness","name":NOM,"url":BASE+"/","telephone":"+"+S["whatsapp"],
@@ -58,12 +61,13 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/hero.
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
 {'<meta name="robots" content="noindex">' if path=="404.html" else ''}<meta name="theme-color" content="#f6eee0">
 <link rel="stylesheet" href="{up}assets/style.css">
+{f'<link rel="icon" href="{up}assets/logo.png" type="image/png">' if LOGO else ''}
 {''.join(jl(x) for x in ld)}
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן</a>
 <header class="top"><nav aria-label="תפריט ראשי">
-<a class="logo" href="{up or './'}">{NOM}</a>
+<a class="logo" href="{up or './'}">{f'<img class="logo-img" src="{up}assets/logo.png" alt="" height="44"><span class="sr">{NOM}</span>' if LOGO else NOM}</a>
 {a("maagalim/","המעגלים","m")}{a("nosim/","נושאים","n")}{a("kalafim/","הקלפים","k")}<a href="{up}#apropos">עליי</a><a href="{up}#faq">שאלות</a><a class="btn" href="{WA_JOIN}" rel="noopener">הצטרפות</a>
 </nav></header>
 <main id="main">
@@ -91,12 +95,12 @@ def faq_items():
      ("כמה זה עולה?","המעגלים הראשונים בתרומה חופשית (דאנה), כי אנחנו לומדים יחד."),
      ("זה טיפול?","המפגשים אינם טיפול ואינם תחליף לטיפול."),
      ("אפשר אונליין?","המפגשים הראשונים הם פנים אל פנים, בקבוצות קטנות. אונליין יתאפשר בהמשך."),
-     ("איך מזמינים את חפיסת הקלפים?","בהודעת וואטסאפ. אחזור אליכם עם המחיר ועם דרך המסירה. אפשר גם לנסות כמה קלפים בחינם בעמוד הקלפים."),
+     ("איך מזמינים את חפיסת הקלפים?",f"בהודעת וואטסאפ. מחיר החפיסה {S['jeu']['prix']}, ואחזור אליכם עם דרך המסירה. אפשר גם לנסות כמה קלפים בחינם בעמוד הקלפים."),
     ]
 def faq_html(items): return '<div class="faq">'+"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q,a in items)+"</div>"
 def faq_ld(items): return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]}
 
-men_meta = f'''<ul class="meta"><li>מתחיל ב{CH['date_he']}</li><li>מחזור של {CH['rencontres']} מפגשים, באותה קבוצה</li><li>{E(CH['ville'])}</li><li>{E(heure_adresse())}</li><li>{E(CH['prix'])}</li></ul>'''
+men_meta = f'''<ul class="meta"><li>מתחיל ב{CH['date_he']}</li><li>מחזור של {CH['rencontres']} מפגשים, באותה קבוצה</li><li>{E(heure_adresse())}</li><li>{E(CH['prix'])}</li></ul>'''
 
 # ---------- HOME ----------
 fa = faq_items()
@@ -178,7 +182,7 @@ mg = f'''
  <p>מרחב בין גברים: כנות, שקט ואחווה. אנחנו נפגשים באותה קבוצה {CH['rencontres']} פעמים, כדי שיהיה זמן להכיר, להאט, ולאט לאט לדבר ביותר אמת. מתחילים ב{CH['date_he']}.</p></div>
  {men_meta}
  <div class="actions">{cta("להרשמה בוואטסאפ", WA_MEN)}</div>
- <p style="color:var(--soft);font-size:16px;margin:8px 0 0">מועדי המפגשים הבאים יימסרו בהרשמה. ההרשמה בהודעה אחת, בלי טפסים.</p></div></section>
+ <p style="color:var(--soft);font-size:16px;margin:8px 0 0">מועדי חמשת המפגשים הבאים {CH.get('dates_suite','יימסרו בהרשמה')}. ההרשמה בהודעה אחת, בלי טפסים.</p></div></section>
 <section class="wrap narrow" style="padding-top:0"><h2>סוגי המפגשים</h2><div class="grid">
  <div class="panel"><h3>מעגל פתוח</h3><p>ערב של דיבור והקשבה, לכל מי שרוצה להיות חלק.</p></div>
  <div class="panel"><h3>סדנאות</h3><p>מפגש ממוקד סביב נושא אחד, עם תרגילים מהמסורת של מעגל ההקשבה.</p></div>
@@ -233,7 +237,7 @@ kal = f'''<section class="wrap narrow"><p class="crumbs"><a href="../">לב מד
 <section class="sec-alt"><div class="wrap narrow">
  <h2>על החפיסה</h2>
  <p>החפיסה נועדה ללוות מעגל: פותחים בנר ובשקט, שולפים קלף, מי שמחזיק את חפץ הדיבור מדבר, וכולם מקשיבים. קלפי <strong>לב</strong> מזמינים לדבר מהלב, בגוף ראשון. קלפי <strong>הד</strong> מזמינים להחזיר למי שדיבר מה ששמענו, בלי עצות.</p>
- <p>אפשר לשחק גם לבד: קלף אחד, כמה נשימות, ומחברת. החפיסה הפיזית כוללת קלפים נוספים, כולל קלפי פתיחה, צ׳ק-אין וסיום, והסבר קצר איך משחקים. {('המחיר: '+S['jeu']['prix']) if S['jeu']['prix'] else 'את המחיר ודרך המסירה אשלח בהודעה.'}</p>
+ <p>אפשר לשחק גם לבד: קלף אחד, כמה נשימות, ומחברת. החפיסה הפיזית כוללת קלפים נוספים, כולל קלפי פתיחה, צ׳ק-אין וסיום, והסבר קצר איך משחקים. {('מחיר החפיסה: '+S['jeu']['prix']+'. ההזמנה בהודעה בוואטסאפ, ואחזור אליכם עם דרך המסירה.') if S['jeu']['prix'] else 'את המחיר ודרך המסירה אשלח בהודעה.'}</p>
  <div class="actions">{cta("להזמין את החפיסה בוואטסאפ", WA_DECK)}{cta("על המעגלים", "../maagalim/", "ghost")}</div></div></section>
 <script type="application/json" id="cartes-data">{data}</script>
 '''

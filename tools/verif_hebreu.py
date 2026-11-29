@@ -8,7 +8,7 @@ FIN = "ךםןףץ"; NORM = {"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"}
 warn = []
 for f in sorted(ROOT.rglob("*.html")):
     if ".git" in f.parts: continue
-    t = re.sub(r"<(script|style)[\s\S]*?</\1>","",f.read_text(encoding="utf-8")); t = re.sub(r"<[^>]+>"," ",t)
+    t = re.sub(r"<(script|style)[\s\S]*?</\1>","",f.read_text(encoding="utf-8")); t = re.sub(r"<[^>]+>"," ",t).replace("״","")
     rel = f.relative_to(ROOT).as_posix()
     for w in re.findall(r"[א-ת]+", t):
         if any(c in FIN for c in w[:-1]): warn.append(f"{rel}: lettre finale au milieu : {w}")

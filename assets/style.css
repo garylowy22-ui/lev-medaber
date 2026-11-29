@@ -88,3 +88,5 @@ footer.pied{border-top:1px solid var(--line);text-align:center;color:var(--soft)
 .rev{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rev.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rev{opacity:1;transform:none;transition:none}.card .inner{transition:none}.card.shown{animation:none}.btn,.links a{transition:none}}
 @media (max-width:860px){.hero,.feature,.about{grid-template-columns:1fr;gap:28px}.wrap{padding:52px 20px}.hero figure{max-width:420px}}
+
+.logo-img{display:block;height:44px;width:auto}.logo:has(.logo-img){display:flex;align-items:center}
