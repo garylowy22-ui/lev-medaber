@@ -33,14 +33,14 @@ def event_ld():
      "organizer":{"@type":"Person","name":"גארי","url":BASE+"/"},"url":BASE+"/maagalim/"}
 def biz_ld():
     return {"@context":"https://schema.org","@type":"LocalBusiness","name":NOM,"url":BASE+"/","telephone":"+"+S["whatsapp"],
-     "description":"מעגלי הקשבה ודיבור בשרון ובעמק חפר.","image":BASE+"/img/hero.jpg",
+     "description":"מעגלי הקשבה ודיבור בשרון ובעמק חפר.","logo":BASE+"/assets/logo.png","image":BASE+"/img/logo-og.jpg",
      "areaServed":[{"@type":"AdministrativeArea","name":"השרון"},{"@type":"AdministrativeArea","name":"עמק חפר"},
        {"@type":"City","name":"נתניה"},{"@type":"City","name":"רעננה"},{"@type":"City","name":"חדרה"},{"@type":"City","name":CH["ville"]}]}
 def crumbs_ld(items):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":i+1,"name":n,"item":BASE+p} for i,(n,p) in enumerate(items)]}
 
-def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/hero.jpg", nav=""):
+def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/logo-og.jpg", nav=""):
     depth = path.count("/")
     up = BASE+"/" if path=="404.html" else "../"*depth
     url = BASE + "/" + path.replace("index.html","")
@@ -61,19 +61,20 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/hero.
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
 {'<meta name="robots" content="noindex">' if path=="404.html" else ''}<meta name="theme-color" content="#f6eee0">
 <link rel="stylesheet" href="{up}assets/style.css">
-{f'<link rel="icon" href="{up}assets/logo.png" type="image/png">' if LOGO else ''}
+{f'<link rel="icon" href="{up}assets/logo-embleme.png" type="image/png">' if LOGO else ''}
 {''.join(jl(x) for x in ld)}
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן</a>
 <header class="top"><nav aria-label="תפריט ראשי">
-<a class="logo" href="{up or './'}">{f'<img class="logo-img" src="{up}assets/logo.png" alt="" height="44"><span class="sr">{NOM}</span>' if LOGO else NOM}</a>
+<a class="logo" href="{up or './'}">{f'<img class="logo-img" src="{up}assets/logo-embleme.png" alt="" width="54" height="54"><span>{NOM}</span>' if LOGO else NOM}</a>
 {a("maagalim/","המעגלים","m")}{a("nosim/","נושאים","n")}{a("kalafim/","הקלפים","k")}<a href="{up}#apropos">עליי</a><a href="{up}#faq">שאלות</a><a class="btn" href="{WA_JOIN}" rel="noopener">הצטרפות</a>
 </nav></header>
 <main id="main">
 {body}
 </main>
 <footer class="pied">
+{f'<img src="{up}assets/logo.png" width="150" height="156" alt="לוגו לב מדבר: מדורה ולב מעשן בתוך מעגל" loading="lazy" style="width:150px;height:auto;margin-bottom:10px">' if LOGO else ''}
 <p>אנו שואפים שהאתר יהיה נגיש לכולם. נתקלתם בקושי? <a href="{WA_JOIN}" rel="noopener">כתבו לנו</a></p>
 <p>האתר אינו אוסף מידע אישי; פנייה בוואטסאפ מועברת ישירות אליי. המפגשים אינם טיפול ואינם תחליף לטיפול.</p>
 <p>תמונות להמחשה · צילומים: <bdi>Pexels (Pexels License)</bdi></p>
