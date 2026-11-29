@@ -179,6 +179,8 @@ home = f'''
 
 <section id="faq" class="wrap narrow rev"><h2>שאלות נפוצות</h2>{faq_html(fa)}</section>
 
+<div class="wrap band">{ph("ciel-arbres","","ph-band")}</div>
+
 <section id="contact" class="wrap cta-band rev"><h2>הצטרפות</h2>
  <p>שלחו לי הודעה עם השם והמעגל שמעניין אתכם, ואחזור אליכם עם התאריך הקרוב. אני לא שולח שום דבר אחר.</p>{cta("אני רוצה להצטרף", WA_JOIN)}</section>
 '''

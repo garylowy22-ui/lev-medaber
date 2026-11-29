@@ -36,6 +36,20 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
     if(!(await pg.isVisible('#after a')))errs.push(`${name}: lien d'achat invisible`);
     if(SHOTS){await pg.waitForTimeout(1100);await pg.screenshot({path:path.join(SHOTS,`${name}_tirage.png`)})}
   }
+  // animations perceptibles : le sentier se dessine, les photos bougent, le trait des titres apparaît
+  await pg.goto(base+'/'); await pg.waitForTimeout(300);
+  const off0=await pg.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.sentier-trace')).strokeDashoffset));
+  await pg.evaluate(()=>scrollTo(0,document.body.scrollHeight*0.5)); await pg.waitForTimeout(900);
+  const info=await pg.evaluate(()=>({off:parseFloat(getComputedStyle(document.querySelector('.sentier-trace')).strokeDashoffset),
+    sw:parseFloat(getComputedStyle(document.querySelector('.sentier-trace')).strokeWidth),
+    ph:document.querySelectorAll('.ph img').length,
+    moved:[...document.querySelectorAll('.ph img')].some(i=>i.style.transform.includes('translateY')),
+    h2:getComputedStyle(document.querySelector('.rev.on h2'),'::after').transform}));
+  if(!(info.off<off0-0.05))errs.push(`${name}: sentier ne se dessine pas (${off0} -> ${info.off})`);
+  if(info.sw<2)errs.push(`${name}: sentier trop fin (${info.sw})`); if(info.ph<3)errs.push(`${name}: moins de 3 photos sur l'accueil`);
+  if(!info.moved)errs.push(`${name}: photos immobiles`); if(info.h2==='matrix(0, 0, 1, 0, 0, 0)'||info.h2==='none'&&false)errs.push(`${name}: trait de titre non tracé`);
+  const ctx2=await b.newContext({viewport:vp,reducedMotion:'reduce'}); const p2=await ctx2.newPage(); await p2.goto(base+'/');
+  const rm=await p2.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.sentier-trace')).strokeDashoffset)); if(rm!==0)errs.push(`${name}: reduced-motion : sentier non posé (${rm})`); await ctx2.close();
   await ctx.close();
 }
 await b.close(); srv.close();

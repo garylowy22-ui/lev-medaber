@@ -44,7 +44,7 @@ function upd(){tick=false;var vh=innerHeight;
  if(path&&main){var r=main.getBoundingClientRect(),p=(vh*.7-r.top)/r.height;p=Math.max(0,Math.min(1,p));
   if(p>(upd.max||0))upd.max=p; path.style.strokeDashoffset=1-upd.max}  /* le tracé reste posé : il ne se rétracte pas */
  imgs.forEach(function(im){var b=im.parentNode.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;
-  var k=((b.top+b.height/2)/vh-.5);im.style.transform='scale(1.08) translateY('+(k*-14).toFixed(1)+'px)'})}
+  var k=((b.top+b.height/2)/vh-.5);im.style.transform='scale(1.14) translateY('+(k*-34).toFixed(1)+'px)'})}
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
 })();
