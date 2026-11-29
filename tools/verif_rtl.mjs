@@ -64,7 +64,7 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
     if(st.exp!=='true'||!st.open||st.vis!=='visible')errs.push('burger: ne s\'ouvre pas'); if(st.n<6)errs.push(`burger: ${st.n} liens (<6)`);
     await pg.keyboard.press('Escape'); await pg.waitForTimeout(600);
     st=await pg.evaluate(()=>({exp:document.getElementById('burger').getAttribute('aria-expanded'),vis:getComputedStyle(document.getElementById('drawer')).visibility})); if(st.exp!=='false'||st.vis==='visible')errs.push('burger: Échap ne ferme pas');
-    await pg.click('#burger'); await pg.waitForTimeout(500); await pg.mouse.click(40,600); await pg.waitForTimeout(600);
+    await pg.click('#burger'); await pg.waitForTimeout(500); await pg.mouse.click(372,600); await pg.waitForTimeout(600);
     st=await pg.evaluate(()=>document.getElementById('burger').getAttribute('aria-expanded')); if(st!=='false')errs.push('burger: le fond ne ferme pas');
     await pg.click('#burger'); await pg.waitForTimeout(500); await pg.click('#drawer a[href$="#faq"]'); await pg.waitForTimeout(700);
     st=await pg.evaluate(()=>document.getElementById('burger').getAttribute('aria-expanded')); if(st!=='false')errs.push('burger: un lien ne ferme pas le tiroir');
