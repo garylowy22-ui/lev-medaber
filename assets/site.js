@@ -1,0 +1,37 @@
+(function(){
+var el=document.getElementById('cartes-data');if(!el)return;
+var ALL=JSON.parse(el.textContent),mode='solo',bag=[],busy=false;
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(s){return document.querySelector(s)};
+var deck=$('#deck'),card=$('#card'),txt=$('#card-txt'),fam=$('#card-fam'),sub=$('#card-sub'),after=$('#after'),help=$('#mode-help'),live=$('#live');
+var HELP={solo:'לב בלבד: שאלות להתבוננות אישית, לבד עם עצמי.',group:'לב והד: לשניים או לקבוצה. מי שמדבר, ומי שמחזיר הד.'};
+var SUB={lev:'לדבר מהלב, בגוף ראשון',had:'הד: להחזיר בלי עצות'};
+function pool(){return ALL.filter(function(c){return mode==='group'||c.famille==='lev'})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function refill(){bag=shuffle(pool())}
+function draw(){
+ if(busy)return;busy=true;
+ if(!bag.length)refill();
+ var c=bag.pop();
+ card.className='card shown '+c.famille;
+ fam.textContent=c.label;txt.textContent=c.texte;sub.textContent=SUB[c.famille];
+ live.textContent=c.label+': '+c.texte;
+ deck.style.display='none';after.classList.add('on');
+ var done=function(){card.classList.add('revealed');busy=false;$('#again').focus({preventScroll:true})};
+ if(reduce){done()}else{void card.offsetWidth;setTimeout(done,420)}
+}
+function again(){
+ if(reduce){draw();return}
+ card.classList.remove('revealed');busy=false;setTimeout(draw,550);
+}
+deck.addEventListener('click',draw);
+$('#again').addEventListener('click',again);
+document.querySelectorAll('input[name=mode]').forEach(function(r){r.addEventListener('change',function(){
+ mode=r.value;help.textContent=HELP[mode];bag=[];
+ card.className='card';after.classList.remove('on');deck.style.display='';live.textContent='';
+})});
+help.textContent=HELP[mode];
+})();
+(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches,els=document.querySelectorAll('.rev');
+if(r||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.1});els.forEach(function(e){o.observe(e)});})();

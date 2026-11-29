@@ -3,163 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>לב מדבר | מקום לדבר מהלב ולהקשיב מהלב</title>
-<meta name="description" content="מעגלי דיבור והקשבה: יושבים במעגל, אחד מדבר וכולם מקשיבים. מקום לדבר מהלב ולהקשיב מהלב, בקבוצות קטנות.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="he_IL">
-<meta property="og:title" content="לב מדבר | מקום לדבר מהלב ולהקשיב מהלב">
-<meta property="og:description" content="מעגלי דיבור והקשבה: יושבים במעגל, אחד מדבר וכולם מקשיבים. מקום לדבר מהלב ולהקשיב מהלב, בקבוצות קטנות.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="לב מדבר | מקום לדבר מהלב ולהקשיב מהלב">
-<meta name="twitter:description" content="מעגלי דיבור והקשבה: יושבים במעגל, אחד מדבר וכולם מקשיבים. מקום לדבר מהלב ולהקשיב מהלב, בקבוצות קטנות.">
-<meta name="theme-color" content="#16100c">
-<style>
-  :root{--fond:#14100c;--fond2:#1d1610;--texte:#f0e7d8;--doux:#c9bba2;--or:#e8c27a;--accent:#b4501a;--braise:#e07a35;--bord:#3d2d20}
-  *{box-sizing:border-box}html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Heebo","Assistant",system-ui,"Segoe UI",Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.8;font-size:18px;overflow-x:hidden}
-  h1,h2,h3,.num,.marque{font-family:"Frank Ruhl Libre","David Libre","Times New Roman",serif;font-weight:500}
-  a:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-  header{position:fixed;inset-inline:0;top:0;z-index:20;background:linear-gradient(rgba(20,16,12,.92),rgba(20,16,12,0))}
-  nav{max-width:1180px;margin:auto;display:flex;gap:26px;align-items:center;padding:16px 24px;flex-wrap:wrap}
-  nav .logo{font-family:"Frank Ruhl Libre",serif;font-size:24px;margin-inline-end:auto;color:var(--or)}
-  nav a{color:var(--texte);text-decoration:none;font-size:16px;opacity:.9}nav a:hover{color:var(--or)}
-  section{max-width:1180px;margin:auto;padding:96px 24px}
-  /* HERO plein cadre */
-  .hero{position:relative;max-width:none;min-height:100vh;min-height:100svh;padding:0;display:flex;align-items:flex-start;overflow:hidden}
-  .hero-photo{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:50% 72%;will-change:transform;transition:transform .25s ease-out}
-  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,16,12,.94) 0,rgba(20,16,12,.86) 30%,rgba(20,16,12,.5) 52%,rgba(20,16,12,0) 74%,#14100c 100%);z-index:1}
-  .hero::after{content:"";position:absolute;left:50%;bottom:4%;width:min(620px,90%);height:340px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(224,122,53,.30),transparent 68%);animation:braise 9s ease-in-out infinite;z-index:1;pointer-events:none}
-  .hero .contenu{position:relative;z-index:2;max-width:1180px;width:100%;margin:auto;padding:15vh 24px 0;text-shadow:0 2px 18px rgba(0,0,0,.85)}
-  .hero .marque{font-size:clamp(64px,13vw,150px);line-height:.95;margin:0;color:var(--or);letter-spacing:.01em}
-  .hero h1{font-size:clamp(24px,3.4vw,40px);margin:14px 0 8px;font-weight:400;max-width:720px}
-  .hero p{color:#f0e7d8;max-width:560px;margin:0 0 22px;font-size:19px}
-  .hero p.dana{display:inline-block;margin:0 0 26px;padding:6px 16px;border:1px solid var(--or);border-radius:999px;color:var(--or);font-size:16px;background:rgba(20,16,12,.7)}
-  .legende{position:absolute;bottom:8px;inset-inline-start:12px;z-index:3;font-size:13px;color:#fff;background:rgba(20,16,12,.7);padding:2px 10px;border-radius:999px}
-  .btn{display:inline-block;background:var(--accent);color:#fff;padding:15px 34px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--or);box-shadow:0 0 26px rgba(224,122,53,.30);transition:background .2s,transform .2s}
-  .btn:hover{background:#c4601f;transform:translateY(-2px)}
-  h2{font-size:clamp(30px,4vw,46px);margin:0 0 14px;color:#fff;line-height:1.2}
-  .intro{max-width:660px;color:var(--doux);margin:0 0 48px}
-  /* PRINCIPES : grande typo numérotée, sans boîtes */
-  #principes .grille{display:grid;gap:0;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--bord)}
-  #principes .carte{padding:30px 22px 8px;border-inline-start:1px solid var(--bord);background:none;border-radius:0;counter-increment:p}
-  #principes .carte:first-child{border-inline-start:0}
-  #principes .carte::before{content:"0" counter(p);display:block;font-family:"Frank Ruhl Libre",serif;font-size:54px;line-height:1;color:var(--braise);opacity:.9;margin-bottom:14px}
-  #principes .carte h3{margin:0 0 8px;font-size:23px;color:var(--or)}#principes .carte p{margin:0;color:var(--texte);font-size:17px}
-  .hesder{margin:64px 0 0;padding:44px 48px;background:linear-gradient(120deg,#2a1a0e,#1d1610);border:1px solid var(--bord);border-radius:6px;display:grid;gap:18px;grid-template-columns:minmax(180px,1fr) 2fr;align-items:center}
-  .hesder h3{margin:0;font-size:clamp(28px,3.4vw,40px);color:var(--or)}
-  .hesder ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:1fr 1fr}
-  .hesder li{padding-inline-start:20px;position:relative}.hesder li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:8px;height:8px;border-radius:50%;background:var(--braise)}
-  /* A PROPOS */
-  .apropos{display:grid;gap:56px;grid-template-columns:5fr 6fr;align-items:center}
-  .apropos .photo-fig{margin:0;border-radius:4px;overflow:hidden;position:relative}
-  .apropos .photo-fig img{display:block;width:100%;height:auto}
-  .apropos p{font-size:20px;color:var(--texte)}
-  /* CERCLES : lignes éditoriales */
-  #services .grille{display:block;border-top:1px solid var(--bord)}
-  #services .carte{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:baseline;padding:30px 4px;border-bottom:1px solid var(--bord);background:none;border-radius:0;transition:padding .25s,background .25s}
-  #services .carte:hover{padding-inline-start:18px;background:linear-gradient(90deg,transparent,rgba(224,122,53,.07))}
-  #services .carte h3{margin:0;font-size:clamp(26px,3vw,36px);color:var(--or)}#services .carte p{margin:0;color:var(--texte)}
-  .prochain{margin:36px 0 0;padding:18px 22px;border-inline-start:3px solid var(--braise);background:var(--fond2);color:var(--or);font-size:19px}
-  .sep{position:relative;max-width:none;height:420px;padding:0;overflow:hidden}
-  .sep img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
-  .sep::before,.sep::after{content:"";position:absolute;inset-inline:0;height:120px;z-index:1;pointer-events:none}
-  .sep::before{top:0;background:linear-gradient(var(--fond),transparent)}.sep::after{bottom:0;background:linear-gradient(transparent,var(--fond))}
-  #faq{max-width:820px}
-  .faq-item{border-bottom:1px solid var(--bord)}
-  .faq-item summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:20px;color:var(--or);list-style:none;position:relative;padding-inline-end:30px}
-  .faq-item summary::-webkit-details-marker{display:none}.faq-item summary::after{content:"+";position:absolute;inset-inline-end:0;top:14px;color:var(--braise);font-size:28px}
-  .faq-item[open] summary::after{content:"\2212"}.faq-item p{margin:0 0 20px;color:var(--texte)}
-  #contact{text-align:center;padding-block:110px}#contact p{color:var(--doux);max-width:560px;margin:0 auto 28px}
-  footer.pied{text-align:center;color:var(--doux);padding:36px 20px 96px;border-top:1px solid var(--bord);font-size:15px}footer.pied p{margin:6px auto;max-width:600px}
-  .wa{position:fixed;bottom:20px;left:20px;background:#0f7a41;color:#fff;border-radius:999px;padding:14px 20px;text-decoration:none;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.45);z-index:25}
-  .rev{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.rev.on{opacity:1;transform:none}
-  @keyframes braise{0%,100%{opacity:.55;transform:translateX(-50%) scale(.95)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
-  @media (prefers-reduced-motion:reduce){.hero::after{animation:none}.rev{opacity:1;transform:none;transition:none}.hero-photo{transition:none}html{scroll-behavior:auto}}
-  @media (max-width:860px){#principes .grille{grid-template-columns:1fr 1fr}#principes .carte:nth-child(odd){border-inline-start:0}.hesder{grid-template-columns:1fr;padding:30px 24px}.hesder ul{grid-template-columns:1fr}.apropos{grid-template-columns:1fr;gap:30px}#services .carte{grid-template-columns:1fr;gap:6px}.sep{height:260px}section{padding:64px 20px}nav{gap:14px}nav a{font-size:15px}}
-  @media (max-width:520px){#principes .grille{grid-template-columns:1fr}#principes .carte{border-inline-start:0;border-bottom:1px solid var(--bord)}.hero .contenu{padding-top:13vh}}
-</style>
-<style>.grille{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(max-width:600px){.grille{grid-template-columns:1fr!important}}.wa{transition:opacity .25s}</style><link rel="canonical" href="https://garylowy22-ui.github.io/lev-medaber/"></head>
+<title>לב מדבר | מעגלי הקשבה ודיבור בשרון ובעמק חפר</title>
+<meta name="description" content="מעגלי הקשבה ודיבור בשרון ובעמק חפר: מקום לדבר מהלב ולהקשיב מהלב, בקבוצות קטנות. מעגל גברים בקדימה-צורן מ-6 בינואר.">
+<link rel="canonical" href="https://garylowy22-ui.github.io/lev-medaber/">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="לב מדבר">
+<meta property="og:title" content="לב מדבר | מעגלי הקשבה ודיבור בשרון ובעמק חפר"><meta property="og:description" content="מעגלי הקשבה ודיבור בשרון ובעמק חפר: מקום לדבר מהלב ולהקשיב מהלב, בקבוצות קטנות. מעגל גברים בקדימה-צורן מ-6 בינואר."><meta property="og:url" content="https://garylowy22-ui.github.io/lev-medaber/"><meta property="og:image" content="https://garylowy22-ui.github.io/lev-medaber/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="לב מדבר | מעגלי הקשבה ודיבור בשרון ובעמק חפר"><meta name="twitter:description" content="מעגלי הקשבה ודיבור בשרון ובעמק חפר: מקום לדבר מהלב ולהקשיב מהלב, בקבוצות קטנות. מעגל גברים בקדימה-צורן מ-6 בינואר.">
+<meta name="theme-color" content="#f6eee0">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "לב מדבר", "url": "https://garylowy22-ui.github.io/lev-medaber/", "telephone": "+972548726639", "description": "מעגלי הקשבה ודיבור בשרון ובעמק חפר.", "image": "https://garylowy22-ui.github.io/lev-medaber/img/hero.jpg", "areaServed": [{"@type": "AdministrativeArea", "name": "השרון"}, {"@type": "AdministrativeArea", "name": "עמק חפר"}, {"@type": "City", "name": "נתניה"}, {"@type": "City", "name": "רעננה"}, {"@type": "City", "name": "חדרה"}, {"@type": "City", "name": "קדימה-צורן"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "חייבים לדבר?", "acceptedAnswer": {"@type": "Answer", "text": "אין חובה לדבר: תמיד אפשר לומר ״אני עובר״."}}, {"@type": "Question", "name": "מה קורה במעגל?", "acceptedAnswer": {"@type": "Answer", "text": "יושבים במעגל. במרכז נר וחפץ דיבור. מי שמחזיק את החפץ מדבר, וכולם מקשיבים. אין עצות ואין שיפוטים."}}, {"@type": "Question", "name": "איפה המעגלים?", "acceptedAnswer": {"@type": "Answer", "text": "המעגל הקרוב הוא בקדימה-צורן. מי שמגיע מנתניה, מרעננה, מחדרה, מעמק חפר או מהיישובים שבסביבה מוזמן להצטרף."}}, {"@type": "Question", "name": "כמה זה עולה?", "acceptedAnswer": {"@type": "Answer", "text": "המעגלים הראשונים בתרומה חופשית (דאנה), כי אנחנו לומדים יחד."}}, {"@type": "Question", "name": "זה טיפול?", "acceptedAnswer": {"@type": "Answer", "text": "המפגשים אינם טיפול ואינם תחליף לטיפול."}}, {"@type": "Question", "name": "אפשר אונליין?", "acceptedAnswer": {"@type": "Answer", "text": "המפגשים הראשונים הם פנים אל פנים, בקבוצות קטנות. אונליין יתאפשר בהמשך."}}, {"@type": "Question", "name": "איך מזמינים את חפיסת הקלפים?", "acceptedAnswer": {"@type": "Answer", "text": "בהודעת וואטסאפ. אחזור אליכם עם המחיר ועם דרך המסירה. אפשר גם לנסות כמה קלפים בחינם בעמוד הקלפים."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "מעגל גברים בקדימה-צורן: מחזור של 6 מפגשים", "description": "מעגל הקשבה לגברים: מקום לדבר מהלב ולהקשיב מהלב, במחזור של שישה מפגשים.", "startDate": "2027-01-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "קדימה-צורן", "address": {"@type": "PostalAddress", "addressLocality": "קדימה-צורן", "addressCountry": "IL"}}, "organizer": {"@type": "Person", "name": "גארי", "url": "https://garylowy22-ui.github.io/lev-medaber/"}, "url": "https://garylowy22-ui.github.io/lev-medaber/maagalim/"}</script>
+</head>
 <body>
-
-<header><nav aria-label="תפריט ראשי">
-  <span class="logo">לב מדבר</span>
-  <a href="#principes">איך זה עובד</a>
-  <a href="#services">המעגלים</a>
-  <a href="#apropos">עליי</a>
-  <a href="#faq">שאלות נפוצות</a>
-  <a href="#contact">הצטרפות</a>
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header class="top"><nav aria-label="תפריט ראשי">
+<a class="logo" href="./">לב מדבר</a>
+<a href="maagalim/">המעגלים</a><a href="nosim/">נושאים</a><a href="kalafim/">הקלפים</a><a href="#apropos">עליי</a><a href="#faq">שאלות</a><a class="btn" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">הצטרפות</a>
 </nav></header>
+<main id="main">
 
-<section class="hero">
-  <img class="hero-photo" src="img/hero.jpg" alt="אנשים יושבים סביב מדורה על החוף בשעת ערב" width="1200" height="1800" fetchpriority="high">
-  <span class="legende">תמונה להמחשה</span>
-  <div class="contenu">
-    <p class="marque" style="color:var(--or);max-width:none;margin:0">לב מדבר</p>
-    <h1>מקום לדבר מהלב ולהקשיב מהלב</h1>
-    <p>מעגלי דיבור והקשבה: יושבים במעגל, אחד מדבר וכולם מקשיבים. מקום לדבר מהלב ולהקשיב מהלב, בקבוצות קטנות.</p>
-    <p class="dana">המעגלים הראשונים בתרומה חופשית (דאנה)</p><br>
-    <a class="btn" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">אני רוצה להצטרף</a>
-  </div>
+<section class="wrap hero">
+ <div>
+  <p class="eyebrow">לב מדבר</p>
+  <h1>מעגלי הקשבה ודיבור בשרון ובעמק חפר</h1>
+  <p class="lead">מקום לדבר מהלב ולהקשיב מהלב. יושבים במעגל, אחד מדבר וכולם מקשיבים, בקבוצות קטנות.</p>
+  <p class="pill">המעגלים הראשונים בתרומה חופשית (דאנה)</p>
+  <div class="actions"><a class="btn " href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">אני רוצה להצטרף</a><a class="btn ghost" href="kalafim/" rel="noopener">לנסות את הקלפים</a></div>
+ </div>
+ <figure><img src="img/hero.jpg" width="1200" height="1800" fetchpriority="high" alt="אנשים יושבים במעגל סביב מדורה על החוף בשעת ערב"><span class="legende">תמונה להמחשה</span></figure>
 </section>
 
-<section id="principes" class="rev">
-  <h2>איך זה עובד</h2>
-  <p class="intro">יושבים במעגל. במרכז נר וחפץ דיבור. מי שמחזיק את החפץ מדבר, וכולם מקשיבים. אין עצות ואין שיפוטים, ואין חובה לדבר: תמיד אפשר לומר ״אני עובר״.</p>
-  <div class="grille">
-    <div class="carte"><h3>לדבר מהלב</h3><p>לספר מה חי בתוכי, בגוף ראשון, בלי להסביר ובלי להתגונן.</p></div>
-    <div class="carte"><h3>להקשיב מהלב</h3><p>להקשיב עד הסוף, בלי להכין תשובה בזמן שהאחר מדבר.</p></div>
-    <div class="carte"><h3>לדבר בקצרה ובאמת</h3><p>מעט מילים, ונכונות. מה שחשוב באמת.</p></div>
-    <div class="carte"><h3>לדבר באופן ספונטני</h3><p>מה שעולה כאן ועכשיו, לא מה שהכנתי מראש.</p></div>
-  </div>
-  <div class="hesder"><h3>ההסכם שלנו</h3><ul><li>מה שנאמר במעגל נשאר במעגל.</li><li>מדברים על עצמנו, בגוף ראשון.</li><li>בלי עצות ובלי שיפוט.</li><li>מקשיבים עד הסוף.</li></ul></div>
+<section id="principes" class="wrap rev">
+ <h2>איך זה עובד</h2>
+ <p class="lead">יושבים במעגל. במרכז נר וחפץ דיבור. מי שמחזיק את החפץ מדבר, וכולם מקשיבים. אין עצות ואין שיפוטים, ואין חובה לדבר: תמיד אפשר לומר ״אני עובר״.</p>
+ <div class="grid">
+  <div class="panel"><span class="num" aria-hidden="true">1</span><h3>לדבר מהלב</h3><p>לספר מה חי בתוכי, בגוף ראשון, בלי להסביר ובלי להתגונן.</p></div>
+  <div class="panel"><span class="num" aria-hidden="true">2</span><h3>להקשיב מהלב</h3><p>להקשיב עד הסוף, בלי להכין תשובה בזמן שהאחר מדבר.</p></div>
+  <div class="panel"><span class="num" aria-hidden="true">3</span><h3>לדבר בקצרה ובאמת</h3><p>מעט מילים, ונכונות. מה שחשוב באמת.</p></div>
+  <div class="panel"><span class="num" aria-hidden="true">4</span><h3>לדבר באופן ספונטני</h3><p>מה שעולה כאן ועכשיו, לא מה שהכנתי מראש.</p></div>
+ </div>
+ <div class="hesder"><h3>ההסכם שלנו</h3><ul><li>מה שנאמר במעגל נשאר במעגל.</li><li>מדברים על עצמנו, בגוף ראשון.</li><li>בלי עצות ובלי שיפוט.</li><li>מקשיבים עד הסוף.</li></ul></div>
+ <p style="margin-top:22px"><a href="nosim/">לקרוא עוד על ההקשבה, ההד והדיבור במעגל</a></p>
 </section>
 
-<section id="services" class="rev">
-  <h2>המעגלים</h2>
-  <p class="intro">המפגשים הראשונים הם פנים אל פנים, בקבוצות קטנות. אונליין יתאפשר בהמשך.</p>
-  <div class="grille"><div class="carte"><h3>מעגל פתוח</h3><p>ערב של דיבור והקשבה, לכל מי שרוצה להיות חלק.</p></div><div class="carte"><h3>מעגל גברים</h3><p>מרחב בין גברים: כנות, שקט ואחווה.</p></div><div class="carte"><h3>סדנאות</h3><p>מפגש ממוקד סביב נושא אחד, עם תרגילים מהמסורת של מעגל ההקשבה.</p></div><div class="carte"><h3>ליווי אישי</h3><p>שיחה אחד על אחד, בקצב שלך.</p></div></div>
-  <p class="prochain">המעגל הקרוב: יום רביעי, 6 בינואר 2027. השאירו פרטים ונעדכן אתכם עם כל הפרטים.</p>
+<section class="sec-alt"><div class="wrap rev" id="services">
+ <h2>המעגלים</h2>
+ <p class="lead">המפגשים הראשונים הם פנים אל פנים, בקבוצות קטנות. אונליין יתאפשר בהמשך.</p>
+ <div class="feature">
+  <div><p class="eyebrow">המעגל הקרוב</p><h3>מעגל גברים בקדימה-צורן</h3>
+   <p>מרחב בין גברים: כנות, שקט ואחווה. מחזור של 6 מפגשים, כדי שיהיה זמן להכיר ולהתקרב.</p>
+   <div class="actions"><a class="btn " href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%99%D7%A8%D7%A9%D7%9D%20%D7%9C%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%92%D7%91%D7%A8%D7%99%D7%9D%20%D7%91%D7%A7%D7%93%D7%99%D7%9E%D7%94-%D7%A6%D7%95%D7%A8%D7%9F%2C%20%D7%A9%D7%9E%D7%AA%D7%97%D7%99%D7%9C%20%D7%91-6%20%D7%91%D7%99%D7%A0%D7%95%D7%90%D7%A8" rel="noopener">להרשמה בוואטסאפ</a><a class="btn ghost" href="maagalim/" rel="noopener">כל הפרטים</a></div></div>
+  <ul class="meta"><li>מתחיל ביום רביעי, 6 בינואר 2027</li><li>מחזור של 6 מפגשים, באותה קבוצה</li><li>קדימה-צורן</li><li>השעה והכתובת המדויקת נשלחות לנרשמים</li><li>דאנה (תרומה חופשית)</li></ul>
+ </div>
+ <div class="grid" style="margin-top:22px">
+  <div class="panel"><h3>מעגל פתוח</h3><p>ערב של דיבור והקשבה, לכל מי שרוצה להיות חלק.</p></div>
+  <div class="panel"><h3>סדנאות</h3><p>מפגש ממוקד סביב נושא אחד, עם תרגילים מהמסורת של מעגל ההקשבה.</p></div>
+  <div class="panel"><h3>ליווי אישי</h3><p>שיחה אחד על אחד, בקצב שלך.</p></div>
+ </div>
+</div></section>
+
+<section class="wrap rev">
+ <h2>איפה, ולמי</h2>
+ <p class="lead">אנחנו מתחילים בקדימה-צורן, בלב השרון. מי שמגיע מנתניה, מרעננה, מחדרה, מעמק חפר או מהקיבוצים והמושבים שבסביבה מוזמן להצטרף. אם יהיו מעגלים נוספים, נעדכן כאן.</p>
 </section>
 
-<section class="sep" aria-label="מעגל בשקיעה"><img src="img/separateur.jpg" alt="מעגל אנשים יושבים סביב אש בשעת שקיעה" width="1800" height="1013" loading="lazy"><span class="legende">תמונה להמחשה</span></section>
+<section class="sec-alt"><div class="wrap rev">
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div><h2>קלפי מעגל הקשבה</h2><p>חפיסת קלפים עם שאלות והזמנות לדבר ולהקשיב מהלב. אפשר לנסות כמה קלפים בחינם, ולהזמין את החפיסה בוואטסאפ.</p><div class="actions"><a class="btn " href="kalafim/" rel="noopener">לנסות קלף</a><a class="btn ghost" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%97%D7%A4%D7%99%D7%A1%D7%AA%20%D7%94%D7%A7%D7%9C%D7%A4%D7%99%D7%9D%20%D7%9C%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A9%D7%91%D7%94.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%95%D7%90%D7%99%D7%9A%20%D7%9E%D7%A7%D7%91%D7%9C%D7%99%D7%9D" rel="noopener">להזמין חפיסה</a></div></div>
+  <div style="text-align:center"><img src="img/dos-carte.jpg" width="260" height="354" loading="lazy" alt="גב הקלף: אגודת עשבי תיבול מיובשים וגבישים בצבעי מים" style="border-radius:14px;border:1px solid var(--line);max-width:260px;width:100%;height:auto"></div>
+ </div>
+</div></section>
 
-<section id="apropos" class="apropos rev">
-  <figure class="photo-fig"><img src="photo-animateur.jpg" alt="גארי, מנחה המעגלים" width="900" height="1200" loading="lazy"></figure>
-  <div>
-    <h2>עליי</h2>
-    <p>שמי גארי. אני לומד הנחיית מעגלי הקשבה בהכשרת ״הלב השומע״, ומנחה מעגלי תפילה ושירה קדושה סביב האש. המעגלים הראשונים שלי הם בתרומה חופשית (דאנה), כי אנחנו לומדים יחד. אני לא מומחה שיושב מול שולחן: אני יושב איתכם במעגל.</p>
-  </div>
-</section>
+<section id="apropos" class="wrap rev"><div class="about">
+ <figure><img src="photo-animateur.jpg" width="900" height="1200" loading="lazy" alt="גארי, מנחה המעגלים"></figure>
+ <div><h2>עליי</h2>
+ <p>שמי גארי. אני לומד הנחיית מעגלי הקשבה בהכשרת ״הלב השומע״, ומנחה מעגלי תפילה ושירה קדושה סביב האש. המעגלים הראשונים שלי הם בתרומה חופשית (דאנה), כי אנחנו לומדים יחד. אני לא מומחה שיושב מול שולחן: אני יושב איתכם במעגל.</p></div>
+</div></section>
 
+<section id="faq" class="wrap narrow rev"><h2>שאלות נפוצות</h2><div class="faq"><details><summary>חייבים לדבר?</summary><p>אין חובה לדבר: תמיד אפשר לומר ״אני עובר״.</p></details><details><summary>מה קורה במעגל?</summary><p>יושבים במעגל. במרכז נר וחפץ דיבור. מי שמחזיק את החפץ מדבר, וכולם מקשיבים. אין עצות ואין שיפוטים.</p></details><details><summary>איפה המעגלים?</summary><p>המעגל הקרוב הוא בקדימה-צורן. מי שמגיע מנתניה, מרעננה, מחדרה, מעמק חפר או מהיישובים שבסביבה מוזמן להצטרף.</p></details><details><summary>כמה זה עולה?</summary><p>המעגלים הראשונים בתרומה חופשית (דאנה), כי אנחנו לומדים יחד.</p></details><details><summary>זה טיפול?</summary><p>המפגשים אינם טיפול ואינם תחליף לטיפול.</p></details><details><summary>אפשר אונליין?</summary><p>המפגשים הראשונים הם פנים אל פנים, בקבוצות קטנות. אונליין יתאפשר בהמשך.</p></details><details><summary>איך מזמינים את חפיסת הקלפים?</summary><p>בהודעת וואטסאפ. אחזור אליכם עם המחיר ועם דרך המסירה. אפשר גם לנסות כמה קלפים בחינם בעמוד הקלפים.</p></details></div></section>
 
+<section id="contact" class="wrap cta-band rev"><h2>הצטרפות</h2>
+ <p>שלחו לי הודעה עם השם והמעגל שמעניין אתכם, ואחזור אליכם עם התאריך הקרוב. אני לא שולח שום דבר אחר.</p><a class="btn " href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">אני רוצה להצטרף</a></section>
 
-
-<section id="faq" class="rev">
-  <h2>שאלות נפוצות</h2>
-  <details class="faq-item"><summary>חייבים לדבר?</summary><p>אין חובה לדבר: תמיד אפשר לומר ״אני עובר״.</p></details><details class="faq-item"><summary>מה קורה במעגל?</summary><p>יושבים במעגל. במרכז נר וחפץ דיבור. מי שמחזיק את החפץ מדבר, וכולם מקשיבים. אין עצות ואין שיפוטים.</p></details><details class="faq-item"><summary>כמה זה עולה?</summary><p>המעגלים הראשונים בתרומה חופשית (דאנה), כי אנחנו לומדים יחד.</p></details><details class="faq-item"><summary>זה טיפול?</summary><p>המפגשים אינם טיפול ואינם תחליף לטיפול.</p></details><details class="faq-item"><summary>אפשר אונליין?</summary><p>המפגשים הראשונים הם פנים אל פנים, בקבוצות קטנות. אונליין יתאפשר בהמשך.</p></details>
-</section>
-
-<section id="contact" class="rev">
-  <h2>הצטרפות</h2>
-  <p>שלחו לי הודעה עם השם והמעגל שמעניין אתכם, ואחזור אליכם עם התאריך הקרוב. אני לא שולח שום דבר אחר.</p>
-  <a class="btn" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">אני רוצה להצטרף</a>
-</section>
-
+</main>
 <footer class="pied">
-  
-  <p>אנו שואפים שהאתר יהיה נגיש לכולם — נתקלתם בקושי? כתבו לנו</p>
-  <p>האתר אינו אוסף מידע אישי; פנייה בוואטסאפ מועברת ישירות אליי</p>
-  <p>תמונות להמחשה · צילומים: <bdi>Pexels (Pexels License)</bdi></p>
-  <p>© 2026 לב מדבר</p>
+<p>אנו שואפים שהאתר יהיה נגיש לכולם. נתקלתם בקושי? <a href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener">כתבו לנו</a></p>
+<p>האתר אינו אוסף מידע אישי; פנייה בוואטסאפ מועברת ישירות אליי. המפגשים אינם טיפול ואינם תחליף לטיפול.</p>
+<p>תמונות להמחשה · צילומים: <bdi>Pexels (Pexels License)</bdi></p>
+<p>© 2026 לב מדבר</p>
 </footer>
-<a class="wa" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
-<script>
-(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches,els=document.querySelectorAll('.rev');
-if(r||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
-var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){o.observe(e)});
-var p=document.querySelector('.hero-photo');if(p){addEventListener('pointermove',function(e){var x=(e.clientX/innerWidth-.5)*-14,y=(e.clientY/innerHeight-.5)*-10;p.style.transform='translate('+x+'px,'+y+'px) scale(1.03)'},{passive:true});
-addEventListener('scroll',function(){if(scrollY<innerHeight)p.style.marginTop=(scrollY*.18)+'px'},{passive:true})}})();
-</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "לב מדבר", "description": "מעגלי דיבור והקשבה: יושבים במעגל, אחד מדבר וכולם מקשיבים. מקום לדבר מהלב ולהקשיב מהלב, בקבוצות קטנות.", "telephone": "+972548726639", "sameAs": []}</script>
-<script>(function(){var w=document.querySelector('.wa');if(!w||!window.IntersectionObserver)return;var v=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target)});w.style.opacity=v.size?'0':'';w.style.pointerEvents=v.size?'none':''},{threshold:.6});document.querySelectorAll('a.btn').forEach(function(b){o.observe(b)})})();</script></body>
+<a class="wa" href="https://wa.me/972548726639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9E%D7%A2%D7%92%D7%9C%20%D7%94%D7%A7%D7%A8%D7%95%D7%91" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">וואטסאפ</a>
+<script src="assets/site.js" defer></script>
+</body>
 </html>

@@ -1,0 +1,90 @@
+:root{--paper:#f6eee0;--paper2:#efe4cf;--card:#fbf6ec;--ink:#3a3026;--soft:#665849;--sage:#8a9c7c;--sage-d:#4f6244;--ochre:#9a6a22;--gold:#c9a45c;--rose:#d8a9a3;--rose-d:#8c4f4a;--line:#decfb4;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Heebo","Assistant","Noto Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.85;color:var(--ink);background:var(--paper);overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(60vmax 40vmax at 90% -5%,rgba(201,164,92,.22),transparent 60%),
+ radial-gradient(55vmax 45vmax at 5% 35%,rgba(138,156,124,.20),transparent 62%),
+ radial-gradient(50vmax 40vmax at 95% 85%,rgba(216,169,163,.18),transparent 60%),var(--paper)}
+h1,h2,h3,.logo{font-family:"Frank Ruhl Libre","Noto Serif Hebrew","David Libre",Georgia,"Times New Roman",serif;font-weight:500;line-height:1.25;color:var(--ink)}
+h1{font-size:clamp(32px,5.2vw,58px);margin:.2em 0 .35em}
+h2{font-size:clamp(26px,3.6vw,40px);margin:0 0 .4em}
+h3{font-size:clamp(21px,2.4vw,26px);margin:0 0 .3em}
+p{margin:0 0 1em}a{color:var(--ochre)}a:hover{color:var(--sage-d)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--sage-d);color:#fff;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{top:8px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,238,224,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top nav{max-width:1100px;margin:auto;display:flex;gap:6px 22px;align-items:center;padding:10px 22px;flex-wrap:wrap}
+.logo{font-size:26px;color:var(--sage-d);text-decoration:none;margin-inline-end:auto}
+header.top nav a:not(.logo):not(.btn){color:var(--ink);text-decoration:none;font-size:16px;padding:4px 2px;border-bottom:2px solid transparent}
+header.top nav a:not(.logo):not(.btn):hover,header.top nav a[aria-current]{border-bottom-color:var(--gold)}
+main{display:block}
+.wrap{max-width:1100px;margin:auto;padding:72px 22px}
+.narrow{max-width:760px}
+.eyebrow{color:var(--ochre);font-size:15px;letter-spacing:.04em;margin:0}
+.lead{font-size:20px;color:var(--soft);max-width:640px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding-top:56px}
+.hero figure{margin:0;position:relative}
+.hero img{display:block;width:100%;height:auto;border-radius:200px 200px 18px 18px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(90,70,40,.15)}
+.legende{position:absolute;bottom:10px;inset-inline-start:14px;font-size:13px;background:rgba(251,246,236,.92);padding:2px 10px;border-radius:99px;color:var(--soft)}
+.pill{display:inline-block;border:1px solid var(--gold);color:var(--ochre);background:rgba(251,246,236,.7);border-radius:99px;padding:3px 16px;font-size:16px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--sage-d);color:#fff;padding:14px 30px;border-radius:99px;text-decoration:none;font-weight:600;font-size:17px;border:1px solid var(--sage-d);cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{background:#3f5036;color:#fff;transform:translateY(-2px)}
+.top .btn{padding:7px 20px;font-size:16px}.btn.ghost{background:transparent;color:var(--sage-d)}.btn.ghost:hover{background:rgba(138,156,124,.18);color:var(--sage-d)}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.sec-alt{background:linear-gradient(var(--paper2),rgba(239,228,207,.4));border-block:1px solid var(--line)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;position:relative;box-shadow:0 2px 0 rgba(201,164,92,.18)}
+.panel h3{color:var(--sage-d)}.panel p:last-child{margin:0}
+.panel .num{font-family:"Frank Ruhl Libre",serif;font-size:42px;line-height:1;color:var(--gold);display:block;margin-bottom:8px}
+.hesder{margin-top:36px;padding:30px 32px;border-radius:var(--r);background:linear-gradient(120deg,rgba(138,156,124,.22),rgba(201,164,92,.16));border:1px solid var(--line)}
+.hesder ul{margin:0;padding:0;list-style:none;display:grid;gap:6px 28px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.hesder li{padding-inline-start:20px;position:relative}.hesder li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.feature{border:1px solid var(--gold);background:var(--card);border-radius:var(--r);padding:34px;display:grid;gap:10px 40px;grid-template-columns:1.3fr 1fr;align-items:start}
+.feature .meta{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feature .meta li{padding-inline-start:18px;position:relative}.feature .meta li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:7px;height:7px;background:var(--ochre);transform:rotate(45deg)}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.links a{display:block;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.links a:hover{border-color:var(--sage);transform:translateX(-4px)}.links strong{display:block;color:var(--sage-d);font-family:"Frank Ruhl Libre",serif;font-size:21px;font-weight:500}
+.about{display:grid;gap:44px;grid-template-columns:5fr 6fr;align-items:center}
+.about figure{margin:0}.about img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:19px;color:var(--sage-d);list-style:none;position:relative;padding-inline-end:30px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;inset-inline-end:0;top:12px;color:var(--ochre);font-size:26px}
+.faq details[open] summary::after{content:"\2212"}.faq details p{margin:0 0 18px}
+.crumbs{font-size:15px;color:var(--soft);margin:0 0 6px}.crumbs a{color:var(--soft)}
+.article p{font-size:19px}.tip{margin-top:28px;padding:18px 22px;border-inline-start:4px solid var(--gold);background:var(--card);border-radius:0 var(--r) var(--r) 0}
+.cta-band{text-align:center}.cta-band p{max-width:560px;margin:0 auto 22px;color:var(--soft)}
+footer.pied{border-top:1px solid var(--line);text-align:center;color:var(--soft);padding:34px 20px 96px;font-size:15px}footer.pied p{margin:5px auto;max-width:640px}
+.wa{position:fixed;bottom:18px;inset-inline-start:18px;background:#2f6b45;color:#fff;border-radius:99px;padding:12px 20px;text-decoration:none;font-weight:600;box-shadow:0 6px 20px rgba(60,45,25,.3);z-index:30;transition:opacity .25s}.wa:hover{color:#fff;background:#25583a}
+/* ---- tirage ---- */
+.modes{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px;background:var(--card);gap:4px;margin:0 0 6px}
+.modes input{position:absolute;opacity:0;pointer-events:none}
+.modes label{padding:9px 20px;border-radius:99px;cursor:pointer;font-size:16px;color:var(--soft)}
+.modes input:checked+label{background:var(--sage-d);color:#fff}
+.mode-help{color:var(--soft);font-size:16px;min-height:1.8em;margin:4px 0 22px}
+.stage{display:grid;justify-items:center;gap:22px;min-height:470px}
+.deck{border:0;background:none;padding:0;cursor:pointer;position:relative;width:min(240px,62vw);aspect-ratio:782/1066}
+.deck img,.card .back img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line)}
+.deck img{position:absolute;inset:0;box-shadow:0 2px 6px rgba(70,50,25,.18)}
+.deck img:nth-child(1){transform:rotate(-5deg) translate(8px,6px)}.deck img:nth-child(2){transform:rotate(3deg) translate(-6px,3px)}.deck img:nth-child(3){transition:transform .25s}
+.deck:hover img:nth-child(3){transform:translateY(-6px)}
+.deck .hint{position:absolute;inset-inline:0;bottom:-36px;text-align:center;color:var(--ochre);font-size:16px}
+.card{width:min(300px,78vw);aspect-ratio:782/1066;perspective:1200px;display:none}
+.card.shown{display:block;animation:rise .5s ease-out}
+.card .inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.card.revealed .inner{transform:rotateY(180deg)}
+.card .back,.card .front{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden}
+.card .front{transform:rotateY(180deg);background:var(--card);border:1px solid var(--line);box-shadow:0 14px 34px rgba(80,60,30,.2);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px 24px}
+.card .wash{position:absolute;inset:0 0 auto 0;height:34%;background:radial-gradient(ellipse at 50% 60%,var(--w,#e8d5a8),transparent 72%);opacity:.8}
+.card.lev{--w:#ecbfc0}.card.had{--w:#c3d6b4}
+.card .fam{position:relative;margin-top:7%;font-family:"Frank Ruhl Libre",serif;font-size:24px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.card.lev .fam{color:var(--rose-d)}.card.had .fam{color:var(--sage-d)}
+.card .txt{position:relative;margin:auto 0;font-family:"Frank Ruhl Libre",serif;font-size:clamp(20px,2.4vw,23px);line-height:1.55}
+.card .sub{position:relative;font-size:13px;color:var(--soft)}
+.after{display:none;gap:12px;flex-wrap:wrap;justify-content:center}.after.on{display:flex}
+.note{max-width:620px;color:var(--soft);font-size:16px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rev.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rev{opacity:1;transform:none;transition:none}.card .inner{transition:none}.card.shown{animation:none}.btn,.links a{transition:none}}
+@media (max-width:860px){.hero,.feature,.about{grid-template-columns:1fr;gap:28px}.wrap{padding:52px 20px}.hero figure{max-width:420px}}

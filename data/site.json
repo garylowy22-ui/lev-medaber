@@ -1,0 +1,19 @@
+{
+  "base_url": "https://garylowy22-ui.github.io/lev-medaber",
+  "nom": "לב מדבר",
+  "whatsapp": "972548726639",
+  "tel_affiche": "054-872-6639",
+  "annee": 2026,
+  "cercle_hommes": {
+    "ville": "קדימה-צורן",
+    "date_iso": "2027-01-06",
+    "date_he": "יום רביעי, 6 בינואר 2027",
+    "rencontres": 6,
+    "heure": "",
+    "adresse": "",
+    "prix": "דאנה (תרומה חופשית)",
+    "_note": "heure et adresse vides = non communiquées : le site écrit « envoyées aux inscrits » et n'émet pas de données inventées."
+  },
+  "jeu": { "prix": "", "_note": "prix vide = « sur demande par WhatsApp »" },
+  "zones": ["השרון", "עמק חפר", "נתניה", "רעננה", "חדרה", "קדימה-צורן"]
+}

@@ -1,0 +1,42 @@
+// Contrôle navigateur (Playwright) : RTL, débordement, erreurs console, images, tirage des cartes.
+// Usage: node tools/verif_rtl.mjs [dossier_captures]
+import { createRequire } from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); const SHOTS = process.argv[2];
+const MIME = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.xml':'application/xml','.txt':'text/plain'};
+const srv = http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(ROOT,p);
+  if(!f.startsWith(ROOT)||!fs.existsSync(f)){r.writeHead(404);return r.end('nf')}r.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
+await new Promise(r=>srv.listen(0,r)); const base=`http://localhost:${srv.address().port}`;
+const pages = ['/','/maagalim/','/nosim/','/nosim/hakshava/','/nosim/dibur-mitaem/','/nosim/had/','/nosim/yomyom/','/nosim/maavar/','/kalafim/'];
+const errs = []; const b = await chromium.launch();
+for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:1280,height:900}]]) {
+  const ctx = await b.newContext({viewport:vp}); const pg = await ctx.newPage();
+  pg.on('console',m=>{if(m.type()==='error')errs.push(`${name} console: ${m.text()}`)}); pg.on('pageerror',e=>errs.push(`${name} js: ${e.message}`));
+  for (const u of pages) {
+    await pg.goto(base+u,{waitUntil:'load'});
+    await pg.evaluate(()=>{document.querySelectorAll('.rev').forEach(e=>e.classList.add('on'));document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')});
+    await pg.waitForLoadState('networkidle');
+    const r = await pg.evaluate(()=>({dir:getComputedStyle(document.body).direction,over:document.documentElement.scrollWidth-innerWidth,
+      broken:[...document.images].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src.split('/').pop())}));
+    if(r.dir!=='rtl')errs.push(`${name} ${u}: direction ${r.dir}`); if(r.over>1)errs.push(`${name} ${u}: débordement horizontal ${r.over}px`);
+    if(r.broken.length)errs.push(`${name} ${u}: images cassées ${r.broken}`);
+    if(SHOTS){fs.mkdirSync(SHOTS,{recursive:true});await pg.screenshot({path:path.join(SHOTS,`${name}${u.replace(/\//g,'_')||'_home'}.png`),fullPage:true})}
+  }
+  if (name==='mobile'||name==='desktop') {
+    // tirage
+    await pg.goto(base+'/kalafim/'); const fam=async()=>pg.evaluate(()=>document.getElementById('card').className);
+    const seen=new Set(), texts=new Set();
+    for (let i=0;i<9;i++){ if(i===0) await pg.click('#deck'); else await pg.click('#again'); await pg.waitForFunction(()=>document.getElementById('card').classList.contains('revealed'),null,{timeout:4000});
+      const c=await fam(); seen.add(c.includes('lev')?'lev':'had'); texts.add(await pg.textContent('#card-txt')); await pg.waitForTimeout(100); }
+    if([...seen].join()!=='lev')errs.push(`${name} mode solo: familles vues ${[...seen]}`);
+    if(texts.size<7)errs.push(`${name} solo: ${texts.size} textes distincts sur 9 tirages (attendu 7 sans doublon avant épuisement)`);
+    await pg.reload(); await pg.check('#m2',{force:true}).catch(()=>pg.click('label[for=m2]')); const g=new Set();
+    for (let i=0;i<14;i++){ if(i===0) await pg.click('#deck'); else await pg.click('#again'); await pg.waitForFunction(()=>document.getElementById('card').classList.contains('revealed'),null,{timeout:4000}); g.add((await fam()).includes('lev')?'lev':'had'); }
+    if(g.size!==2)errs.push(`${name} mode groupe: familles vues ${[...g]}`);
+    if(!(await pg.isVisible('#after a')))errs.push(`${name}: lien d'achat invisible`);
+    if(SHOTS){await pg.waitForTimeout(1100);await pg.screenshot({path:path.join(SHOTS,`${name}_tirage.png`)})}
+  }
+  await ctx.close();
+}
+await b.close(); srv.close();
+if(errs.length){console.log(errs.map(e=>'✗ '+e).join('\n'));process.exit(1)} console.log(`✓ RTL / débordement / images / tirage OK (${pages.length} pages × 2 tailles)`);
