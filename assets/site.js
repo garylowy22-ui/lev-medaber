@@ -1,3 +1,4 @@
+/* Lev Medaber : JavaScript minimal. Aucun calcul par image au défilement. */
 (function(){
 var el=document.getElementById('cartes-data');if(!el)return;
 var ALL=JSON.parse(el.textContent),mode='solo',bag=[],busy=false;
@@ -32,58 +33,6 @@ document.querySelectorAll('input[name=mode]').forEach(function(r){r.addEventList
 })});
 help.textContent=HELP[mode];
 })();
-(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches,els=document.querySelectorAll('.rev');
-if(r||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
-var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.1});els.forEach(function(e){o.observe(e)});})();
-
-
-(function(){
-/* défilement éditorial : cartes, liens et paragraphes se posent un à un (désactivé si mouvement réduit) */
-if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
-var items=[];document.querySelectorAll('.grid,.links,.article,.faq').forEach(function(box){
- [].slice.call(box.children).forEach(function(el,i){if(el.tagName==='H1'||el.classList.contains('crumbs')||el.classList.contains('ph'))return;el.classList.add('st');el.style.setProperty('--d',Math.min(i,5)*.09+'s');items.push(el)})});
-var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-items.forEach(function(e){o.observe(e)});
-/* chaleur qui suit le doigt ou le curseur sur les boutons */
-document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(0)+'%')},{passive:true})});
-})();
-
-(function(){
-/* LE FIL ET LA PELOTE (d'après le bac à sable de Gg) : un fil se déroule de droite à gauche au fil du défilement,
-   la pelote roule au bout du fil et rapetisse en se déroulant. Coordonnées écran recalculées au redimensionnement seulement ;
-   au défilement : un seul getPointAtLength et deux transform par image. Rien si mouvement réduit. */
-var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function prog(){return Math.min(1,Math.max(0,scrollY/Math.max(1,root.scrollHeight-innerHeight)))}
-/* chapitre en cours : le dernier titre passé au-dessus de 40 % de l'écran ; lecture seule de ~10 rectangles, 4 fois par seconde au plus */
-var hs=[].slice.call(document.querySelectorAll('main h2')),curH=null,lastChap=0;
-function chap(force){var now=Date.now();if(!force&&now-lastChap<250)return;lastChap=now;var lim=innerHeight*.4,c=null;
- for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<lim)c=hs[i];else break}
- if(c!==curH){if(curH)curH.classList.remove('cur-h');if(c)c.classList.add('cur-h');curH=c}}
-var ct;addEventListener('scroll',function(){clearTimeout(ct);ct=setTimeout(function(){chap(true)},160)},{passive:true});
-/* photos : elles se dévoilent à l'entrée */
-if(!reduce&&'IntersectionObserver' in window){var po=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');po.unobserve(x.target)}})},{threshold:.15});
- document.querySelectorAll('.ph').forEach(function(p){p.classList.add('ph-rv');po.observe(p)})}
-var svg=document.querySelector('.fil-layer'),guide=document.querySelector('.fil-guide'),trace=document.querySelector('.fil-trace'),ball=document.querySelector('.pelote'),spin=document.querySelector('.pelote-spin');
-var tick=false,L=1,k=1,W=0,H=0,last=-1;
-function barOnly(){chap();root.style.setProperty('--p',prog().toFixed(3))}
-if(reduce||!svg||!trace||!ball){addEventListener('scroll',barOnly,{passive:true});barOnly();return}
-/* tracé dans un repère 400×900, converti en pixels écran */
-var P=[[320,40],[90,140,330,250,120,370],[310,490,95,610,280,730],[190,800,200,840,200,870]];
-function geom(){W=innerWidth;H=innerHeight;var sx=W/400,sy=H/900;k=(sx+sy)/2;
- var d='M'+(P[0][0]*sx).toFixed(1)+' '+(P[0][1]*sy).toFixed(1);
- for(var i=1;i<P.length;i++){var c=P[i];d+=' C'+[c[0]*sx,c[1]*sy,c[2]*sx,c[3]*sy,c[4]*sx,c[5]*sy].map(function(v){return v.toFixed(1)}).join(' ')}
- svg.setAttribute('viewBox','0 0 '+W+' '+H);guide.setAttribute('d',d);trace.setAttribute('d',d);
- L=trace.getTotalLength();trace.style.strokeDasharray=L.toFixed(1);last=-1}
-function draw(){tick=false;chap();var p=prog();root.style.setProperty('--p',p.toFixed(3));if(Math.abs(p-last)<.0004)return;last=p;
- trace.style.strokeDashoffset=(L*(1-p)).toFixed(1);
- var pt=trace.getPointAtLength(p*L),s=1-.35*p;
- ball.style.transform='translate3d('+pt.x.toFixed(1)+'px,'+pt.y.toFixed(1)+'px,0) scale('+s.toFixed(3)+')';
- spin.setAttribute('transform','rotate('+((p*L)/(15*s)*57.3%360).toFixed(1)+')')}   /* elle roule : angle = distance / rayon */
-function req(){if(!tick){tick=true;requestAnimationFrame(draw)}}
-geom();draw();ball.classList.add('on');svg.classList.add('on');
-addEventListener('scroll',req,{passive:true});
-var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){geom();req()},120)});
-})();
 
 (function(){
 /* menu burger : ouvre le tiroir, ferme avec Échap, le fond ou un lien ; le focus reste dans le tiroir */
@@ -102,6 +51,38 @@ document.addEventListener('keydown',function(e){if(bg.getAttribute('aria-expande
   var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 addEventListener('resize',function(){if(innerWidth>860&&bg.getAttribute('aria-expanded')==='true')close(false)});
 })();
+
+(function(){
+/* ambiance : la couleur du fond glisse doucement d'une section à l'autre (parchemin, teinte, cannelle) */
+var T={nuit:'#F6F1E6',parchemin:'#F6F1E6',teinte:'#EDE6D6',cannelle:'#F2E4D3'},secs=document.querySelectorAll('[data-tone]');
+if(!secs.length||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)document.body.style.backgroundColor=T[e.target.dataset.tone]||T.parchemin})},{rootMargin:'-45% 0px -45% 0px'});
+secs.forEach(function(s){io.observe(s)});
+})();
+
+(function(){
+/* les quatre kavanot : d'abord le titre seul ; quand la case arrive au centre de l'écran, elle s'ouvre sur son mini-paragraphe */
+var ks=document.querySelectorAll('.kav');if(!ks.length)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){ks.forEach(function(k){k.classList.add('open')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('open');io.unobserve(e.target)}})},{rootMargin:'-35% 0px -40% 0px'});
+ks.forEach(function(k){io.observe(k)});
+})();
+
+(function(){
+/* inscription : envoie au Google Form si configuré (data-action + identifiants), sinon ouvre un message WhatsApp pré-rempli */
+var f=document.getElementById('inscr');if(!f)return;
+var err=document.getElementById('inscr-err'),merci=document.getElementById('inscr-merci');
+f.addEventListener('submit',function(e){e.preventDefault();
+ var nom=f.elements.nom.value.trim(),tel=f.elements.tel.value.trim(),c=f.querySelector('input[name=cercle]:checked'),cercle=c?c.value:'',msg=f.elements.message.value.trim();
+ if(!nom||!tel){err.hidden=false;(nom?f.elements.tel:f.elements.nom).focus();return}err.hidden=true;
+ var ch={};try{ch=JSON.parse(f.dataset.champs||'{}')}catch(x){}
+ function fini(){merci.hidden=false;f.querySelector('button[type=submit]').disabled=true}
+ function wa(){var t='שלום, אני '+nom+' ('+tel+').\n'+cercle+(msg?'\n'+msg:'');window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(t),'_blank','noopener');fini()}
+ if(f.dataset.action&&ch.nom&&ch.tel){var d=new FormData();d.append(ch.nom,nom);d.append(ch.tel,tel);if(ch.cercle)d.append(ch.cercle,cercle);if(ch.message)d.append(ch.message,msg);
+  fetch(f.dataset.action,{method:'POST',mode:'no-cors',body:d}).then(fini,wa)}else wa();
+});
+})();
+
 (function(){
 /* WhatsApp flottant : se retire dès qu'une ligne de texte, un bouton ou une image passe dessous ; réapparaît dans les espaces libres */
 var w=document.querySelector('.wa');if(!w)return;var tick=false;

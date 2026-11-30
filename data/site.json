@@ -28,5 +28,18 @@
     "רעננה",
     "חדרה",
     "קדימה-צורן"
-  ]
+  ],
+  "formulaire": {
+    "action": "",
+    "champs": {
+      "nom": "",
+      "tel": "",
+      "cercle": "",
+      "message": ""
+    },
+    "_note": "action = URL formResponse du Google Form (…/formResponse) ; champs = identifiants entry.XXXX. Vide = le formulaire ouvre un message WhatsApp pré-rempli (rien n'est stocké)."
+  },
+  "cercle_mixte": {
+    "statut": "רשימת המתנה"
+  }
 }

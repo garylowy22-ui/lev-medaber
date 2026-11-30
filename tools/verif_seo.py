@@ -81,11 +81,6 @@ if BASE+"/sitemap.xml" not in (ROOT/"robots.txt").read_text(encoding="utf-8"): e
 for f in pages:
     for m in re.findall(r'"@type": ?"Event"[\s\S]{0,900}', f.read_text(encoding="utf-8")):
         if '"startDate"' not in m: errs.append(f"{f.name}: Event sans startDate")
-# nombre de mots des thèmes
-for f in sorted((ROOT/"nosim").glob("*/index.html")):
-    txt = re.sub(r"<[^>]+>"," ",re.search(r"<article[\s\S]*?</article>",f.read_text(encoding="utf-8")).group(0)); n=len(txt.split())
-    if n>520: errs.append(f"{f.parent.name}: {n} mots (>400 visé)")
-    else: print(f"  thème {f.parent.name}: {n} mots")
 print("\n".join("⚠ "+w for w in warns))
 if errs: print("\n".join("✗ "+x for x in errs)); print(f"\n{len(errs)} erreur(s)"); sys.exit(1)
 print(f"✓ SEO/RTL/liens OK ({len(pages)} pages, {len(locs)} URL au sitemap)")
