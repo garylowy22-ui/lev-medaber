@@ -206,7 +206,7 @@ header.top nav{flex-wrap:nowrap}.logo{display:flex;align-items:center;gap:10px;w
 }
 .drawer{display:none}
 @media (max-width:860px){.drawer{display:block;visibility:hidden}.drawer.open{visibility:visible}.backdrop{display:block;visibility:hidden}.backdrop.open{visibility:visible}.drawer[hidden],.backdrop[hidden]{display:block}}
-.wa{transition:opacity .3s,transform .3s}.wa.cache{opacity:0;pointer-events:none;transform:translateY(10px)}
+.wa{transition:opacity .22s,transform .22s}.wa.cache{opacity:0;pointer-events:none;transform:translateY(10px)}
 /* légende discrète : seulement quand la photo en a une */
 figcaption.legende{position:absolute;bottom:10px;inset-inline-start:14px;max-width:calc(100% - 28px);font-size:14px;background:rgba(252,249,242,.92);padding:3px 12px;border-radius:99px;color:var(--soft)}
 .ph img.fit{max-height:560px;object-fit:cover;width:100%}
@@ -217,3 +217,12 @@ figcaption.legende{position:absolute;bottom:10px;inset-inline-start:14px;max-wid
 .panel .num::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--line),transparent)}
 .panel p{margin-bottom:0}
 @media (prefers-reduced-motion:reduce){.drawer,.backdrop,.bars,.bars::before,.bars::after{transition:none}}
+
+/* WhatsApp : simple icône ronde cliquable */
+.wa{width:56px;height:56px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1f7a46;color:#fff;box-shadow:0 8px 22px rgba(44,42,37,.28)}
+.wa:hover{background:#186238;color:#fff;transform:scale(1.06)}
+@media (max-width:860px){.wa{width:50px;height:50px;padding:0;font-size:0}.wa svg{width:27px;height:27px}}
+/* contenu enrichi */
+.article h2{font-size:clamp(24px,3vw,30px);margin:1.7em 0 .35em}
+ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px}ul.plain li{padding-inline-start:20px;position:relative}ul.plain li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+#manifest p{font-size:19px;line-height:1.95}

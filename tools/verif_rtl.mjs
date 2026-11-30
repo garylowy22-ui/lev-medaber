@@ -69,8 +69,8 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
     await pg.click('#burger'); await pg.waitForTimeout(500); await pg.click('#drawer a[href$="#faq"]'); await pg.waitForTimeout(700);
     st=await pg.evaluate(()=>document.getElementById('burger').getAttribute('aria-expanded')); if(st!=='false')errs.push('burger: un lien ne ferme pas le tiroir');
     // WhatsApp : jamais par-dessus un bouton d'action ou du texte
-    for (const u of ['/','/maagalim/','/kalafim/','/nosim/had/']) { await pg.goto(base+u); const H=await pg.evaluate(()=>document.body.scrollHeight);
-      for (let y=0;y<H;y+=380){ await pg.evaluate(y=>scrollTo(0,y),y); await pg.waitForTimeout(420);
+    for (const u of ['/','/maagalim/','/kalafim/','/nosim/had/']) { await pg.goto(base+u); await pg.addStyleTag({content:'.rev,.st,.rev h2,.ph-rv img{transition:none!important}'}); const H=await pg.evaluate(()=>document.body.scrollHeight);
+      for (let y=0;y<H;y+=380){ await pg.evaluate(y=>scrollTo(0,y),y); await pg.waitForTimeout(520);
         const o=await pg.evaluate(()=>{const w=document.querySelector('.wa');if(getComputedStyle(w).opacity<.5)return null;const r=w.getBoundingClientRect();
           const hit=q=>!(q.right<r.left||q.left>r.right||q.bottom<r.top||q.top>r.bottom);const bad=[];
           document.querySelectorAll('main a.btn, main button.btn').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&q.bottom>0&&q.top<innerHeight&&hit(q))bad.push('BTN:'+e.textContent.trim().slice(0,20))});

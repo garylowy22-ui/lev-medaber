@@ -110,15 +110,15 @@ var w=document.querySelector('.wa');if(!w)return;var tick=false;
 var SEL='main p,main h1,main h2,main h3,main li,main summary,main label,main .legende,main .num,footer p,.after';
 function hit(a,b,m){return !(b.right<a.left-m||b.left>a.right+m||b.bottom<a.top-m||b.top>a.bottom+m)}
 function check(){tick=false;var r=w.getBoundingClientRect();
- if(w.classList.contains('cache')){w.classList.remove('cache');r=w.getBoundingClientRect()}  /* mesure à plein état */
  var blocked=false,vh=innerHeight;
  if(document.body.classList.contains('menu-open'))blocked=true;
- if(!blocked){document.querySelectorAll('main a.btn,main button.btn,main .ph,.deck,.card.shown,.modes,main .feature').forEach(function(e){var q=e.getBoundingClientRect();if(q.bottom>0&&q.top<vh&&hit(r,q,8))blocked=true})}
+ if(!blocked){document.querySelectorAll('main a.btn,main button.btn,main .ph,.deck,.card.shown,.modes,main .feature').forEach(function(e){var q=e.getBoundingClientRect();if(q.bottom>0&&q.top<vh&&hit(r,q,18))blocked=true})}
  if(!blocked){var els=document.querySelectorAll(SEL);for(var i=0;i<els.length&&!blocked;i++){var e=els[i],q=e.getBoundingClientRect();
-   if(q.bottom<0||q.top>vh||!hit(r,q,8))continue;
+   if(q.bottom<0||q.top>vh||!hit(r,q,18))continue;
    var rg=document.createRange();rg.selectNodeContents(e);var rs=rg.getClientRects();
-   for(var k=0;k<rs.length;k++){if(rs[k].width>0&&hit(r,rs[k],8)){blocked=true;break}}}}
+   for(var k=0;k<rs.length;k++){if(rs[k].width>0&&hit(r,rs[k],18)){blocked=true;break}}}}
  w.classList.toggle('cache',blocked)}
-function req(){if(!tick){tick=true;requestAnimationFrame(check)}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);document.addEventListener('click',function(){setTimeout(req,50)});req();
+var until=0,loop=false;function frame(){check();if(performance.now()<until)requestAnimationFrame(frame);else loop=false}
+function req(){until=performance.now()+1300;if(!loop){loop=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);document.addEventListener('transitionend',req,true);document.addEventListener('click',function(){setTimeout(req,50)});req();
 })();
