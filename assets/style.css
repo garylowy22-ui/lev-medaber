@@ -12,7 +12,7 @@ h3{font-size:clamp(21px,2.4vw,26px);margin:0 0 .3em}
 p{margin:0 0 1em}a{color:var(--ochre)}a:hover{color:var(--sage-d)}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid var(--sage-d);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--sage-d);color:#fff;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{top:8px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(246,241,230,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,241,230,.94);border-bottom:1px solid var(--line)}
 header.top nav{max-width:1100px;margin:auto;display:flex;gap:6px 22px;align-items:center;padding:10px 22px;flex-wrap:wrap}
 .logo{font-size:26px;color:var(--sage-d);text-decoration:none;margin-inline-end:auto}
 header.top nav a:not(.logo):not(.btn){color:var(--ink);text-decoration:none;font-size:16px;padding:4px 2px;border-bottom:2px solid transparent}
@@ -240,3 +240,18 @@ ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px}ul.plain li{pad
 @media (prefers-reduced-motion:reduce){.fil{stroke-dashoffset:0!important}}
 /* zones tactiles : 44 px minimum */
 @media (max-width:860px){.nav-cta{min-height:44px;display:inline-flex;align-items:center}.modes label{min-height:44px;display:inline-flex;align-items:center}.burger{min-width:44px;min-height:44px}}
+
+/* ================= Le fil et la pelote (remplace l'ancien sentier) ================= */
+.fil-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;transition:opacity .6s}
+.fil-layer.on{opacity:1}
+.fil-guide{fill:none;stroke:rgba(123,79,107,.16);stroke-width:2.5;stroke-dasharray:5 7;stroke-linecap:round}
+.fil-trace{fill:none;stroke:#7B4F6B;stroke-width:3.2;stroke-linecap:round}
+.pelote{position:fixed;left:-17px;top:-17px;width:34px;height:34px;z-index:3;pointer-events:none;will-change:transform;opacity:0;transition:opacity .6s}
+.pelote.on{opacity:1}.pelote svg{display:block;width:100%;height:100%;overflow:visible}
+@media (max-width:860px){.fil-trace{stroke-width:2.6}.fil-guide{stroke-width:2}.pelote{left:-14px;top:-14px;width:28px;height:28px}}
+@media (prefers-reduced-motion:reduce){.fil-layer,.pelote{display:none}}
+.jalon,.sentier{display:none}
+/* photos qui respirent : animation pilotée par le défilement, sans JavaScript, là où le navigateur la gère */
+@supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
+ .ph img{animation:respire linear both;animation-timeline:view();animation-range:cover}
+ @keyframes respire{from{transform:scale(1.14) translateY(18px)}to{transform:scale(1.14) translateY(-18px)}}}}

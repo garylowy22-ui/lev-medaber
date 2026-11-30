@@ -41,20 +41,14 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   await pg.goto(base+'/'); await pg.waitForTimeout(300);
   await pg.evaluate(()=>document.querySelector('.ph').scrollIntoView({block:'center'})); await pg.waitForTimeout(700);
   const revealed=await pg.evaluate(()=>document.querySelectorAll('.ph-rv.on').length); if(revealed<1)errs.push(`${name}: les photos ne se dévoilent pas au défilement`);
-  const off0=await pg.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.fil-a')).strokeDashoffset));
-  await pg.evaluate(()=>scrollTo(0,document.body.scrollHeight*0.5)); await pg.waitForTimeout(900);
-  const info=await pg.evaluate(()=>({off:parseFloat(getComputedStyle(document.querySelector('.fil-a')).strokeDashoffset),
-    sw:parseFloat(getComputedStyle(document.querySelector('.fil-a')).strokeWidth),
-    ph:document.querySelectorAll('.ph img').length,
-    moved:[...document.querySelectorAll('.ph img')].some(i=>i.style.transform.includes('translateY')),
-    h2:getComputedStyle(document.querySelector('.rev.on h2'),'::after').transform}));
-  if(!(info.off<off0-0.05))errs.push(`${name}: sentier ne se dessine pas (${off0} -> ${info.off})`);
-  if(info.sw<2)errs.push(`${name}: sentier trop fin (${info.sw})`); if(info.ph<3)errs.push(`${name}: moins de 3 photos sur l'accueil`);
-  if(!info.moved)errs.push(`${name}: photos immobiles`);
-  const sc=await pg.evaluate(()=>({jal:document.querySelectorAll('.jalon').length,on:document.querySelectorAll('.jalon.on').length,cur:document.querySelectorAll('.jalon.cur').length,curh:document.querySelectorAll('.cur-h').length,bar:getComputedStyle(document.documentElement).getPropertyValue('--p'),
-    ghost:!!document.querySelector('.sentier-ghost')&&!!document.querySelector('.fil-b'),rv:document.querySelectorAll('.ph-rv').length}));
-  if(sc.jal<4)errs.push(`${name}: jalons ${sc.jal} (<4)`); if(sc.on<1)errs.push(`${name}: aucun jalon atteint au scroll`); if(sc.cur!==1||sc.curh!==1)errs.push(`${name}: chapitre actif ${sc.cur}/${sc.curh}`);
-  if(!(parseFloat(sc.bar)>0.2))errs.push(`${name}: barre de lecture ${sc.bar}`); if(!sc.ghost||sc.rv<3)errs.push(`${name}: tracé fantôme/photos à dévoiler absents`); if(info.h2==='matrix(0, 0, 1, 0, 0, 0)'||info.h2==='none'&&false)errs.push(`${name}: trait de titre non tracé`);
+  const off0=await pg.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('.fil-trace')).strokeDashoffset));
+  await pg.evaluate(()=>scrollTo(0,document.body.scrollHeight*0.5)); await pg.waitForTimeout(700);
+  const info=await pg.evaluate(()=>({off:parseFloat(getComputedStyle(document.querySelector('.fil-trace')).strokeDashoffset),
+    ph:document.querySelectorAll('.ph img').length,anim:getComputedStyle(document.querySelector('.ph img')).animationName,
+    curh:document.querySelectorAll('.cur-h').length,bar:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--p')),rv:document.querySelectorAll('.ph-rv').length}));
+  if(!(info.off<off0-20))errs.push(`${name}: le fil ne se déroule pas (${off0} -> ${info.off})`);
+  if(info.ph<3)errs.push(`${name}: moins de 3 photos sur l'accueil`); if(info.anim!=='respire')errs.push(`${name}: photos immobiles (${info.anim})`);
+  if(info.curh!==1)errs.push(`${name}: chapitre actif ${info.curh}`); if(!(info.bar>0.2))errs.push(`${name}: barre de lecture ${info.bar}`); if(info.rv<3)errs.push(`${name}: photos à dévoiler absentes`);
   if(name==='mobile'){
     await pg.goto(base+'/'); await pg.waitForTimeout(300);
     const hh=await pg.evaluate(()=>document.querySelector('header.top').getBoundingClientRect().height); if(hh>76)errs.push(`mobile: en-tête sur plusieurs lignes (${hh}px)`);
@@ -79,23 +73,21 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
           return bad});
         if(o&&o.length){errs.push(`WhatsApp chevauche ${u} @${y}: ${o.slice(0,2)}`);break} } }
   }
-  // fil tissé : deux brins, pelote qui avance (transform), jalons alignés, géométrie qui suit un accordéon
+  // le fil et la pelote : la pelote roule au bout du fil, reste ronde et dans l'écran, suit une rotation d'écran ; défilement sans tâche longue
   await pg.goto(base+'/'); await pg.waitForTimeout(400);
-  const th=async()=>pg.evaluate(()=>{const b=document.querySelector('.pelote');const m=/translate3d\(([-\d.]+)px, ?([-\d.]+)px/.exec(b.style.transform)||[];
-    const J=[...document.querySelectorAll('.jalon')].map(e=>parseFloat(e.style.top));const mr=document.querySelector('main').getBoundingClientRect();
-    return {y:parseFloat(m[2]),x:parseFloat(m[1]),a:parseFloat(getComputedStyle(document.querySelector('.fil-a')).strokeDashoffset),bb:parseFloat(getComputedStyle(document.querySelector('.fil-b')).strokeDashoffset),J,H:mr.height,w:mr.width,bw:b.offsetWidth}});
-  const t0=await th(); await pg.evaluate(()=>scrollTo(0,document.body.scrollHeight*0.6)); await pg.waitForTimeout(500); const t1=await th();
-  if(!(t1.y>t0.y+50))errs.push(`${name}: la pelote n'avance pas (${t0.y} -> ${t1.y})`); if(!(t1.a<t0.a-.05&&t1.bb<t0.bb-.02))errs.push(`${name}: les deux brins ne se tissent pas`);
-  if(t1.J.length<5||t1.J.some(y=>!(y>=0&&y<=t1.H)))errs.push(`${name}: jalons hors de la page (${t1.J.length})`);
-  const sw=await pg.evaluate(()=>{const s=document.querySelector('.sentier').getBoundingClientRect(),w=document.querySelector('.wrap')?.getBoundingClientRect(),inner=[...document.querySelectorAll('main p, main h1, main h2, main .btn')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getBoundingClientRect());
-    return {bad:inner.filter(q=>(q.left<s.right-1&&q.right>s.left+1)).length,sw:s.width}});
-  if(sw.bad>0)errs.push(`${name}: le fil recouvre du texte ou un bouton (${sw.bad} éléments, largeur ${sw.sw})`);
-  const openJ=await pg.evaluate(()=>{const last=[...document.querySelectorAll('.jalon')].pop();return parseFloat(last.style.top)});
-  await pg.evaluate(()=>{document.querySelectorAll('#faq details').forEach(d=>d.open=true)}); await pg.waitForTimeout(700);
-  const openJ2=await pg.evaluate(()=>{const last=[...document.querySelectorAll('.jalon')].pop();return parseFloat(last.style.top)});
-  if(!(openJ2>openJ+30))errs.push(`${name}: la géométrie du fil ne suit pas l'ouverture des questions (${openJ} -> ${openJ2})`);
-  if(name==='mobile'){ await pg.setViewportSize({width:844,height:390}); await pg.waitForTimeout(700);
-    const rot=await th(); if(rot.J.length<5||rot.J.some(y=>!(y>=0&&y<=rot.H)))errs.push('mobile paysage: jalons mal placés'); await pg.setViewportSize(vp); }
+  const th=async()=>pg.evaluate(()=>{const b=document.querySelector('.pelote'),m=/translate3d\(([-\d.]+)px, ?([-\d.]+)px/.exec(b.style.transform)||[],r=b.getBoundingClientRect();
+    const rot=/rotate\(([-\d.]+)/.exec(document.querySelector('.pelote-spin').getAttribute('transform')||'')||[];const tr=document.querySelector('.fil-trace');
+    return {x:parseFloat(m[1]),y:parseFloat(m[2]),rot:parseFloat(rot[1]),w:r.width,h:r.height,vb:document.querySelector('.fil-layer').getAttribute('viewBox'),off:parseFloat(getComputedStyle(tr).strokeDashoffset),vw:innerWidth,vh:innerHeight}});
+  const t0=await th(); await pg.evaluate(()=>scrollTo(0,document.body.scrollHeight*0.35)); await pg.waitForTimeout(400); const t1=await th();
+  if(!(Math.hypot(t1.x-t0.x,t1.y-t0.y)>30))errs.push(`${name}: la pelote n'avance pas`); if(!(t1.rot!==t0.rot))errs.push(`${name}: la pelote ne tourne pas`);
+  if(Math.abs(t1.w-t1.h)>1)errs.push(`${name}: la pelote est déformée (${t1.w}×${t1.h})`);
+  if(!(t1.x>=0&&t1.x<=t1.vw&&t1.y>=0&&t1.y<=t1.vh))errs.push(`${name}: la pelote sort de l'écran (${t1.x},${t1.y})`);
+  if(t1.vb!==`0 0 ${t1.vw} ${t1.vh}`)errs.push(`${name}: repère du fil faux (${t1.vb})`);
+  if(name==='mobile'){ await pg.setViewportSize({width:844,height:390}); await pg.waitForTimeout(500); await pg.evaluate(()=>scrollBy(0,40)); await pg.waitForTimeout(300);
+    const rot=await th(); if(rot.vb!=='0 0 844 390'||!(rot.x<=844&&rot.y<=390))errs.push(`mobile paysage: le fil ne suit pas (${rot.vb})`); await pg.setViewportSize(vp); await pg.waitForTimeout(300); }
+  const lt=await pg.evaluate(async()=>{let n=0,worst=0;const po=new PerformanceObserver(l=>{for(const e of l.getEntries()){worst=Math.max(worst,e.duration);if(e.duration>80)n++}});po.observe({type:'longtask'});
+    const H=document.documentElement.scrollHeight;for(let y=0;y<H;y+=160){scrollTo(0,y);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}po.disconnect();return {n,worst:Math.round(worst)}});
+  if(lt.n>0)errs.push(`${name}: défilement lent (${lt.n} tâches > 80 ms, pire ${lt.worst} ms)`);
   // aucune légende visible sous les photos, aucune étiquette « illustration »
   const caps=await pg.evaluate(()=>({fc:document.querySelectorAll('figcaption').length,leg:document.querySelectorAll('.legende').length,txt:document.body.innerText.includes('להמחשה')}));
   if(caps.fc||caps.leg||caps.txt)errs.push(`${name}: légende ou « להמחשה » visible (${JSON.stringify(caps)})`);
@@ -103,8 +95,8 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   if(name==='mobile'){ const small=await pg.evaluate(()=>[...document.querySelectorAll('header button, header .btn, .burger, .wa, main .btn, main button')].filter(e=>e.offsetParent!==null||e.classList.contains('wa')).map(e=>{const r=e.getBoundingClientRect();return {t:(e.getAttribute('aria-label')||e.textContent||e.className).trim().slice(0,22),w:Math.round(r.width),h:Math.round(r.height)}}).filter(o=>o.w&&(o.w<44||o.h<44)));
     if(small.length)errs.push('zones tactiles < 44px : '+JSON.stringify(small)); }
   const ctx2=await b.newContext({viewport:vp,reducedMotion:'reduce'}); await ctx2.addInitScript(NOSMOOTH); const p2=await ctx2.newPage(); await p2.goto(base+'/');
-  const rm=await p2.evaluate(()=>({a:parseFloat(getComputedStyle(document.querySelector('.fil-a')).strokeDashoffset),b:parseFloat(getComputedStyle(document.querySelector('.fil-b')).strokeDashoffset),ball:!!document.querySelector('.pelote')&&/translate3d/.test(document.querySelector('.pelote').style.transform)&&!/rotate\((?!0deg)/.test(document.querySelector('.pelote').style.transform),on:document.querySelectorAll('.jalon.on').length,n:document.querySelectorAll('.jalon').length}));
-    if(rm.a!==0||rm.b!==0||!rm.ball||rm.on!==rm.n)errs.push(`${name}: reduced-motion : fil non posé (${JSON.stringify(rm)})`); await ctx2.close();
+  const rm=await p2.evaluate(()=>({layer:getComputedStyle(document.querySelector('.fil-layer')).display,ball:getComputedStyle(document.querySelector('.pelote')).display}));
+    if(rm.layer!=='none'||rm.ball!=='none')errs.push(`${name}: reduced-motion : le fil devrait être masqué (${JSON.stringify(rm)})`); await ctx2.close();
   await ctx.close();
 }
 await b.close(); srv.close();

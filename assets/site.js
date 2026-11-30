@@ -49,44 +49,40 @@ document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointe
 })();
 
 (function(){
-/* LE FIL QUI RELIE : deux brins (violet et ocre) se croisent le long de la page comme un tissage ; une pelote avance au bout du fil ;
-   un jalon marque chaque chapitre, le chapitre en cours est mis en avant. Transform/stroke seulement, aucun recalcul de mise en page au défilement. */
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var main=document.querySelector('main'),svg=document.querySelector('.sentier'),A=document.querySelector('.fil-a'),B=document.querySelector('.fil-b');
-if(!main||!svg||!A||!B)return;
-var heads=[].slice.call(main.querySelectorAll('h1,h2')),jal=[],imgs=[].slice.call(document.querySelectorAll('.ph img')),max=0,tick=false,geo={H:1,w:20,left:0};
-var totA=A.getTotalLength(),totB=B.getTotalLength();
-var ball=document.createElement('div');ball.className='pelote';ball.setAttribute('aria-hidden','true');
-ball.innerHTML='<svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="14" fill="#8B5E77"/><path d="M8 15C16 22 26 22 33 13M7 21C16 29 27 29 34 20M10 28C17 33 25 33 31 27" fill="none" stroke="#FCF9F2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/><path d="M32 26C38 30 36 36 29 37" fill="none" stroke="#8B5E77" stroke-width="2" stroke-linecap="round"/></svg>';
-main.appendChild(ball);
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function at(path,tot,frac){var lo=0,hi=tot,y=frac*1000;for(var i=0;i<24;i++){var m=(lo+hi)/2;if(path.getPointAtLength(m).y<y)lo=m;else hi=m}return{len:lo/tot,x:path.getPointAtLength(lo).x}}
-function measure(){var mr=main.getBoundingClientRect(),sr=svg.getBoundingClientRect();geo.H=Math.max(1,mr.height);geo.w=sr.width;geo.left=sr.left-mr.left}
-function build(){measure();jal.forEach(function(j){j.el.remove()});jal=[];var mr=main.getBoundingClientRect();
- heads.forEach(function(h){var r=h.getBoundingClientRect(),y=r.top-mr.top+r.height/2,f=clamp(y/geo.H,.001,.999);
-  var el=document.createElement('span');el.className='jalon';el.setAttribute('aria-hidden','true');
-  el.style.top=y+'px';el.style.left=(geo.left+at(A,totA,f).x/100*geo.w)+'px';main.appendChild(el);jal.push({el:el,f:f,h:h})})}
-function place(p,drawn){var a=at(A,totA,drawn),b=at(B,totB,Math.max(0,drawn-.012));
- A.style.strokeDashoffset=(1-a.len).toFixed(4);B.style.strokeDashoffset=(1-b.len).toFixed(4);
- var bs=ball.offsetWidth||28,pa=at(A,totA,p),x=clamp(geo.left+pa.x/100*geo.w,geo.left+bs/2,geo.left+Math.max(bs,geo.w)-bs/2),y=clamp(p*geo.H,bs/2,geo.H-bs/2);
- ball.style.transform='translate3d('+(x-bs/2).toFixed(1)+'px,'+(y-bs/2).toFixed(1)+'px,0) rotate('+(reduce?0:Math.round(p*900))+'deg)'}
-function upd(){tick=false;var vh=innerHeight,r=main.getBoundingClientRect();
- var p=clamp((vh*.7-r.top)/r.height,0,1);if(reduce)p=1;if(p>max)max=p;
- place(p,max);
- document.documentElement.style.setProperty('--p',clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-vh),0,1).toFixed(3));
- var cur=null;jal.forEach(function(j){if(reduce||max>=j.f)j.el.classList.add('on');
-  if(j.h.getBoundingClientRect().top+j.h.offsetHeight/2<=vh*.6)cur=j});   /* chapitre actif : le dernier titre déjà passé */
- jal.forEach(function(j){var on=j===cur;j.el.classList.toggle('cur',on);j.h.classList.toggle('cur-h',on)});
- if(!reduce)imgs.forEach(function(im){var b=im.parentNode.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;
-  im.style.transform='scale(1.14) translateY('+(((b.top+b.height/2)/vh-.5)*-34).toFixed(1)+'px)'})}
-function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
-function refresh(){build();req()}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',refresh);addEventListener('load',refresh);
-if('ResizeObserver' in window){var ro=new ResizeObserver(function(){refresh()});ro.observe(main)}   /* accordéons, polices, rotation : la géométrie suit */
-refresh();upd();
-/* photos : elles se dévoilent de haut en bas à l'entrée */
-if(!reduce&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.15});
- document.querySelectorAll('.ph').forEach(function(p){p.classList.add('ph-rv');o.observe(p)})}
+/* LE FIL ET LA PELOTE (d'après le bac à sable de Gg) : un fil se déroule de droite à gauche au fil du défilement,
+   la pelote roule au bout du fil et rapetisse en se déroulant. Coordonnées écran recalculées au redimensionnement seulement ;
+   au défilement : un seul getPointAtLength et deux transform par image. Rien si mouvement réduit. */
+var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function prog(){return Math.min(1,Math.max(0,scrollY/Math.max(1,root.scrollHeight-innerHeight)))}
+/* chapitre en cours : le dernier titre passé au-dessus de 40 % de l'écran ; lecture seule de ~10 rectangles, 4 fois par seconde au plus */
+var hs=[].slice.call(document.querySelectorAll('main h2')),curH=null,lastChap=0;
+function chap(force){var now=Date.now();if(!force&&now-lastChap<250)return;lastChap=now;var lim=innerHeight*.4,c=null;
+ for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<lim)c=hs[i];else break}
+ if(c!==curH){if(curH)curH.classList.remove('cur-h');if(c)c.classList.add('cur-h');curH=c}}
+var ct;addEventListener('scroll',function(){clearTimeout(ct);ct=setTimeout(function(){chap(true)},160)},{passive:true});
+/* photos : elles se dévoilent à l'entrée */
+if(!reduce&&'IntersectionObserver' in window){var po=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');po.unobserve(x.target)}})},{threshold:.15});
+ document.querySelectorAll('.ph').forEach(function(p){p.classList.add('ph-rv');po.observe(p)})}
+var svg=document.querySelector('.fil-layer'),guide=document.querySelector('.fil-guide'),trace=document.querySelector('.fil-trace'),ball=document.querySelector('.pelote'),spin=document.querySelector('.pelote-spin');
+var tick=false,L=1,k=1,W=0,H=0,last=-1;
+function barOnly(){chap();root.style.setProperty('--p',prog().toFixed(3))}
+if(reduce||!svg||!trace||!ball){addEventListener('scroll',barOnly,{passive:true});barOnly();return}
+/* tracé dans un repère 400×900, converti en pixels écran */
+var P=[[320,40],[90,140,330,250,120,370],[310,490,95,610,280,730],[190,800,200,840,200,870]];
+function geom(){W=innerWidth;H=innerHeight;var sx=W/400,sy=H/900;k=(sx+sy)/2;
+ var d='M'+(P[0][0]*sx).toFixed(1)+' '+(P[0][1]*sy).toFixed(1);
+ for(var i=1;i<P.length;i++){var c=P[i];d+=' C'+[c[0]*sx,c[1]*sy,c[2]*sx,c[3]*sy,c[4]*sx,c[5]*sy].map(function(v){return v.toFixed(1)}).join(' ')}
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);guide.setAttribute('d',d);trace.setAttribute('d',d);
+ L=trace.getTotalLength();trace.style.strokeDasharray=L.toFixed(1);last=-1}
+function draw(){tick=false;chap();var p=prog();root.style.setProperty('--p',p.toFixed(3));if(Math.abs(p-last)<.0004)return;last=p;
+ trace.style.strokeDashoffset=(L*(1-p)).toFixed(1);
+ var pt=trace.getPointAtLength(p*L),s=1-.35*p;
+ ball.style.transform='translate3d('+pt.x.toFixed(1)+'px,'+pt.y.toFixed(1)+'px,0) scale('+s.toFixed(3)+')';
+ spin.setAttribute('transform','rotate('+((p*L)/(15*s)*57.3%360).toFixed(1)+')')}   /* elle roule : angle = distance / rayon */
+function req(){if(!tick){tick=true;requestAnimationFrame(draw)}}
+geom();draw();ball.classList.add('on');svg.classList.add('on');
+addEventListener('scroll',req,{passive:true});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){geom();req()},120)});
 })();
 
 (function(){
@@ -120,7 +116,7 @@ function check(){tick=false;var r=w.getBoundingClientRect();
    var rg=document.createRange();rg.selectNodeContents(e);var rs=rg.getClientRects();
    for(var k=0;k<rs.length;k++){if(rs[k].width>0&&hit(r,rs[k],18)){blocked=true;break}}}}
  w.classList.toggle('cache',blocked)}
-var until=0,loop=false;function frame(){check();if(performance.now()<until)requestAnimationFrame(frame);else loop=false}
-function req(){until=performance.now()+1300;if(!loop){loop=true;requestAnimationFrame(frame)}}
+var until=0,loop=false,lastC=0;function frame(t){if(t-lastC>90){lastC=t;check()}if(performance.now()<until)requestAnimationFrame(frame);else{check();loop=false}}
+function req(){until=performance.now()+900;if(!loop){loop=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);document.addEventListener('transitionend',req,true);document.addEventListener('load',req,true);if('ResizeObserver' in window){new ResizeObserver(req).observe(document.body)}document.addEventListener('click',function(){setTimeout(req,50)});req();
 })();
