@@ -36,18 +36,6 @@ help.textContent=HELP[mode];
 if(r||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
 var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.1});els.forEach(function(e){o.observe(e)});})();
 
-(function(){
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var path=document.querySelector('.sentier-trace'),main=document.querySelector('main'),imgs=[].slice.call(document.querySelectorAll('.ph img')),tick=false;
-if(reduce){if(path)path.style.strokeDashoffset=0;return}
-function upd(){tick=false;var vh=innerHeight;
- if(path&&main){var r=main.getBoundingClientRect(),p=(vh*.7-r.top)/r.height;p=Math.max(0,Math.min(1,p));
-  if(p>(upd.max||0))upd.max=p; path.style.strokeDashoffset=1-upd.max}  /* le tracé reste posé : il ne se rétracte pas */
- imgs.forEach(function(im){var b=im.parentNode.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;
-  var k=((b.top+b.height/2)/vh-.5);im.style.transform='scale(1.14) translateY('+(k*-34).toFixed(1)+'px)'})}
-function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
-})();
 
 (function(){
 /* défilement éditorial : cartes, liens et paragraphes se posent un à un (désactivé si mouvement réduit) */
@@ -61,27 +49,41 @@ document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointe
 })();
 
 (function(){
-/* fil narratif : jalons posés sur le sentier à chaque titre, chapitre actif, barre de lecture, photos qui se dévoilent */
+/* LE FIL QUI RELIE : deux brins (violet et ocre) se croisent le long de la page comme un tissage ; une pelote avance au bout du fil ;
+   un jalon marque chaque chapitre, le chapitre en cours est mis en avant. Transform/stroke seulement, aucun recalcul de mise en page au défilement. */
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var main=document.querySelector('main'),svg=document.querySelector('.sentier'),path=document.querySelector('.sentier-trace');
-if(!main||!svg||!path)return;
-var heads=[].slice.call(main.querySelectorAll('h1,h2')),jal=[],total=path.getTotalLength(),max=0,tick=false;
-function xAt(frac){var lo=0,hi=total,y=frac*1000,pt;for(var i=0;i<22;i++){var m=(lo+hi)/2;pt=path.getPointAtLength(m);if(pt.y<y)lo=m;else hi=m}return path.getPointAtLength(lo).x}
-function build(){jal.forEach(function(j){j.el.remove()});jal=[];
- var mr=main.getBoundingClientRect(),sr=svg.getBoundingClientRect(),H=mr.height;
- heads.forEach(function(h){var r=h.getBoundingClientRect(),y=r.top-mr.top+r.height/2,f=Math.max(.001,Math.min(.999,y/H));
+var main=document.querySelector('main'),svg=document.querySelector('.sentier'),A=document.querySelector('.fil-a'),B=document.querySelector('.fil-b');
+if(!main||!svg||!A||!B)return;
+var heads=[].slice.call(main.querySelectorAll('h1,h2')),jal=[],imgs=[].slice.call(document.querySelectorAll('.ph img')),max=0,tick=false,geo={H:1,w:20,left:0};
+var totA=A.getTotalLength(),totB=B.getTotalLength();
+var ball=document.createElement('div');ball.className='pelote';ball.setAttribute('aria-hidden','true');
+ball.innerHTML='<svg viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="14" fill="#8B5E77"/><path d="M8 15C16 22 26 22 33 13M7 21C16 29 27 29 34 20M10 28C17 33 25 33 31 27" fill="none" stroke="#FCF9F2" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/><path d="M32 26C38 30 36 36 29 37" fill="none" stroke="#8B5E77" stroke-width="2" stroke-linecap="round"/></svg>';
+main.appendChild(ball);
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function at(path,tot,frac){var lo=0,hi=tot,y=frac*1000;for(var i=0;i<24;i++){var m=(lo+hi)/2;if(path.getPointAtLength(m).y<y)lo=m;else hi=m}return{len:lo/tot,x:path.getPointAtLength(lo).x}}
+function measure(){var mr=main.getBoundingClientRect(),sr=svg.getBoundingClientRect();geo.H=Math.max(1,mr.height);geo.w=sr.width;geo.left=sr.left-mr.left}
+function build(){measure();jal.forEach(function(j){j.el.remove()});jal=[];var mr=main.getBoundingClientRect();
+ heads.forEach(function(h){var r=h.getBoundingClientRect(),y=r.top-mr.top+r.height/2,f=clamp(y/geo.H,.001,.999);
   var el=document.createElement('span');el.className='jalon';el.setAttribute('aria-hidden','true');
-  el.style.top=y+'px';el.style.left=(sr.left-mr.left+xAt(f)/100*sr.width)+'px';main.appendChild(el);jal.push({el:el,f:f,h:h,y:y})})}
+  el.style.top=y+'px';el.style.left=(geo.left+at(A,totA,f).x/100*geo.w)+'px';main.appendChild(el);jal.push({el:el,f:f,h:h})})}
+function place(p,drawn){var a=at(A,totA,drawn),b=at(B,totB,Math.max(0,drawn-.012));
+ A.style.strokeDashoffset=(1-a.len).toFixed(4);B.style.strokeDashoffset=(1-b.len).toFixed(4);
+ var bs=ball.offsetWidth||28,pa=at(A,totA,p),x=clamp(geo.left+pa.x/100*geo.w,geo.left+bs/2,geo.left+Math.max(bs,geo.w)-bs/2),y=clamp(p*geo.H,bs/2,geo.H-bs/2);
+ ball.style.transform='translate3d('+(x-bs/2).toFixed(1)+'px,'+(y-bs/2).toFixed(1)+'px,0) rotate('+(reduce?0:Math.round(p*900))+'deg)'}
 function upd(){tick=false;var vh=innerHeight,r=main.getBoundingClientRect();
- var p=Math.max(0,Math.min(1,(vh*.7-r.top)/r.height));if(p>max)max=p;
- document.documentElement.style.setProperty('--p',Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-vh))).toFixed(3));
- var cur=null,best=1e9;jal.forEach(function(j){if(reduce||max>=j.f)j.el.classList.add('on');
-  var d=Math.abs(j.h.getBoundingClientRect().top+j.h.offsetHeight/2-vh*.45);if(d<best){best=d;cur=j}});
- jal.forEach(function(j){var on=j===cur&&best<vh*.5;j.el.classList.toggle('cur',on);j.h.classList.toggle('cur-h',on)})}
+ var p=clamp((vh*.7-r.top)/r.height,0,1);if(reduce)p=1;if(p>max)max=p;
+ place(p,max);
+ document.documentElement.style.setProperty('--p',clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-vh),0,1).toFixed(3));
+ var cur=null;jal.forEach(function(j){if(reduce||max>=j.f)j.el.classList.add('on');
+  if(j.h.getBoundingClientRect().top+j.h.offsetHeight/2<=vh*.6)cur=j});   /* chapitre actif : le dernier titre déjà passé */
+ jal.forEach(function(j){var on=j===cur;j.el.classList.toggle('cur',on);j.h.classList.toggle('cur-h',on)});
+ if(!reduce)imgs.forEach(function(im){var b=im.parentNode.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;
+  im.style.transform='scale(1.14) translateY('+(((b.top+b.height/2)/vh-.5)*-34).toFixed(1)+'px)'})}
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
-function init(){build();upd()}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){build();req()});
-addEventListener('load',init);init();
+function refresh(){build();req()}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',refresh);addEventListener('load',refresh);
+if('ResizeObserver' in window){var ro=new ResizeObserver(function(){refresh()});ro.observe(main)}   /* accordéons, polices, rotation : la géométrie suit */
+refresh();upd();
 /* photos : elles se dévoilent de haut en bas à l'entrée */
 if(!reduce&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.15});
  document.querySelectorAll('.ph').forEach(function(p){p.classList.add('ph-rv');o.observe(p)})}
@@ -120,5 +122,5 @@ function check(){tick=false;var r=w.getBoundingClientRect();
  w.classList.toggle('cache',blocked)}
 var until=0,loop=false;function frame(){check();if(performance.now()<until)requestAnimationFrame(frame);else loop=false}
 function req(){until=performance.now()+1300;if(!loop){loop=true;requestAnimationFrame(frame)}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);document.addEventListener('transitionend',req,true);document.addEventListener('click',function(){setTimeout(req,50)});req();
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);document.addEventListener('transitionend',req,true);document.addEventListener('load',req,true);if('ResizeObserver' in window){new ResizeObserver(req).observe(document.body)}document.addEventListener('click',function(){setTimeout(req,50)});req();
 })();

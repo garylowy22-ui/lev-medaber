@@ -81,7 +81,7 @@ def page(path, title, desc, h1_html, body, ld=(), prio="0.7", og_img="/img/logo-
 <button class="drawer-close" type="button" id="drawer-close" aria-label="סגירת התפריט">×</button>
 <ul>{DRAWER}</ul></aside>
 <main id="main">
-<svg class="sentier" aria-hidden="true" focusable="false" viewBox="0 0 100 1000" preserveAspectRatio="none"><path class="sentier-ghost" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/><path class="sentier-trace" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/></svg>
+<svg class="sentier" aria-hidden="true" focusable="false" viewBox="0 0 100 1000" preserveAspectRatio="none"><path class="sentier-ghost" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/><path class="fil fil-a" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 92 70, 8 150, 50 230 S 92 390, 50 470 S 8 630, 50 710 S 92 870, 50 1000"/><path class="fil fil-b" pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C 8 70, 92 150, 50 230 S 8 390, 50 470 S 92 630, 50 710 S 8 870, 50 1000"/></svg>
 {body}
 </main>
 <footer class="pied">
@@ -106,16 +106,16 @@ PH = {"cercle-large":(1500,642,"אנשים יושבים במעגל סביב אש
       "silhouettes":(744,432,"צללים של אנשים יושבים יחד סביב אש בלילה")}
 from PIL import Image as _Im
 PHX = {e["id"]: e for e in json.loads((ROOT/"data/photos.json").read_text(encoding="utf-8")).get("photos", [])} if (ROOT/"data/photos.json").exists() else {}
-def _leg(txt, ai=False):
-    txt = "נוצרה בבינה מלאכותית" if ai else txt
-    return f'<figcaption class="legende">{E(txt)}</figcaption>' if txt else ""
+def _leg(ai=False):
+    """aucune légende visible ; seule la mention IA, et seulement si ai_generated est vrai"""
+    return '<figcaption class="legende">נוצרה בבינה מלאכותית</figcaption>' if ai else ""
 def phx(key, pre="", cls="", lazy=True):
     """photo du cercle déclarée dans data/photos.json (rien si le fichier est absent)"""
     e = PHX.get(key); f = ROOT/f"img/ph-{key}.jpg"
     if not e or not f.exists(): return ""
     w, h = _Im.open(f).size
     return (f'<figure class="ph {cls}"><img class="fit" src="{pre}img/ph-{key}.jpg" width="{w}" height="{h}" alt="{E(e["alt_he"])}"'
-            f'{" loading=\"lazy\"" if lazy else ""} style="object-position:{e.get("pos","50% 50%")}">{_leg(e.get("caption_he",""), e.get("ai_generated"))}</figure>')
+            f'{" loading=\"lazy\"" if lazy else ""} style="object-position:{e.get("pos","50% 50%")}">{_leg(e.get("ai_generated"))}</figure>')
 def extra_ph(page, pre=""):
     return "".join(f'<div class="wrap band" style="padding-block:16px">{phx(k, pre, "ph-band")}</div>\n' for k,e in PHX.items() if e.get("page")==page)
 ARTICLE_PHOTOS = {"hakshava":"circle-thread-hands","dibur-mitaem":"cercle-detail","had":"circle-thread-center","yomyom":"altar-candle","maavar":"feu"}
@@ -153,11 +153,11 @@ home = f'''
  <div>
   <p class="eyebrow">{NOM}</p>
   <h1>מעגלי הקשבה ודיבור בשרון ובעמק חפר</h1>
-  <p class="lead">מרחב להאט, להקשיב ולדבר אמת. מעגלי הקשבה בקבוצות קטנות, ב{E(CH['ville'])} ובשרון: אחד מדבר, וכולם מקשיבים.</p>
+  <p class="lead">מפגשים אינטימיים בקבוצות קטנות, מול מדורה, בחצר או בחדר שקט. מדברים בגוף ראשון מהלב ומקשיבים באמת: בלי ויכוחים, בלי עצות ובלי מסכות.</p>
   <p class="pill">המעגלים הראשונים בתרומה חופשית (דאנה)</p>
   <div class="actions">{cta("אני רוצה להצטרף", WA_JOIN)}{cta("לנסות את הקלפים", "kalafim/", "ghost")}</div>
  </div>
- <figure><img src="img/hero.jpg" width="1200" height="1800" fetchpriority="high" alt="אנשים יושבים במעגל סביב מדורה על החוף בשעת ערב"></figure>
+ <figure><img src="img/hero.jpg" width="1200" height="1800" fetchpriority="high" alt="מדורה בלילה זרוע כוכבים, ואנשים יושבים סביבה בשקט על החוף"></figure>
 </section>
 
 <section id="manifest" class="wrap narrow rev">
@@ -169,17 +169,24 @@ home = f'''
 </section>
 
 <section id="principes" class="wrap rev">
- <h2>איך זה עובד: מפגש במעגל הקשבה</h2>
- <p class="lead">איך נראה מפגש במעגל הקשבה? יושבים במעגל, במרכז נר וחפץ דיבור, ושומרים על הצורה הפשוטה: אחד מדבר, וכולם מקשיבים.</p>
- <p>אנחנו מתחילים בהנחת כוונה: לא נושא לוויכוח, אלא איכות של תשומת לב שמזמינים לחדר. חפץ הדיבור עובר מיד ליד ומסמן את הזמן של מי שמדבר, והשאר מקשיבים בלב פתוח. מדברים בגוף ראשון, מתוך החוויה האישית, בלי לייעץ, לתקן או לקטוע. גם לשתיקות יש מקום: הן מאפשרות למילים לשקוע אחרי שנאמרו. אין חובה לדבר, ותמיד אפשר לומר ״אני עובר״. מה שנאמר במעגל נשאר בתוכו.</p>
+ <h2>איך זה עובד? פשטות של מעגל</h2>
+ <p class="lead">במעגל הקשבה יושבים יחד, בקצב אחר מזה של היומיום. אחד מדבר בתורו מתוך החוויה האישית שלו, והשאר מקשיבים בנוכחות מלאה, בלי לקטוע, לתקן או למהר לפתור. גם לשתיקה יש מקום: היא נותנת למילים לשקוע.</p>
+ <p>במרכז נר וחפץ דיבור שעובר מיד ליד. אנחנו מתחילים בהנחת כוונה: לא נושא לוויכוח, אלא איכות של תשומת לב שמזמינים לחדר. אין חובה לדבר, ותמיד אפשר לומר ״אני עובר״. מה שנאמר במעגל נשאר בתוכו.</p>
+ <h3 style="margin-top:34px">ארבע כוונות פשוטות מחזיקות את המרחב</h3>
  <div class="grid">
-  <div class="panel"><span class="num" aria-hidden="true">1</span><h3>לדבר מהלב</h3><p>לספר מה חי בתוכי, בגוף ראשון ומתוך מה שאני באמת חווה. בלי להסביר, בלי להתגונן ובלי לנסות להיות מובן.</p></div>
-  <div class="panel"><span class="num" aria-hidden="true">2</span><h3>להקשיב מהלב</h3><p>להקשיב עד הסוף, בלי להכין תשובה בזמן שהאחר מדבר. לשים לב לנשימה, לגוף ולרצון לתקן, ולתת להם לחלוף.</p></div>
-  <div class="panel"><span class="num" aria-hidden="true">3</span><h3>לדבר בקצרה ובאמת</h3><p>מעט מילים, ונכונות. מה שחשוב באמת, כדי שיישאר מקום גם לאחרים ולשתיקה שביניהם.</p></div>
-  <div class="panel"><span class="num" aria-hidden="true">4</span><h3>לדבר באופן ספונטני</h3><p>מה שעולה כאן ועכשיו, לא מה שהכנתי מראש. הדיבור נולד מההקשבה למה שנאמר לפניי.</p></div>
+  <div class="panel"><span class="num" aria-hidden="true">1</span><h3>דיבור מהלב</h3><p>לדבר על מה שחי אצלי עכשיו, מתוך אמת אישית ולא מתוך ויכוח. בלי להסביר, בלי להתגונן ובלי לנסות להיות מובן.</p></div>
+  <div class="panel"><span class="num" aria-hidden="true">2</span><h3>הקשבה מהלב</h3><p>להקשיב בלי שיפוט, ולשמוע גם מעבר למילים. עד הסוף, בלי להכין תשובה בזמן שהאחר מדבר.</p></div>
+  <div class="panel"><span class="num" aria-hidden="true">3</span><h3>התאמה: דיבור רזה</h3><p>לומר את המדויק והחיוני, ולהשאיר מקום לנשימה ולשאר הקולות.</p></div>
+  <div class="panel"><span class="num" aria-hidden="true">4</span><h3>ספונטניות</h3><p>לא להכין נאום מראש, אלא לתת למה שנוכח ברגע לעלות. הדיבור נולד מההקשבה למה שנאמר לפניי.</p></div>
  </div>
  <div class="hesder"><h3>ההסכם שלנו</h3><ul><li>מה שנאמר במעגל נשאר במעגל.</li><li>מדברים על עצמנו, בגוף ראשון.</li><li>בלי עצות ובלי שיפוט.</li><li>מקשיבים עד הסוף.</li><li>שתיקה היא חלק מהמעגל.</li><li>אפשר לומר ״אני עובר״, בלי להסביר.</li></ul></div>
  <p style="margin-top:22px">זו הקשבה נרטיבית: סיפורי חיים אישיים שנאמרים בקול ונשמעים בלי פרשנות. כל סיפור הוא גשר, ״אני מקשיב, משמע אתה קיים״. <a href="nosim/">לקרוא עוד על ההקשבה, ההד והדיבור במעגל</a></p>
+</section>
+
+<section id="when" class="wrap narrow rev">
+ <h2>מתי זה מתאים? ברגעי שינוי, עומס או חיפוש שקט</h2>
+ <p>יש תקופות שבהן הראש עמוס, דברים משתנים או שהשגרה שוחקת, ולא תמיד צריך עוד ייעוץ או פתרון מהיר. לפעמים מה שמשחרר באמת הוא לשבת עם עוד אנשים, לשמוע סיפור שפוגש את הסיפור שלנו, ולהרגיש שאנחנו לא לבד בתוך התנועה.</p>
+ <p>כמו בטבע, גם אצלנו יש עונות, שתיקות וזמנים של התחדשות. לא צריך סיבה גדולה כדי להגיע: מספיק לרצות לעצור, ולשבת רגע בין אנשים שמקשיבים.</p>
 </section>
 
 <div class="wrap band">{ph("cercle-large","", "ph-band")}</div>
@@ -188,8 +195,8 @@ home = f'''
  <h2>מעגלי הקשבה ומעגל גברים</h2>
  <p class="lead">המפגשים הראשונים הם פנים אל פנים, בקבוצות קטנות. אונליין יתאפשר בהמשך.</p>
  <div class="feature">
-  <div><p class="eyebrow">המעגל הקרוב</p><h3>מעגל גברים ב{E(CH['ville'])}</h3>
-   <p>כגברים למדנו מגיל צעיר להחזיק, לתפקד ולהמשיך הלאה. מעגל גברים הוא מרחב כן וללא תחרות, שבו אפשר להניח את המשקל לרגע ולהקשיב לסיפורי חיים של גברים אחרים. מחזור של {CH['rencontres']} מפגשים, כדי שיהיה זמן להכיר ולהתקרב.</p>
+  <div><p class="eyebrow">המעגל הקרוב</p><h3>מעגל גברים: מרחב בלי הצגות</h3>
+   <p>רבים מאיתנו רגילים להחזיק, להסתדר ולפתור לבד, עד שזה נהיה כבד בשקט. מעגל גברים מציע מקום אחר: שיחה פשוטה, כנה ונטולת תחרות, שבה אפשר להניח לרגע את העמדות ולהקשיב לקולות של גברים אחרים באזור השרון ועמק חפר. מחזור של {CH['rencontres']} מפגשים ב{E(CH['ville'])}, כדי שיהיה זמן להכיר ולהתקרב.</p>
    <div class="actions">{cta("להרשמה בוואטסאפ", WA_MEN)}{cta("כל הפרטים", "maagalim/", "ghost")}</div></div>
   {men_meta}
  </div>
@@ -209,7 +216,7 @@ home = f'''
 
 <section class="sec-alt"><div class="wrap rev">
  <div class="grid" style="grid-template-columns:1fr 1fr">
-  <div><h2>קלפי לב והד</h2><p>לפעמים המילים חסרות דווקא על סף המפגש. קלף או משפט קצר פועלים כמו מפתח עדין: הם לא כופים משמעות אחת, אלא מהדהדים זיכרון, תחושה או תנועה פנימית. אפשר לנסות כאן כמה קלפים בחינם, ולהזמין את החפיסה בוואטסאפ.</p><div class="actions">{cta("לנסות קלף", "kalafim/")}{cta("להזמין חפיסה", WA_DECK, "ghost")}</div></div>
+  <div><h2>קלפי לב והד: לפתוח דלת למילה הראשונה</h2><p>לא תמיד יודעים מאיפה להתחיל כשרוצים לדבר על מה שבאמת חשוב. הקלפים משמשים כפתח עדין: דימוי, תחושה או שאלה שמעוררים הדהוד פנימי ומזמינים שיחה עמוקה יותר, במעגל, בזוג או לבד. אפשר לנסות כאן כמה קלפים בחינם, ולהזמין את החפיסה בוואטסאפ.</p><div class="actions">{cta("לנסות קלף", "kalafim/")}{cta("להזמין חפיסה", WA_DECK, "ghost")}</div></div>
   <div style="text-align:center"><img src="img/dos-carte.jpg" width="260" height="354" loading="lazy" alt="גב הקלף: אגודת עשבי תיבול מיובשים וגבישים בצבעי מים" style="border-radius:14px;border:1px solid var(--line);max-width:260px;width:100%;height:auto"></div>
  </div>
 </div></section>
@@ -230,7 +237,7 @@ home = f'''
  <p>שלחו לי הודעה עם השם והמעגל שמעניין אתכם, ואחזור אליכם עם התאריך הקרוב ועם כל הפרטים. אפשר גם לשאול הכול לפני שמחליטים. אני לא שולח שום דבר אחר.</p>{cta("אני רוצה להצטרף", WA_JOIN)}</section>
 '''
 page("index.html", "לב מדבר | מעגלי הקשבה ודיבור בשרון ובעמק חפר",
-     "מעגלי הקשבה ודיבור בשרון ובעמק חפר: מרחב להאט, להקשיב ולדבר אמת. מעגל גברים בקדימה-צורן מ-6 בינואר, וקלפי לב והד.",
+     "מעגלי הקשבה ודיבור בשרון ובעמק חפר: מפגשים אינטימיים בקבוצות קטנות, מדברים מהלב ומקשיבים באמת. מעגל גברים בקדימה-צורן מ-6 בינואר.",
      "", home, [biz_ld(), faq_ld(fa), event_ld()], "1.0")
 
 # ---------- MAAGALIM ----------
@@ -241,7 +248,7 @@ mg = f'''
  <p>במעגלים שלנו מדברים בגוף ראשון, מתוך חוויה אישית, ומקשיבים בלי לייעץ, לתקן או לקטוע. אין ויכוח ואין ניתוח, ואין צורך להרשים. זו הקשבה נרטיבית: סיפורי חיים קטנים שנאמרים בקול, ואנשים שמקשיבים להם עד הסוף.</p></section>
 <div class="wrap band" style="padding-top:0;padding-bottom:36px">{ph("ciel-arbres","../","ph-band",False)}</div>
 <section class="wrap narrow" style="padding-top:0"><div class="feature" style="grid-template-columns:1fr">
- <div><p class="eyebrow">המעגל הקרוב</p><h2>מעגל גברים ב{E(CH['ville'])}: מחזור של {CH['rencontres']} מפגשים</h2>
+ <div><p class="eyebrow">המעגל הקרוב · מרחב בלי הצגות</p><h2>מעגל גברים ב{E(CH['ville'])}: מחזור של {CH['rencontres']} מפגשים</h2>
  <p>כגברים, למדנו מגיל צעיר להחזיק, לתפקד, לפתור בעיות ולהמשיך הלאה, לעיתים קרובות במחיר של בדידות שקטה מבפנים. מעגל גברים מציע קרקע אחרת: מרחב פשוט, כן וללא תחרות, שבו אפשר להניח לרגע את המשקל, להקשיב לסיפורי חיים של גברים אחרים, ולגלות שמילה פשוטה שנאמרת בלי מסכות כבר מקלה על חלק מהדרך.</p>
  <p>אנחנו נפגשים באותה קבוצה {CH['rencontres']} פעמים, כדי שיהיה זמן להכיר, להאט, ולאט לאט לדבר ביותר אמת.</p></div>
  {men_meta}
@@ -318,7 +325,8 @@ kal = f'''<section class="wrap narrow"><p class="crumbs"><a href="../">לב מד
 </section>
 {extra_ph("kalafim","../")}
 <section class="sec-alt"><div class="wrap narrow">
- <div class="split"><div><h2>על החפיסה</h2>
+ <div class="split"><div><h2>לפתוח דלת למילה הראשונה</h2>
+ <p>לא תמיד יודעים מאיפה להתחיל כשרוצים לדבר על מה שבאמת חשוב. הקלפים משמשים כפתח עדין: דימוי, תחושה או שאלה שמעוררים הדהוד פנימי ומזמינים שיחה עמוקה יותר.</p>
  <p>לפעמים המילים חסרות דווקא על סף המפגש. קלף או משפט קצר פועלים כמו מפתח עדין: הם לא כופים משמעות אחת, אלא מהדהדים זיכרון, תחושה או תנועה פנימית. בין אם שולפים קלף באקראי ובין אם בוחרים מתוך הקשבה, הקלפים עוזרים לפתוח דלת לסיפור האישי בקצב שלך: לבד עם מחברת, בזוג או בתוך מעגל.</p>
  <p>קלפי <strong>לב</strong> מזמינים לדבר מהלב, בגוף ראשון. קלפי <strong>הד</strong> מזמינים להחזיר למי שדיבר מה ששמענו, בלי עצות. החפיסה הפיזית כוללת קלפים נוספים, כולל קלפי פתיחה, צ׳ק-אין וסיום, והסבר קצר איך משחקים. {prix_txt}</p></div>
  {ph("cercle-detail","../","ph-arch")}</div>

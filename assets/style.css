@@ -1,4 +1,4 @@
-:root{--paper:#F6F1E6;--paper2:#EDE6D6;--card:#FCF9F2;--ink:#2C2A25;--soft:#5A554A;--sage:#8a9c7c;--sage-d:#46593B;--ochre:#8a5f1c;--gold:#C49545;--terra:#C86D44;--slate:#4A667A;--rose:#d8a9a3;--rose-d:#8c4f4a;--line:#DCD0B6;--r:14px}
+:root{--bg-parchment:#F6F1E6;--bg-card:#FCF9F2;--bg-tint:#EDE6D6;--ink-main:#2C2A25;--ink-muted:#5A554A;--accent-forest:#46593B;--accent-ochre:#C49545;--accent-terracotta:#C86D44;--accent-slate:#4A667A;--accent-thread:#8B5E77;--paper:#F6F1E6;--paper2:#EDE6D6;--card:#FCF9F2;--ink:#2C2A25;--soft:#5A554A;--sage:#8a9c7c;--sage-d:#46593B;--ochre:#8a5f1c;--gold:#C49545;--terra:#C86D44;--slate:#4A667A;--rose:#d8a9a3;--rose-d:#8c4f4a;--line:#DCD0B6;--r:14px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:"Heebo","Assistant","Noto Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.8;color:var(--ink);background:var(--paper);overflow-x:hidden;position:relative}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
@@ -226,3 +226,17 @@ figcaption.legende{position:absolute;bottom:10px;inset-inline-start:14px;max-wid
 .article h2{font-size:clamp(24px,3vw,30px);margin:1.7em 0 .35em}
 ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px}ul.plain li{padding-inline-start:20px;position:relative}ul.plain li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
 #manifest p{font-size:19px;line-height:1.95}
+
+/* ================= Le fil qui relie : tissage violet/ocre, pelote, jalons ================= */
+.sentier{width:clamp(18px,calc((100vw - 1100px)/2 - 14px),96px);inset-inline-end:6px}   /* reste dans la marge : ne couvre jamais le texte */
+.sentier-ghost{fill:none;stroke:var(--accent-thread);stroke-width:1.4;stroke-dasharray:.004 .011;stroke-linecap:round;opacity:.28}
+.fil{fill:none;stroke:var(--accent-thread);stroke-width:2.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.fil-b{stroke:var(--accent-ochre);stroke-width:2.2;opacity:.95}
+.pelote{position:absolute;left:0;top:0;width:34px;height:34px;z-index:5;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 5px rgba(44,42,37,.25))}
+.pelote svg{display:block;width:100%;height:100%}
+.jalon{border-color:var(--accent-thread);background:var(--bg-parchment)}.jalon::after{background:var(--accent-thread)}
+.jalon.cur{box-shadow:0 0 0 9px rgba(139,94,119,.22)}
+@media (max-width:860px){.sentier{width:20px;inset-inline-end:0}.fil{stroke-width:2.6}.pelote{width:17px;height:17px}.jalon.cur{box-shadow:0 0 0 6px rgba(139,94,119,.22)}}
+@media (prefers-reduced-motion:reduce){.fil{stroke-dashoffset:0!important}}
+/* zones tactiles : 44 px minimum */
+@media (max-width:860px){.nav-cta{min-height:44px;display:inline-flex;align-items:center}.modes label{min-height:44px;display:inline-flex;align-items:center}.burger{min-width:44px;min-height:44px}}
