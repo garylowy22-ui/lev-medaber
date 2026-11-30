@@ -1,7 +1,12 @@
 # Lev Medaber (לב מדבר) : site en hébreu (RTL), statique, GitHub Pages
-- Ne pas éditer à la main les `index.html` : ils sont générés. Sources : `data/site.json` (infos du cercle, WhatsApp, prix du jeu), `tools/contenu.py` (5 thèmes), `tools/build.py` (pages), `assets/`.
-- Cartes : `data/source/cartes_he.tsv` -> `python3 tools/parse_cartes.py` -> `data/cartes.json`. Le PDF d'origine (gg-usine/archive/cartes-cercle) est en images : transcrit à la lecture, corrigé, neutre en genre. Seules les familles לב et הד sont en ligne.
-- Tout vérifier : `tools/check.sh [dossier_captures]` (build + SEO + liens + RTL + tirage). Doit finir par ✓.
-- À compléter dans `data/site.json` quand Gg répond : heure, adresse, prix du jeu. Vides = le site écrit « envoyés aux inscrits » / « sur demande », sans rien inventer.
-- Hébreu : à relire par Gg en dernier. Zéro faux avis, faux chiffre, fausse page locale.
-- Déploiement : le workflow Pages ne part que sur `main`. Ne pas fusionner sans accord de Gg.
+
+- **Ne pas éditer à la main les `.html`** : ils sont générés par `python3 tools/build.py`.
+- **Textes** : `tools/textes.py`, écrits avec le skill `gg-voice` de l'usine (gg-usine : `.claude/skills/gg-voice` + `memoire/voix-gg.md`, source vécue : `livrables/cercles/cercle-1-les-noms.md`). Avant tout texte : rafraîchir gg-usine et relire ces fichiers. ⚠️ dans le fichier = formule à vérifier par Gg.
+- **Faits** (dates, lieu, horaires, prix, WhatsApp, formulaire) : `data/site.json`. Cartes : `data/source/cartes_he.tsv` → `python3 tools/parse_cartes.py` → `data/cartes.json`. Photos : `data/photos.json` + `img/source/` → `python3 tools/photos.py`.
+- **Pages publiées** : accueil, `/maagalim/`, `/kalafim/`, 404. Les pages « נושאים » sont **gelées** (décision de Gg, 01/12) : contenu gardé dans `tools/contenu_nosim_gele.py`, plus généré.
+- **Accueil (ordre validé par Gg)** : hero (photo de nuit en fond, texte sur bloc clair) → למה מעגל → 4 kavanot (titre seul, la case s'ouvre au défilement) → la soirée → ce qu'on peut en prendre → doutes + FAQ → qui anime → tirage de cartes → inscription.
+- **Mouvement** : seulement les transitions de couleur entre sections et l'ouverture des kavanot. Pas de fil, pas de pelote, pas d'effet gadget. Mouvement réduit respecté.
+- **Formulaire** : tant que `data/site.json > formulaire.action` est vide, il ouvre un message WhatsApp pré-rempli (rien n'est stocké). Avec l'URL `formResponse` du Google Form et les identifiants `entry.XXXX`, il envoie au Google Form (feuille Google = futur CRM).
+- **Tout vérifier** : `tools/check.sh [dossier_captures]` (build, SEO, hébreu, navigateur, lenteur au défilement). Doit finir par ✓.
+- **Hébreu** : relu par le relecteur (baba), puis par Gg en dernier. Zéro faux avis, faux chiffre, fausse page locale.
+- **Déploiement** : le workflow Pages part sur `main`.
