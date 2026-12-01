@@ -14,7 +14,7 @@ const frames=pg=>pg.evaluate(()=>new Promise(r=>{let n=0;(function f(){if(++n>24
 const errs = []; const b = await chromium.launch();
 
 for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:1280,height:900}]]) {
-  const ctx = await b.newContext({viewport:vp}); await ctx.addInitScript(NOSMOOTH); const pg = await ctx.newPage();
+  const ctx = await b.newContext({viewport:vp,hasTouch:name==='mobile',isMobile:name==='mobile'}); await ctx.addInitScript(NOSMOOTH); const pg = await ctx.newPage();
   pg.on('console',m=>{if(m.type()==='error')errs.push(`${name} console: ${m.text()}`)}); pg.on('pageerror',e=>errs.push(`${name} js: ${e.message}`));
   // 1. toutes les pages : RTL, débordement, images, plus de fil ni de pelote, aucune légende
   for (const u of pages) {
@@ -32,24 +32,35 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   }
   const g404=await pg.request.get(base+'/nosim/'); if(g404.status()!==404)errs.push(`${name}: /nosim/ est encore publié`);
 
-  // 2. hero : photo plein cadre, texte sur un bloc clair au-dessus
+  // 2. hero : photo plein cadre, voile doux (pas de boîte), carte d'événement unique qui mène au cercle de janvier
   await pg.goto(base+'/'); await pg.waitForTimeout(200);
-  const h=await pg.evaluate(()=>{const bg=document.querySelector('.hero-bg').getBoundingClientRect(),card=document.querySelector('.hero-card'),c=card.getBoundingClientRect(),cs=getComputedStyle(card).backgroundColor;
-    const a=/rgba?\(([^)]+)\)/.exec(cs)[1].split(',').map(Number);return {bgw:bg.width,vw:innerWidth,inside:c.top>=bg.top&&c.bottom<=bg.bottom+2,alpha:a.length>3?a[3]:1,h1:!!card.querySelector('h1'),rep:card.querySelectorAll('.reperes li').length}});
-  if(h.bgw<h.vw-1)errs.push(`${name}: la photo du hero ne couvre pas la largeur`); if(!h.inside)errs.push(`${name}: le bloc d'accueil n'est pas posé sur la photo`);
-  if(h.alpha<0.9||!h.h1||h.rep!==3)errs.push(`${name}: bloc d'accueil (fond ${h.alpha}, h1 ${h.h1}, repères ${h.rep})`);
+  const h=await pg.evaluate(()=>{const bg=document.querySelector('.hero-bg').getBoundingClientRect(),v=document.querySelector('.hero-veil'),cs=getComputedStyle(v),ev=document.querySelector('.event-card');
+    const t=document.querySelector(ev?ev.getAttribute('href'):'#x');return {bgw:bg.width,vw:innerWidth,veil:/rgba\(251, 248, 243, 0\.[6-8]/.test(cs.backgroundColor)&&/\d{2}px \d{2}px/.test(cs.boxShadow),box:cs.borderStyle!=='none'&&parseFloat(cs.borderWidth)>0,
+      h1:(v.querySelector('h1')||{}).textContent,ev:ev&&ev.getAttribute('href'),target:!!t,reperes:document.querySelectorAll('.hero .reperes, .hero-card').length,strong:v.querySelectorAll('.lead strong').length}});
+  if(h.bgw<h.vw-1)errs.push(`${name}: la photo du hero ne couvre pas la largeur`); if(!h.veil||h.box)errs.push(`${name}: le hero doit avoir un voile doux, pas une boîte`);
+  if(h.h1!=='לעצור את המרוץ. פשוט להיות.')errs.push(`${name}: titre du hero (${h.h1})`); if(h.ev!=='#january-mens-circle'||!h.target)errs.push(`${name}: carte d'événement (${h.ev}, cible ${h.target})`);
+  if(h.reperes)errs.push(`${name}: anciens encadrés encore dans le hero`); if(h.strong<2)errs.push(`${name}: gras du sous-titre absent`);
+  const waBad=await pg.evaluate(()=>[...document.querySelectorAll('a[href^="https://wa.me"]')].filter(a=>a.target!=='_blank'||!/noopener/.test(a.rel)||!/noreferrer/.test(a.rel)).length);
+  if(waBad)errs.push(`${name}: ${waBad} lien(s) WhatsApp sans nouvel onglet`);
 
-  // 3. kavanot : fermées au départ, chacune s'ouvre quand on arrive dessus ; ambiance de couleur qui change
-  const k0=await pg.evaluate(()=>document.querySelectorAll('.kav.open').length); if(k0!==0)errs.push(`${name}: kavanot déjà ouvertes au chargement (${k0})`);
-  for(let i=0;i<4;i++){ await pg.evaluate(i=>document.querySelectorAll('.kav')[i].scrollIntoView({block:'center'}),i); await pg.waitForTimeout(250); }
-  await pg.waitForTimeout(800);
-  const k1=await pg.evaluate(()=>({open:document.querySelectorAll('.kav.open').length,h:[...document.querySelectorAll('.kav-body')].map(e=>e.getBoundingClientRect().height)}));
-  if(k1.open!==4||k1.h.some(x=>x<20))errs.push(`${name}: kavanot pas toutes ouvertes (${k1.open}, ${k1.h.map(Math.round)})`);
+  // 3. les trois temps se posent ; les kavanot s'ouvrent (survol / toucher) et se referment en sortant ; ambiance de couleur
+  await pg.evaluate(()=>document.querySelector('#why-circle .temps').scrollIntoView({block:'center'})); await pg.waitForTimeout(1300);
+  if(await pg.evaluate(()=>document.querySelectorAll('.temps-i.on').length)!==3)errs.push(`${name}: les trois temps ne s'affichent pas`);
+  const k0=await pg.evaluate(()=>document.querySelectorAll('.kav.open').length); if(k0!==0)errs.push(`${name}: kavanot ouvertes au chargement (${k0})`);
+  await pg.evaluate(()=>document.querySelector('#kavanot').scrollIntoView({block:'start'})); await pg.waitForTimeout(300);
+  const kopen=async i=>pg.evaluate(i=>({o:document.querySelectorAll('.kav')[i].classList.contains('open'),h:document.querySelectorAll('.kav-body')[i].getBoundingClientRect().height,a:document.querySelectorAll('.kav-btn')[i].getAttribute('aria-expanded')}),i);
+  if(name==='desktop'){ await pg.hover('.kav:nth-child(2) .kav-btn'); await pg.waitForTimeout(700); let s=await kopen(1); if(!s.o||s.h<20||s.a!=='true')errs.push(`desktop: survol n'ouvre pas la kavana (${JSON.stringify(s)})`);
+    await pg.mouse.move(5,5); await pg.waitForTimeout(700); s=await kopen(1); if(s.o)errs.push('desktop: la kavana ne se referme pas en quittant'); }
+  else { await pg.tap('.kav:nth-child(2) .kav-btn'); await pg.waitForTimeout(700); let s=await kopen(1); if(!s.o||s.h<20)errs.push(`mobile: toucher n'ouvre pas la kavana (${JSON.stringify(s)})`);
+    await pg.tap('.kav:nth-child(2) .kav-btn'); await pg.waitForTimeout(700); s=await kopen(1); if(s.o)errs.push('mobile: second toucher ne referme pas'); }
+  await pg.focus('.kav:nth-child(3) .kav-btn'); await pg.keyboard.press('Tab'); await pg.keyboard.press('Shift+Tab'); await pg.waitForTimeout(500);
+  if(!(await kopen(2)).o)errs.push(`${name}: le clavier n'ouvre pas la kavana`);
+  await pg.evaluate(()=>scrollTo(0,0)); await pg.waitForTimeout(700); if(await pg.evaluate(()=>document.querySelectorAll('.kav.open').length))errs.push(`${name}: kavanot restées ouvertes hors écran`);
+  await pg.evaluate(()=>document.querySelector('#meeting').scrollIntoView({block:'center'})); await pg.waitForTimeout(1500);
+  const bgM=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);
   await pg.evaluate(()=>document.querySelector('#kavanot').scrollIntoView({block:'center'})); await pg.waitForTimeout(1500);
   const bgK=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);
-  await pg.evaluate(()=>document.querySelector('#apport').scrollIntoView({block:'center'})); await pg.waitForTimeout(1500);
-  const bgA=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);
-  if(bgK!=='rgb(237, 230, 214)'||bgA!=='rgb(242, 228, 211)')errs.push(`${name}: ambiance de couleur (${bgK} / ${bgA})`);
+  if(bgM!=='rgb(246, 240, 231)'||bgK!=='rgb(243, 230, 214)')errs.push(`${name}: ambiance de couleur (${bgM} / ${bgK})`);
 
   // 4. tirage sur l'accueil et sur /kalafim/
   for (const u of ['/','/kalafim/']) {
@@ -104,10 +115,10 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
     const H=document.documentElement.scrollHeight;for(let y=0;y<H;y+=160){scrollTo(0,y);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}po.disconnect();return {n,worst:Math.round(worst)}});
   if(lt.n>0)errs.push(`${name}: défilement lent (${lt.n} tâches > 80 ms, pire ${lt.worst} ms)`);
 
-  // 9. mouvement réduit : kavanot ouvertes d'emblée
+  // 9. mouvement réduit : les trois temps sont visibles d'emblée
   const ctx2=await b.newContext({viewport:vp,reducedMotion:'reduce'}); const p2=await ctx2.newPage(); await p2.goto(base+'/');
-  const rm=await p2.evaluate(()=>document.querySelectorAll('.kav.open').length); if(rm!==4)errs.push(`${name}: mouvement réduit, kavanot fermées (${rm})`); await ctx2.close();
+  const rm=await p2.evaluate(()=>document.querySelectorAll('.temps-i.on').length); if(rm!==3)errs.push(`${name}: mouvement réduit, temps masqués (${rm})`); await ctx2.close();
   await ctx.close();
 }
 await b.close(); srv.close();
-if(errs.length){console.log(errs.map(e=>'✗ '+e).join('\n'));process.exit(1)} console.log(`✓ RTL / hero / kavanot / ambiance / tirage / formulaire / menu / WhatsApp / lenteur OK (${pages.length} pages × 2 tailles)`);
+if(errs.length){console.log(errs.map(e=>'✗ '+e).join('\n'));process.exit(1)} console.log(`✓ RTL / hero / temps / kavanot / ambiance / liens WhatsApp / tirage / formulaire / menu / WhatsApp / lenteur OK (${pages.length} pages × 2 tailles)`);

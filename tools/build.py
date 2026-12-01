@@ -21,7 +21,14 @@ WA_JOIN = wa("שלום, אשמח לשמוע על המעגלים")
 WA_DECK = wa("שלום, אני רוצה להזמין את חפיסת הקלפים למעגל הקשבה")
 def jl(o): return '<script type="application/ld+json">'+json.dumps(o, ensure_ascii=False)+'</script>'
 def icon_wa(sz=22): return f'<svg viewBox="0 0 24 24" width="{sz}" height="{sz}" aria-hidden="true" focusable="false"><path fill="currentColor" d="{WA_D}"/></svg>'
-def cta(label, href, cls=""): return f'<a class="btn {cls}" href="{href}" rel="noopener">{label}</a>'
+import re as _re
+NEW_TAB = ' target="_blank" rel="noopener noreferrer"'
+def ext(href): return NEW_TAB if href.startswith("https://wa.me") else ""
+def cta(label, href, cls=""): return f'<a class="btn {cls}" href="{href}"{ext(href)}>{label}</a>'
+def md(s):
+    """texte sûr + **gras** sur les ancres de sens"""
+    return _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", E(s))
+def plain(s): return s.replace("**", "")
 FAITS = dict(adresse=CH["adresse"], heure=CH["heure"].replace(" עד ", "–"), date=CH["date_he"].replace("יום רביעי, ", ""), n=CH["rencontres"], prix=S["jeu"]["prix"])
 def fx(s): return s.format(**FAITS)
 
@@ -47,7 +54,7 @@ def biz_ld():
 def crumbs_ld(items):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE+p} for i,(n,p) in enumerate(items)]}
 def faq_ld(items):
-    return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]}
+    return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q),"acceptedAnswer":{"@type":"Answer","text":plain(a)}} for q,a in items]}
 
 PAGES = []
 def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
@@ -55,11 +62,11 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
     home = up or "./"
     url = BASE + "/" + path.replace("index.html", "")
     t, d = E(title), E(desc)
-    items = [(f"{home}#kavanot","איך זה עובד",""),("maagalim/","המעגלים","m"),("kalafim/","הקלפים","k"),(f"{home}#moi","מי מנחה",""),(f"{home}#faq","שאלות","")]
+    items = [(f"{home}#why-circle","למה מעגל",""),(f"{home}#kavanot","ארבע הכוונות",""),("maagalim/","המעגלים","m"),("kalafim/","הקלפים","k"),(f"{home}#confiance","שאלות","")]
     cur = lambda k: ' aria-current="page"' if (k and nav == k) else ""
     href = lambda h: h if h.startswith(home) else up+h
     navl = "".join(f'<a href="{href(h)}"{cur(k)}>{l}</a>' for h,l,k in items)
-    drawer = "".join(f'<li><a href="{href(h)}"{cur(k)}>{l}</a></li>' for h,l,k in items) + f'<li><a class="btn" href="{home}#harshama">הרשמה</a></li>'
+    drawer = "".join(f'<li><a href="{href(h)}"{cur(k)}>{l}</a></li>' for h,l,k in items) + f'<li><a class="btn" href="{home}#harshama">להצטרפות למעגל</a></li>'
     prive = T.PIED_PRIVE_FORM if F.get("action") else T.PIED_PRIVE_WA
     out = f"""<!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -83,7 +90,7 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 <header class="top"><nav aria-label="תפריט ראשי">
 <a class="logo" href="{home}">{f'<img class="logo-img" src="{up}assets/logo-embleme.png" alt="" width="54" height="54"><span>{NOM}</span>' if LOGO else NOM}</a>
 <div class="nav-links">{navl}</div>
-<a class="btn nav-cta" href="{home}#harshama">הרשמה</a>
+<a class="btn nav-cta" href="{home}#harshama">להצטרפות למעגל</a>
 <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="פתיחת התפריט"><span class="bars" aria-hidden="true"></span></button>
 </nav></header>
 <div class="backdrop" id="backdrop" hidden></div>
@@ -96,11 +103,11 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 <footer class="pied">
 {f'<img src="{up}assets/logo.png" width="150" height="156" alt="לוגו לב מדבר: מדורה ולב בתוך מעגל" loading="lazy" class="pied-logo">' if LOGO else ''}
 <p>{prive} המפגשים אינם טיפול ואינם תחליף לטיפול.</p>
-<p>נתקלתם בקושי באתר? <a href="{WA_JOIN}" rel="noopener">כתבו לי</a></p>
+<p>נתקלתם בקושי באתר? <a href="{WA_JOIN}"{NEW_TAB}>כתבו לי</a></p>
 <p>תמונת הפתיחה: <bdi>Pexels (Pexels License)</bdi> · שאר הצילומים מהמעגלים עצמם</p>
 <p>© {S['annee']} {NOM}</p>
 </footer>
-<a class="wa" href="{WA_JOIN}" rel="noopener" aria-label="שליחת הודעה בוואטסאפ" title="וואטסאפ">{icon_wa(28)}</a>
+<a class="wa" href="{WA_JOIN}"{NEW_TAB} aria-label="לשאול שאלה בוואטסאפ" title="לשאול שאלה בוואטסאפ">{icon_wa(28)}</a>
 <script src="{up}assets/site.js" defer></script>
 </body>
 </html>
@@ -138,86 +145,78 @@ def formulaire():
  <p class="merci" id="inscr-merci" role="status" hidden>{E(I['merci'])}</p>
 </form>"""
 
+ILLU = {'coeur': '<path d="M32 50C20 41 13 34 13 26a9 9 0 0 1 19-4 9 9 0 0 1 19 4c0 8-7 15-19 24Z"/><path d="M32 20c-3-4-1-8 2-10 0 3 3 4 2 8"/>', 'oreille': '<path d="M24 46c-5-3-8-9-8-16a14 14 0 0 1 28 0c0 6-4 8-6 11-2 2-2 6-6 7"/><path d="M24 31a6 6 0 0 1 12 0c0 3-3 4-4 6"/><path d="M49 22c3 3 4 9 1 14M54 17c5 6 6 17 0 24"/>', 'feuille': '<path d="M17 47C17 27 31 15 49 15c0 20-13 32-32 32Z"/><path d="M17 47 41 23"/><path d="M8 32c5-3 9 1 14-2"/>', 'goutte': '<path d="M32 12c6 9 11 15 11 21a11 11 0 0 1-22 0c0-6 5-12 11-21Z"/><path d="M14 52c6-4 30-4 36 0-6 3-30 3-36 0Z"/>'}
+WASH = {'coeur': '#E9B79F', 'oreille': '#C9D3B8', 'feuille': '#D9C79A', 'goutte': '#BFD0D6'}
+def illu(k):
+    """petite illustration façon lavis : une tache d'aquarelle douce + un trait fin couleur cannelle"""
+    return (f'<svg class="illu" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="lavis" fill="{WASH[k]}" d="M10 30C8 17 21 7 34 9c13 1 22 11 20 24-1 13-12 22-25 21C16 53 11 43 10 30Z"/>'
+            f'<g fill="none" stroke="#8B5E3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ILLU[k]}</g></svg>')
+
 # ---------- ACCUEIL ----------
-H, P, K, SO, A, D, M, C, I = T.HERO, T.POURQUOI, T.KAVANOT, T.SOIREE, T.APPORT, T.DOUTES, T.MOI, T.CARTES, T.INSCRIPTION
-faq = [(q, fx(a)) for q, a in T.FAQ]
-mosaique = "".join(photo(k, "", "mos") for k in ("circle-thread-hands", "circle-cards-altar", "circle-thread-center"))
+H, P, MT, K, C, CF, M, I = T.HERO, T.POURQUOI, T.MEETING, T.KAVANOT, T.CARTES, T.CONFIANCE, T.MOI, T.INSCRIPTION
+faq = [(q, fx(a)) for q, a in T.FAQ] + [("קצת עליי", " ".join(M["ps"]))]
+cercles = "".join(f"""<article class="cercle" id="{c['id']}"><h3>{E(fx(c['titre']))}</h3>
+ <ul><li>{E(fx(c['quand']))}</li><li>{E(fx(c['ou']))}</li></ul><p class="cercle-note">{E(fx(c['note']))}</p></article>""" for c in I["cercles"])
 home = f"""
 <section class="hero" data-tone="nuit">
  <img class="hero-bg" src="img/hero.jpg" width="1200" height="1800" alt="{E(H['alt'])}" fetchpriority="high">
- <div class="hero-card">
-  <p class="eyebrow">{NOM}</p>
+ <div class="hero-veil">
+  <p class="eyebrow">{E(H['eyebrow'])}</p>
   <h1>{E(H['h1'])}</h1>
-  <p class="lead">{E(H['p1'])}</p>
-  <p>{E(H['p2'])}</p>
-  <ul class="reperes">
-   <li><strong>מעגל גברים</strong><span>מ-{E(FAITS['date'])}</span></li>
-   <li><strong>{E(CH['adresse'])}</strong><span>{E(FAITS['heure'])}</span></li>
-   <li><strong>מעגל מעורב</strong><span>רשימת המתנה</span></li>
-  </ul>
-  <div class="actions">{cta("להרשמה", "#harshama")}<a class="btn ghost" href="{WA_JOIN}" rel="noopener">{icon_wa(20)}<span>לשאול בוואטסאפ</span></a></div>
-  <p class="dana">המעגלים הראשונים בתרומה חופשית (דאנה)</p>
+  <p class="lead">{md(H['p1'])}</p>
+  <a class="event-card" href="#january-mens-circle" aria-label="{E(fx(H['lead_in']))} {E(H['carte_hint'])}">
+   <span class="ev"><strong>מעגל גברים</strong><span>מ-{E(FAITS['date'])}</span></span>
+   <span class="ev"><strong>{E(CH['adresse'])}</strong><span>{E(FAITS['heure'])}</span></span>
+   <span class="ev-hint">{E(H['carte_hint'])}</span>
+  </a>
+  <div class="actions">{cta("להרשמה", "#harshama")}<a class="btn ghost" href="{WA_JOIN}"{NEW_TAB}>{icon_wa(20)}<span>לשאול בוואטסאפ</span></a></div>
+  <p class="dana">המעגלים הראשונים בתרומה חופשית (דאנה) · <a href="#why-circle">{E(H['decouvrir'])} ↓</a></p>
  </div>
 </section>
 
-<section id="pourquoi" class="wrap narrow" data-tone="parchemin">
+<section id="why-circle" class="wrap narrow" data-tone="parchemin">
  <h2>{E(P['h2'])}</h2>
- <ol class="temps">{''.join(f'<li><h3>{E(t)}</h3><p>{E(x)}</p></li>' for t,x in P['temps'])}</ol>
+ <p class="lead">{md(P['lead'])}</p>
+ <ol class="temps">{''.join(f'<li class="temps-i"><h3>{E(x)}</h3><p>{md(y)}</p></li>' for x,y in P['temps'])}</ol>
+ <blockquote class="citation">{E(P['citation'])}</blockquote>
 </section>
 
-<section id="kavanot" class="wrap narrow" data-tone="teinte">
+<section id="meeting" class="wrap" data-tone="teinte">
+ <div class="split"><div><h2>{E(MT['h2'])}</h2><p>{md(MT['p'])}</p></div>{photo(MT['photo'], "", "meeting-ph")}</div>
+</section>
+
+<section id="kavanot" class="wrap narrow" data-tone="cannelle">
  <h2>{E(K['h2'])}</h2>
- <p class="lead">{E(K['intro'])}</p>
- <ol class="kavanot">{''.join(f'<li class="kav"><span class="num" aria-hidden="true">{i+1}</span><h3>{E(t)}</h3><div class="kav-body"><p>{E(x)}</p></div></li>' for i,(t,x) in enumerate(K['items']))}</ol>
+ <p class="lead">{md(K['intro'])}</p>
+ <ul class="kavanot">{''.join(f"""<li class="kav"><h3 class="kav-h"><button class="kav-btn" type="button" aria-expanded="false" aria-controls="kav-{i}">{illu(k)}<span class="kav-t"><span class="kav-title">{E(t1)}</span><span class="kav-prev">{E(pv)}</span></span></button></h3>
+  <div class="kav-body" id="kav-{i}"><p>{md(dt)}</p></div></li>""" for i,(k,t1,pv,dt) in enumerate(K['items']))}</ul>
 </section>
 
-<section id="soiree" class="wrap" data-tone="parchemin">
- <div class="split"><div>
-  <h2>{E(SO['h2'])}</h2>
-  <p>{E(SO['p'])}</p>
-  <ul class="accord">{''.join(f'<li>{E(x)}</li>' for x in SO['accord'])}</ul>
- </div>
- <div class="mosaique">{mosaique}</div></div>
-</section>
-
-<section id="apport" class="wrap narrow" data-tone="cannelle">
- <h2>{E(A['h2'])}</h2>
- <p class="lead">{E(A['intro'])}</p>
- <ul class="apport">{''.join(f'<li>{E(x)}</li>' for x in A['items'])}</ul>
-</section>
-
-<section id="doutes" class="wrap" data-tone="parchemin">
- <h2>{E(D['h2'])}</h2>
- <div class="doutes">{''.join(f'<article class="doute"><h3>{E(q)}</h3><p>{E(fx(a))}</p></article>' for q,a in D['items'])}</div>
- <div id="faq" class="faq">{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)}</div>
-</section>
-
-<section id="moi" class="wrap" data-tone="teinte">
- <div class="about"><figure><img src="photo-animateur.jpg" width="900" height="1200" loading="lazy" alt="{E(M['alt'])}"></figure>
- <div><h2>{E(M['h2'])}</h2>{''.join(f'<p>{E(x)}</p>' for x in M['ps'])}</div></div>
-</section>
-
-<section id="cartes" class="wrap" data-tone="cannelle">
- <div class="cartes-intro"><h2>{E(C['h2'])}</h2><p>{E(C['p'])}</p><p class="mini">{E(C['essai'])}</p></div>
+<section id="cartes" class="wrap" data-tone="teinte">
+ <div class="cartes-intro"><h2>{E(C['h2'])}</h2><p>{E(C['p'])}</p></div>
  {tirage("")}
  <p class="note">{E(C['note'])} <a href="kalafim/">עוד על החפיסה</a></p>
 </section>
 
-<section id="harshama" class="wrap" data-tone="parchemin">
+<section id="confiance" class="wrap" data-tone="parchemin">
+ <h2>{E(CF['h2'])}</h2>
+ <div class="doutes">{''.join(f'<article class="doute"><h3>{E(q)}</h3><p>{md(a)}</p></article>' for q,a in CF['items'])}</div>
+ <div id="faq" class="faq">{''.join(f'<details><summary>{E(q)}</summary><p>{md(a)}</p></details>' for q,a in faq)}</div>
+</section>
+
+<section id="harshama" class="wrap" data-tone="cannelle">
+ <h2>{E(I['h2'])}</h2>
+ <div class="cercles">{cercles}</div>
  <div class="split inscr-wrap"><div>
-  <h2>{E(I['h2'])}</h2><p>{E(I['p'])}</p>
+  <h3>{E(I['form_titre'])}</h3>
   {formulaire()}
  </div>
- <aside class="fiche"><h3>מעגל גברים</h3>
-  <ul><li>{E(CH['adresse'])}</li><li>{E(FAITS['heure'])}</li><li>מ-{E(FAITS['date'])}, מחזור של {CH['rencontres']} מפגשים</li><li>מועדי המפגשים הבאים {E(CH.get('dates_suite',''))}</li><li>{E(CH['prix'])}</li></ul>
-  <h3>מעגל מעורב</h3><p>עוד אין תאריך. אפשר להירשם לרשימת ההמתנה, ואעדכן כשייפתח.</p>
-  <p class="ou">{E(I['ou'])}</p><a class="btn ghost" href="{WA_JOIN}" rel="noopener">{icon_wa(20)}<span>{S['tel_affiche']}</span></a>
- </aside></div>
+ <aside class="fiche"><p>אפשר גם לכתוב לי ישר, בלי טופס.</p><a class="btn ghost" href="{WA_JOIN}"{NEW_TAB}>{icon_wa(20)}<span>{E(I['wa'])}</span></a><p class="mini" dir="ltr" style="text-align:right">{S['tel_affiche']}</p></aside></div>
 </section>
 """
 page("index.html", "לב מדבר | מעגלי הקשבה ודיבור בשרון ובעמק חפר",
-     "מעגלי הקשבה ודיבור בשרון ובעמק חפר: יושבים במעגל, אחד מדבר וכולם מקשיבים. מעגל גברים בקדימה-צורן מ-6 בינואר, ורשימת המתנה למעגל מעורב.",
-     home, [biz_ld(), faq_ld(faq), event_ld()], "1.0")
+     "לעצור את המרוץ. מעגלי הקשבה ודיבור מהלב בשרון ובעמק חפר. מעגל גברים בקדימה-צורן מ-6 בינואר 2027, ורשימת המתנה למעגל מעורב.",
+     home, [biz_ld(), faq_ld(CF['items']+faq), event_ld()], "1.0")
 
 # ---------- /maagalim/ ----------
 mg = f"""
@@ -235,7 +234,7 @@ mg = f"""
  <h2>מעגל מעורב</h2>
  <p>לגברים ולנשים, מכל גיל. עוד אין תאריך. אפשר להירשם לרשימת ההמתנה, ואעדכן כשייפתח.</p>
  {cta("לרשימת ההמתנה", "../#harshama", "ghost")}
- <p class="mini" style="margin-top:28px"><a href="../#kavanot">ארבע הכוונות של המעגל</a> · <a href="../#doutes">שאלות שאולי עולות לכם</a></p>
+ <p class="mini" style="margin-top:28px"><a href="../#kavanot">ארבע הכוונות של המעגל</a> · <a href="../#confiance">שאלות שעולות לפני שמגיעים</a></p>
 </section>
 """
 page("maagalim/index.html", "מעגל גברים בקדימה-צורן ומעגלי הקשבה בשרון | לב מדבר",
@@ -246,9 +245,9 @@ page("maagalim/index.html", "מעגל גברים בקדימה-צורן ומעג�
 kal = f"""
 <section class="wrap narrow" data-tone="parchemin"><p class="crumbs"><a href="../">לב מדבר</a> › הקלפים</p>
  <h1>קלפי לב והד: קלפי שיח למעגל הקשבה</h1>
- <p class="lead">{E(C['p'])}</p></section>
+ <p class="lead">הקלפים הם דרך להתנסות בבית: להתחיל עבודה אישית קטנה, לטעום מהשאלות שעולות במעגלים, וכשמשחקים בזוג, לקבל כלים לשיחה אחרת.</p></section>
 <section class="wrap" data-tone="cannelle" style="padding-top:0">
- <p class="mini" style="text-align:center">{E(C['essai'])}</p>
+ <p class="mini" style="text-align:center">{E(C['p'])}</p>
  {tirage("../")}
  <p class="note">{E(C['note'])}</p>
 </section>

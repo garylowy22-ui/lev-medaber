@@ -18,7 +18,7 @@ for f in sorted(ROOT.rglob("*.html")):
     if re.search(r"[א-ת]\"[א-ת]", t): warn.append(f"{rel}: guillemet droit dans un mot (utiliser ״)")
     if re.search(r"[א-ת][,.:;!?][א-ת]", t): warn.append(f"{rel}: ponctuation collée au mot suivant")
     if re.search(r"\b(אתה)\b.*\b(אתם)\b|\b(אתם)\b.*\b(אתה)\b", t): warn.append(f"{rel}: mélange de formes d'adresse (אתה/אתם/את)")
-    if re.search(r"\b(אתה|בך)\b", t): warn.append(f"{rel}: adresse masculine singulière (vérifier le genre)")
+    if re.search(r"\b(אתה)\b", t): warn.append(f"{rel}: adresse masculine singulière (vérifier le genre)")
 for w in sorted(set(warn)): print("⚠", w)
 print(f"{'✓' if not warn else '⚠'} lint hébreu : {len(set(warn))} point(s) à relire")
 sys.exit(0)

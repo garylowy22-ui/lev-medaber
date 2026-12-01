@@ -1,8 +1,8 @@
 /* Lev Medaber : une seule feuille, propre. Ambiance cannelle, carnet de conte, RTL. */
-:root{--paper:#F6F1E6;--tint:#EDE6D6;--cannelle:#F2E4D3;--card:#FCF9F2;--ink:#2C2A25;--soft:#5A554A;--forest:#46593B;--forest-d:#3a4a31;--ochre:#8a5f1c;--gold:#C49545;--terra:#C86D44;--line:#DCD0B6;--rose-d:#8c4f4a;--sage-d:#46593B;--r:16px;--bg:var(--paper)}
+:root{--paper:#FBF8F3;--tint:#F6F0E7;--cannelle:#F3E6D6;--card:#F5EFE6;--ink:#26221E;--soft:#4A433D;--cin:#8B5E3C;--forest:#46593B;--forest-d:#3a4a31;--ochre:#8a5f1c;--gold:#C49545;--terra:#C86D44;--line:rgba(139,94,60,.18);--rose-d:#8c4f4a;--sage-d:#46593B;--r:16px;--bg:var(--paper)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Heebo","Assistant","Noto Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.8;color:var(--ink);background:var(--bg);transition:background-color 1.2s ease;overflow-x:hidden}
+body{margin:0;font-family:"Heebo","Assistant","Noto Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);transition:background-color 1.2s ease;overflow-x:hidden}
 h1,h2,h3,.logo,.num{font-family:"Frank Ruhl Libre","Noto Serif Hebrew","David Libre",Georgia,serif;font-weight:400;line-height:1.2;color:var(--ink)}
 h1{font-size:clamp(32px,5vw,54px);margin:.15em 0 .35em;letter-spacing:-.01em}
 h2{font-size:clamp(28px,3.8vw,42px);margin:0 0 .5em}
@@ -16,7 +16,9 @@ a{color:var(--ochre)}a:hover{color:var(--forest)}
 .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
 .lead{font-size:clamp(19px,1.9vw,21px);color:var(--soft)}
 .mini{font-size:16px;color:var(--soft)}
-.wrap{max-width:1100px;margin:auto;padding:clamp(60px,8vw,110px) 22px}
+.wrap{max-width:1100px;margin:auto;padding:88px 22px}
+strong{font-weight:600;color:var(--ink)}
+main p{max-width:65ch}
 .narrow{max-width:760px}
 main{display:block}
 /* en-tête */
@@ -54,33 +56,49 @@ header.top nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:
  .drawer-close{position:absolute;top:12px;inset-inline-start:14px;width:44px;height:44px;border:0;background:none;font-size:34px;line-height:1;color:var(--ink);cursor:pointer}
  body.menu-open{overflow:hidden}
 }
-/* hero : la photo de nuit en fond, le texte sur un bloc clair posé sur le ciel étoilé */
-.hero{position:relative;min-height:min(94svh,900px);display:flex;align-items:flex-start;justify-content:center;padding:clamp(28px,7vh,80px) 16px 120px;overflow:hidden;background:#0c1022}
+/* hero : la photo de nuit respire en fond, un voile doux (pas de boîte) porte le texte, fondu vers la page */
+.hero{position:relative;min-height:min(92svh,860px);display:flex;align-items:flex-start;justify-content:center;padding:clamp(24px,6vh,70px) 16px 90px;overflow:hidden;background:#1c1612}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.hero-card{position:relative;z-index:1;width:min(660px,100%);background:rgba(252,249,242,.95);border-radius:22px;padding:clamp(24px,4vw,40px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.hero-card h1{color:var(--ink)}
-.hero-card .lead{color:var(--ink)}
-.reperes{list-style:none;margin:18px 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.reperes li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.45;display:flex;flex-direction:column}
-.reperes strong{color:var(--forest);font-weight:600}.reperes span{color:var(--soft)}
-.dana{margin:14px 0 0;font-size:15px;color:var(--ochre)}
-@media (max-width:620px){.reperes{grid-template-columns:1fr}.reperes li{flex-direction:row;justify-content:space-between;gap:8px}}
-/* pourquoi : trois temps */
-.temps{list-style:none;margin:0;padding:0;display:grid;gap:26px;counter-reset:t}
-.temps li{position:relative;padding-inline-start:58px;counter-increment:t}
-.temps li::before{content:counter(t);position:absolute;inset-inline-start:0;top:-4px;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:40px;line-height:1;color:var(--terra)}
-.temps p{color:var(--soft);margin:0}
-/* les quatre kavanot : le titre seul, puis la case s'ouvre quand on arrive dessus */
-.kavanot{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
-.kav{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;transition:border-color .6s,box-shadow .6s,background .6s}
-.kav .num{font-size:40px;line-height:1;color:var(--terra);grid-row:span 2}
-.kav h3{margin:0}
-.kav-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .7s ease}
-.kav-body>p{overflow:hidden;margin:0;color:var(--soft)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,22,18,.45) 0%,rgba(28,22,18,.25) 55%,#FBF8F3 100%);pointer-events:none}
+.hero-veil{position:relative;z-index:1;width:min(700px,100%);text-align:center;padding:clamp(26px,4vw,48px) clamp(18px,4vw,52px);
+ background:rgba(251,248,243,.8);border-radius:56px;box-shadow:0 0 60px 44px rgba(251,248,243,.8)}   /* voile aux bords fondus, pas de boîte nette */
+.hero-veil .eyebrow{justify-content:center}.hero-veil .eyebrow::before{display:none}
+.hero-veil h1{font-size:clamp(36px,6vw,64px)}
+.hero-veil .lead{color:var(--ink);margin-inline:auto}
+.event-card{display:inline-grid;grid-template-columns:auto auto;gap:4px 22px;margin:4px auto 14px;padding:12px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(251,248,243,.9);text-decoration:none;color:var(--ink);text-align:start;transition:transform .3s,box-shadow .3s,border-color .3s}
+.event-card:hover,.event-card:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(28,22,18,.18);border-color:var(--cin)}
+.ev{display:flex;flex-direction:column;font-size:15px;line-height:1.4}.ev strong{color:var(--forest)}.ev span{color:var(--soft)}
+.ev-hint{grid-column:1/-1;font-size:14px;color:var(--cin);text-align:center}
+.hero-veil .actions{justify-content:center}
+.dana{margin:14px 0 0;font-size:15px;color:var(--ochre)}.dana a{color:var(--ochre)}
+@media (min-width:861px){.hero-bg{object-position:50% 58%}}
+/* pourquoi : trois temps reliés par un trait cannelle façon lavis, ils se posent au défilement */
+.temps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:26px;position:relative}
+.temps::before{content:"";position:absolute;inset-block:8px;inset-inline-start:13px;width:2px;border-radius:2px;background:linear-gradient(var(--cin),rgba(200,109,68,.55),rgba(139,94,60,.15))}
+.temps-i{position:relative;padding-inline-start:46px}
+.temps-i::before{content:"";position:absolute;inset-inline-start:6px;top:6px;width:16px;height:16px;border-radius:50%;background:#E9C9A8;box-shadow:0 0 0 4px var(--bg)}
+.temps-i h3{margin:0 0 4px}.temps-i p{margin:0;color:var(--soft)}
+.js .temps-i{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.js .temps-i.on{opacity:1;transform:none}
+.citation{margin:34px 0 0;padding:4px 20px;border-inline-start:3px solid var(--terra);font-family:"Frank Ruhl Libre",Georgia,serif;font-size:22px;line-height:1.5;color:var(--cin)}
+/* un vrai cercle */
+.meeting-ph img{aspect-ratio:4/3}
+/* les quatre kavanot : fermées, elles s'ouvrent au survol, au focus ou au toucher, et se referment en sortant */
+.kavanot{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.kav{background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:border-color .5s,box-shadow .5s,background .5s}
+.kav-h{margin:0;font-size:inherit}
+.kav-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:14px 18px;cursor:pointer;border-radius:var(--r)}
+.kav-btn:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+.illu{width:54px;height:54px;flex:none}.illu .lavis{opacity:.55}
+.kav-t{display:flex;flex-direction:column}
+.kav-title{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:23px;color:var(--forest);line-height:1.25}
+.kav-prev{font-size:16px;color:var(--soft)}
+.kav-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s ease}
+.kav-body>p{overflow:hidden;margin:0;padding:0 88px 0 18px;color:var(--soft)}
 .js .kav:not(.open) .kav-body{grid-template-rows:0fr}
-.kav.open{border-color:var(--gold);box-shadow:0 10px 26px rgba(120,90,40,.12);background:#fffaf0}
-.kav.open .kav-body>p{padding-top:8px}
+.kav.open{border-color:rgba(139,94,60,.45);background:#FBF3E9;box-shadow:0 10px 24px rgba(139,94,60,.12)}
+.kav.open .kav-body>p{padding-bottom:16px}
+@media (max-width:620px){.kav-body>p{padding-inline-start:18px;padding-inline-end:18px}}
 /* la soirée */
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,56px);align-items:center}
 .accord{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
@@ -176,3 +194,12 @@ footer.pied p{margin:5px auto;max-width:640px}
 /* mouvement réduit : tout est ouvert et immobile */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}.kav-body{transition:none}.js .kav:not(.open) .kav-body{grid-template-rows:1fr}.btn,.doute,.wa,.drawer,.backdrop,.bars,.bars::before,.bars::after{transition:none}.card .inner{transition:none}.card.shown{animation:none}}
 @media (min-width:861px){.hero-bg{object-position:50% 58%}}
+
+/* cercles à venir (en bas, au moment de s'inscrire) */
+.cercles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:10px 0 34px}
+.cercle{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;scroll-margin-top:90px}
+.cercle ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:4px;color:var(--soft)}
+.cercle-note{margin:0;color:var(--ochre);font-size:15px}
+.cercle:target{border-color:var(--cin);box-shadow:0 0 0 4px rgba(139,94,60,.15)}
+@media (max-width:860px){.wrap{padding-block:56px}}
+@media (prefers-reduced-motion:reduce){.js .temps-i{opacity:1;transform:none;transition:none}.kav,.kav-body,.event-card{transition:none}}
