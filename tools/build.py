@@ -114,18 +114,23 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 """
     PAGES.append((path, out, prio))
 
+def carte(i, pre):
+    """une carte (dos + face) ; i = '' pour la carte לב, '2' pour la carte הד"""
+    return (f'<div class="card" id="card{i}"><div class="inner"><div class="back"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"></div>'
+            f'<div class="front"><div class="wash"></div><div class="fam"></div><p class="txt"></p><p class="sub"></p></div></div></div>')
+
 def tirage(pre):
     data = json.dumps(CARTES, ensure_ascii=False).replace("</", "<\\/")
+    C = T.CARTES
     return f"""<div class="tirage">
  <fieldset class="modes"><legend class="sr">בחירת סוג הקלפים</legend>
-  <input type="radio" name="mode" id="m1" value="solo" checked><label for="m1">לבד: לב</label>
-  <input type="radio" name="mode" id="m2" value="group"><label for="m2">בזוג: לב והד</label></fieldset>
+  <input type="radio" name="mode" id="m1" value="solo" checked><label for="m1">{E(C['mode_solo'])}</label>
+  <input type="radio" name="mode" id="m2" value="group"><label for="m2">{E(C['mode_duo'])}</label></fieldset>
  <p class="mode-help" id="mode-help"></p>
  <div class="stage">
-  <button class="deck" id="deck" type="button" aria-label="לשלוף קלף מהחפיסה"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"><span class="hint">לגעת בחפיסה כדי לשלוף קלף</span></button>
-  <div class="card" id="card"><div class="inner"><div class="back"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"></div>
-   <div class="front"><div class="wash"></div><div class="fam" id="card-fam"></div><p class="txt" id="card-txt"></p><p class="sub" id="card-sub"></p></div></div></div>
-  <div class="after" id="after"><button class="btn" id="again" type="button">עוד קלף</button>{cta(f"לחפיסה המלאה ({S['jeu']['prix']})", WA_DECK, "ghost")}</div>
+  <button class="deck" id="deck" type="button" aria-label="לשלוף קלף לב מהחפיסה"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"><span class="hint">{E(C['cta'])}</span></button>
+  <div class="cards">{carte("", pre)}{carte("2", pre)}</div>
+  <div class="after" id="after"><button class="btn" id="echo" type="button" hidden>{E(C['tirer_echo'])}</button><button class="btn" id="again" type="button" data-solo="עוד קלף" data-duo="{E(C['nouveau'])}">עוד קלף</button>{cta(f"לחפיסה המלאה ({S['jeu']['prix']})", WA_DECK, "ghost")}</div>
   <p class="sr" id="live" role="status" aria-live="polite"></p>
  </div>
  <script type="application/json" id="cartes-data">{data}</script>
@@ -134,23 +139,27 @@ def tirage(pre):
 def formulaire():
     I = T.INSCRIPTION
     champs = json.dumps(F.get("champs", {}), ensure_ascii=False)
-    radios = "".join(f'<label class="choix"><input type="radio" name="cercle" value="{E(fx(l))}"{" checked" if i==0 else ""}><span>{E(fx(l))}</span></label>' for i,(v,l) in enumerate(I["choix"]))
-    return f"""<form class="inscr" id="inscr" data-action="{E(F.get('action',''))}" data-champs='{E(champs)}' data-wa="{S['whatsapp']}" novalidate>
+    msgs = json.dumps({"debut": I["msg_debut"], "vide": I["msg_question_vide"],
+                       "msg": {k: {d: fx(m) for d, m in v.items()} for k, v in I["msg"].items()}}, ensure_ascii=False)
+    radios = "".join(f'<label class="choix"><input type="radio" name="cercle" value="{v}" data-label="{E(fx(l))}"{" checked" if i==0 else ""}><span>{E(fx(l))}</span></label>' for i,(v,l) in enumerate(I["choix"]))
+    dem = "".join(f'<label class="choix"><input type="radio" name="demande" value="{v}" data-label="{E(l)}"{" checked" if i==0 else ""}><span>{E(l)}</span></label>' for i,(v,l) in enumerate(I["demandes"]))
+    return f"""<form class="inscr" id="inscr" data-action="{E(F.get('action',''))}" data-champs='{E(champs)}' data-msgs='{E(msgs)}' data-wa="{S['whatsapp']}" novalidate>
  <label class="champ">שם<input name="nom" required autocomplete="name"></label>
  <label class="champ">טלפון<input name="tel" type="tel" required autocomplete="tel" inputmode="tel" dir="ltr"></label>
  <fieldset class="champ"><legend>מה מעניין אתכם?</legend>{radios}</fieldset>
+ <fieldset class="champ" id="demande"><legend>{E(I['demande_titre'])}</legend><div class="choix-ligne">{dem}</div></fieldset>
  <label class="champ">הודעה (לא חובה)<textarea name="message" rows="3"></textarea></label>
  <p class="err" id="inscr-err" role="alert" hidden>חסר שם או טלפון.</p>
  <button class="btn" type="submit">שליחה</button>
  <p class="merci" id="inscr-merci" role="status" hidden>{E(I['merci'])}</p>
 </form>"""
 
-ILLU = {'coeur': '<path d="M32 50C20 41 13 34 13 26a9 9 0 0 1 19-4 9 9 0 0 1 19 4c0 8-7 15-19 24Z"/><path d="M32 20c-3-4-1-8 2-10 0 3 3 4 2 8"/>', 'oreille': '<path d="M24 46c-5-3-8-9-8-16a14 14 0 0 1 28 0c0 6-4 8-6 11-2 2-2 6-6 7"/><path d="M24 31a6 6 0 0 1 12 0c0 3-3 4-4 6"/><path d="M49 22c3 3 4 9 1 14M54 17c5 6 6 17 0 24"/>', 'feuille': '<path d="M17 47C17 27 31 15 49 15c0 20-13 32-32 32Z"/><path d="M17 47 41 23"/><path d="M8 32c5-3 9 1 14-2"/>', 'goutte': '<path d="M32 12c6 9 11 15 11 21a11 11 0 0 1-22 0c0-6 5-12 11-21Z"/><path d="M14 52c6-4 30-4 36 0-6 3-30 3-36 0Z"/>'}
-WASH = {'coeur': '#E9B79F', 'oreille': '#C9D3B8', 'feuille': '#D9C79A', 'goutte': '#BFD0D6'}
+ILLU = {'coeur': '<path d="M32 51C19 42 11 34.5 11 25.5 11 18.5 16.2 13.5 22.5 13.5c4.2 0 7.6 2.3 9.5 5.8 1.9-3.5 5.3-5.8 9.5-5.8 6.3 0 11.5 5 11.5 12 0 9-8 16.5-21 25.5Z"/>', 'oreille': '<path d="M26 22.5C26 15.6 31.4 11 38 11s12 4.9 12 12c0 5.4-2.7 8.2-5.4 10.6-2.6 2.3-4.4 4-4.9 7.4-.6 4.6-3.4 8-7.9 8-4 0-6.6-2.6-7.3-6"/><path d="M32 24c0-3.6 2.7-6.3 6-6.3s6 2.6 6 6c0 2.7-1.5 4.1-3.2 5.3-1.6 1.1-2.3 2.6-2.3 4.6"/><path d="M35.5 29.5c1.4-.4 2.3-1.4 2.3-2.8"/>', 'feuille': '<path d="M14 50C14 30.5 28.5 15.5 50 14c0 20.5-15 36-36 36Z"/><path d="M14 50 44 20"/><path d="M24 40l-1.5-8.5M30 34l-1-9M24 40l8.5 1.5M30 34l9 1"/>', 'cible': '<circle cx="30" cy="34" r="17"/><circle cx="30" cy="34" r="10.5"/><circle cx="30" cy="34" r="4" fill="currentColor" stroke="none"/><path d="M30 34 49 15"/><path d="M49 15h-6.5M49 15v6.5"/>'}
+WASH = {'coeur': '#EFD3C2', 'oreille': '#D9E0CC', 'feuille': '#E8DCB8', 'cible': '#EAD9BF'}
 def illu(k):
-    """petite illustration façon lavis : une tache d'aquarelle douce + un trait fin couleur cannelle"""
+    """icône line-art : un trait ocre net sur une tache de lavis très douce (sauge, ocre, or)"""
     return (f'<svg class="illu" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="lavis" fill="{WASH[k]}" d="M10 30C8 17 21 7 34 9c13 1 22 11 20 24-1 13-12 22-25 21C16 53 11 43 10 30Z"/>'
-            f'<g fill="none" stroke="#8B5E3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ILLU[k]}</g></svg>')
+            f'<g fill="none" stroke="#7A5A2E" color="#7A5A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ILLU[k]}</g></svg>')
 
 # ---------- ACCUEIL ----------
 H, P, MT, K, C, CF, M, I = T.HERO, T.POURQUOI, T.MEETING, T.KAVANOT, T.CARTES, T.CONFIANCE, T.MOI, T.INSCRIPTION
@@ -174,11 +183,14 @@ home = f"""
  </div>
 </section>
 
-<section id="why-circle" class="wrap narrow" data-tone="parchemin">
+<section id="why-circle" class="wrap why" data-tone="parchemin">
+ <img class="why-deco" src="img/deco-chaises.jpg" width="900" height="672" alt="" aria-hidden="true" loading="lazy">
+ <div class="why-txt">
  <h2>{E(P['h2'])}</h2>
  <p class="lead">{md(P['lead'])}</p>
  <ol class="temps">{''.join(f'<li class="temps-i"><h3>{E(x)}</h3><p>{md(y)}</p></li>' for x,y in P['temps'])}</ol>
  <blockquote class="citation">{E(P['citation'])}</blockquote>
+ </div>
 </section>
 
 <section id="meeting" class="wrap" data-tone="teinte">

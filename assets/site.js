@@ -1,35 +1,27 @@
 /* Lev Medaber : JavaScript minimal. Aucun calcul par image au défilement. */
 (function(){
+/* tirage : seul = une carte לב ; en duo = d'abord une carte לב (celui qui parle), puis, en second temps, une carte הד (celui qui écoute) */
 var el=document.getElementById('cartes-data');if(!el)return;
-var ALL=JSON.parse(el.textContent),mode='solo',bag=[],busy=false;
+var ALL=JSON.parse(el.textContent),mode='solo',bags={lev:[],had:[]},busy=false;
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var $=function(s){return document.querySelector(s)};
-var deck=$('#deck'),card=$('#card'),txt=$('#card-txt'),fam=$('#card-fam'),sub=$('#card-sub'),after=$('#after'),help=$('#mode-help'),live=$('#live');
-var HELP={solo:'לב בלבד: שאלות להתבוננות אישית, לבד עם עצמי.',group:'לב והד: לשניים או לקבוצה. מי שמדבר, ומי שמחזיר הד.'};
-var SUB={lev:'לדבר מהלב, בגוף ראשון',had:'הד: להחזיר בלי עצות'};
-function pool(){return ALL.filter(function(c){return mode==='group'||c.famille==='lev'})}
+var deck=$('#deck'),c1=$('#card'),c2=$('#card2'),after=$('#after'),help=$('#mode-help'),live=$('#live'),echo=$('#echo'),again=$('#again');
+var HELP={solo:'קלף לב: שאלה קטנה להתבוננות אישית.',group:'קודם קלף לב למי שמדבר, ואז קלף הד למי שמקשיב.'};
+var SUB={lev:'לדבר מהלב, בגוף ראשון',had:'הד: להחזיר בלי עצות'},LAB={lev:'לב',had:'הד'};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function refill(){bag=shuffle(pool())}
-function draw(){
- if(busy)return;busy=true;
- if(!bag.length)refill();
- var c=bag.pop();
- card.className='card shown '+c.famille;
- fam.textContent=c.label;txt.textContent=c.texte;sub.textContent=SUB[c.famille];
- live.textContent=c.label+': '+c.texte;
- deck.style.display='none';after.classList.add('on');
- var done=function(){card.classList.add('revealed');busy=false;$('#again').focus({preventScroll:true})};
- if(reduce){done()}else{void card.offsetWidth;setTimeout(done,420)}
-}
-function again(){
- if(reduce){draw();return}
- card.classList.remove('revealed');busy=false;setTimeout(draw,550);
-}
-deck.addEventListener('click',draw);
-$('#again').addEventListener('click',again);
+function pick(f){if(!bags[f].length)bags[f]=shuffle(ALL.filter(function(c){return c.famille===f}));return bags[f].pop()}
+function show(card,c,then){card.className='card shown '+c.famille;card.querySelector('.fam').textContent=LAB[c.famille];card.querySelector('.txt').textContent=c.texte;card.querySelector('.sub').textContent=SUB[c.famille];
+ live.textContent=LAB[c.famille]+': '+c.texte;
+ var done=function(){card.classList.add('revealed');busy=false;if(then)then()};if(reduce)done();else{void card.offsetWidth;setTimeout(done,420)}}
+function hide(card){card.className='card'}
+function heart(){if(busy)return;busy=true;deck.style.display='none';hide(c2);after.classList.add('on');
+ echo.hidden=mode!=='group';again.hidden=mode==='group';again.textContent=mode==='group'?again.dataset.duo:again.dataset.solo;
+ show(c1,pick('lev'),function(){(mode==='group'?echo:again).focus({preventScroll:true})})}
+function echoCard(){if(busy)return;busy=true;echo.hidden=true;again.hidden=false;show(c2,pick('had'),function(){again.focus({preventScroll:true})})}
+function next(){if(reduce){heart();return}c1.classList.remove('revealed');c2.classList.remove('revealed');busy=false;setTimeout(heart,500)}
+deck.addEventListener('click',heart);echo.addEventListener('click',echoCard);again.addEventListener('click',next);
 document.querySelectorAll('input[name=mode]').forEach(function(r){r.addEventListener('change',function(){
- mode=r.value;help.textContent=HELP[mode];bag=[];
- card.className='card';after.classList.remove('on');deck.style.display='';live.textContent='';
+ mode=r.value;help.textContent=HELP[mode];hide(c1);hide(c2);after.classList.remove('on');deck.style.display='';live.textContent='';echo.hidden=true;again.hidden=false;
 })});
 help.textContent=HELP[mode];
 })();
@@ -82,17 +74,27 @@ ts.forEach(function(t){io.observe(t)});
 })();
 
 (function(){
-/* inscription : envoie au Google Form si configuré (data-action + identifiants), sinon ouvre un message WhatsApp pré-rempli */
+/* inscription : envoie au Google Form si configuré, sinon ouvre un message WhatsApp clair selon le choix (formulé avec baba) */
 var f=document.getElementById('inscr');if(!f)return;
-var err=document.getElementById('inscr-err'),merci=document.getElementById('inscr-merci');
+var err=document.getElementById('inscr-err'),merci=document.getElementById('inscr-merci'),dem=document.getElementById('demande');
+var M={};try{M=JSON.parse(f.dataset.msgs||'{}')}catch(x){}
+function val(n){var c=f.querySelector('input[name='+n+']:checked');return c?c:null}
+function maj(){var q=(val('cercle')||{}).value==='question';dem.hidden=q}   /* « רק רציתי לשאול » : pas de choix détails / inscription */
+f.querySelectorAll('input[name=cercle]').forEach(function(r){r.addEventListener('change',maj)});maj();
 f.addEventListener('submit',function(e){e.preventDefault();
- var nom=f.elements.nom.value.trim(),tel=f.elements.tel.value.trim(),c=f.querySelector('input[name=cercle]:checked'),cercle=c?c.value:'',msg=f.elements.message.value.trim();
+ var nom=f.elements.nom.value.trim(),tel=f.elements.tel.value.trim(),msg=f.elements.message.value.trim();
  if(!nom||!tel){err.hidden=false;(nom?f.elements.tel:f.elements.nom).focus();return}err.hidden=true;
+ var c=val('cercle'),d=val('demande'),ck=c?c.value:'question',dk=d?d.value:'details';
+ var corps=((M.msg||{})[ck]||{})[dk]||'';
+ /* le numéro est isolé (U+2068…U+2069) pour rester lisible dans un message en hébreu */
+ var texte=(M.debut||'').replace('{nom}',nom).replace('{tel}','⁨'+tel+'⁩')+' '+corps;
+ if(ck==='question')texte+=msg?' '+msg:' '+(M.vide||'');else if(msg)texte+='\n'+msg;
+ var sujet=(c?c.dataset.label:'')+(ck!=='question'&&d?' · '+d.dataset.label:'');
  var ch={};try{ch=JSON.parse(f.dataset.champs||'{}')}catch(x){}
  function fini(){merci.hidden=false;f.querySelector('button[type=submit]').disabled=true}
- function wa(){var t='שלום, אני '+nom+' ('+tel+').\n'+cercle+(msg?'\n'+msg:'');window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(t),'_blank','noopener');fini()}
- if(f.dataset.action&&ch.nom&&ch.tel){var d=new FormData();d.append(ch.nom,nom);d.append(ch.tel,tel);if(ch.cercle)d.append(ch.cercle,cercle);if(ch.message)d.append(ch.message,msg);
-  fetch(f.dataset.action,{method:'POST',mode:'no-cors',body:d}).then(fini,wa)}else wa();
+ function wa(){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(texte),'_blank','noopener,noreferrer');fini()}
+ if(f.dataset.action&&ch.nom&&ch.tel){var p=new FormData();p.append(ch.nom,nom);p.append(ch.tel,tel);if(ch.cercle)p.append(ch.cercle,sujet);if(ch.message)p.append(ch.message,msg);
+  fetch(f.dataset.action,{method:'POST',mode:'no-cors',body:p}).then(fini,wa)}else wa();
 });
 })();
 

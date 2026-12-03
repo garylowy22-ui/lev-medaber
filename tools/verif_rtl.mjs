@@ -62,25 +62,38 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   const bgK=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);
   if(bgM!=='rgb(246, 240, 231)'||bgK!=='rgb(243, 230, 214)')errs.push(`${name}: ambiance de couleur (${bgM} / ${bgK})`);
 
-  // 4. tirage sur l'accueil et sur /kalafim/
+  // 4. tirage : seul = cartes לב ; en duo = d'abord une carte לב, puis (second temps) une carte הד, côte à côte
   for (const u of ['/','/kalafim/']) {
     await pg.goto(base+u); await pg.evaluate(()=>document.getElementById('deck').scrollIntoView({block:'center'}));
-    const fam=async()=>pg.evaluate(()=>document.getElementById('card').className); const seen=new Set(),texts=new Set();
+    const st=async()=>pg.evaluate(()=>({c1:document.getElementById('card').className,c2:document.getElementById('card2').className,t:document.querySelector('#card .txt').textContent,echo:!document.getElementById('echo').hidden,again:!document.getElementById('again').hidden}));
+    const texts=new Set(); let s;
     for (let i=0;i<9;i++){ if(i===0) await pg.click('#deck'); else await pg.click('#again'); await pg.waitForFunction(()=>document.getElementById('card').classList.contains('revealed'),null,{timeout:4000});
-      seen.add((await fam()).includes('lev')?'lev':'had'); texts.add(await pg.textContent('#card-txt')); }
-    if([...seen].join()!=='lev')errs.push(`${name} ${u} tirage seul: ${[...seen]}`); if(texts.size<7)errs.push(`${name} ${u} tirage seul: ${texts.size} textes`);
-    await pg.reload(); await pg.click('label[for=m2]'); const g=new Set();
-    for (let i=0;i<14;i++){ if(i===0) await pg.click('#deck'); else await pg.click('#again'); await pg.waitForFunction(()=>document.getElementById('card').classList.contains('revealed'),null,{timeout:4000}); g.add((await fam()).includes('lev')?'lev':'had'); }
-    if(g.size!==2)errs.push(`${name} ${u} tirage en duo: ${[...g]}`); if(!(await pg.isVisible('#after a')))errs.push(`${name} ${u}: lien d'achat invisible`);
+      s=await st(); texts.add(s.t); if(!s.c1.includes('lev')||s.c2.includes('shown')||s.echo)errs.push(`${name} ${u} tirage seul : état ${JSON.stringify(s)}`); }
+    if(texts.size<7)errs.push(`${name} ${u} tirage seul: ${texts.size} textes`);
+    await pg.reload(); await pg.click('label[for=m2]');
+    for (let r=0;r<3;r++){
+      if(r===0) await pg.click('#deck'); else await pg.click('#again');
+      await pg.waitForFunction(()=>document.getElementById('card').classList.contains('revealed'),null,{timeout:4000}); s=await st();
+      if(!s.c1.includes('lev')||s.c2.includes('shown')||!s.echo||s.again)errs.push(`${name} ${u} duo, 1er temps : ${JSON.stringify(s)}`);
+      await pg.click('#echo'); await pg.waitForFunction(()=>document.getElementById('card2').classList.contains('revealed'),null,{timeout:4000}); s=await st();
+      if(!s.c2.includes('had')||!s.c1.includes('revealed')||s.echo||!s.again)errs.push(`${name} ${u} duo, 2e temps : ${JSON.stringify(s)}`); }
+    if(!(await pg.isVisible('#after a')))errs.push(`${name} ${u}: lien d'achat invisible`);
+    const lab=await pg.evaluate(()=>document.querySelector('label[for=m2]').textContent); if(lab!=='בזוג: קלף לב, ואז קלף הד')errs.push(`${name}: libellé du mode duo (${lab})`);
   }
 
-  // 5. formulaire : erreur si vide, sinon message WhatsApp pré-rempli (rien n'est stocké tant que le Google Form n'est pas branché)
-  await pg.goto(base+'/'); await pg.evaluate(()=>{window.__open=null;window.open=u=>{window.__open=u}});
-  await pg.evaluate(()=>document.getElementById('inscr').scrollIntoView({block:'center'})); await pg.click('#inscr button[type=submit]');
+  // 5. formulaire : erreur si vide ; sinon message WhatsApp clair selon le choix (cercle + détails / inscription, ou question)
+  const envoi=async(cercle,demande,msg)=>{ await pg.goto(base+'/'); await pg.evaluate(()=>{window.__open=null;window.open=u=>{window.__open=u}});
+    await pg.fill('#inscr input[name=nom]','דן'); await pg.fill('#inscr input[name=tel]','050-0000000');
+    await pg.check(`#inscr input[name=cercle][value=${cercle}]`,{force:true}); if(demande) await pg.check(`#inscr input[name=demande][value=${demande}]`,{force:true});
+    if(msg) await pg.fill('#inscr textarea[name=message]',msg); await pg.click('#inscr button[type=submit]');
+    return pg.evaluate(()=>({u:window.__open?decodeURIComponent(window.__open.split('text=')[1]):null,wa:window.__open&&window.__open.startsWith('https://wa.me/972548726639?text='),dem:!document.getElementById('demande').hidden,m:!document.getElementById('inscr-merci').hidden})); };
+  await pg.goto(base+'/'); await pg.evaluate(()=>document.getElementById('inscr').scrollIntoView({block:'center'})); await pg.click('#inscr button[type=submit]');
   if(!(await pg.isVisible('#inscr-err')))errs.push(`${name}: formulaire vide accepté`);
-  await pg.fill('#inscr input[name=nom]','בדיקה'); await pg.fill('#inscr input[name=tel]','0500000000'); await pg.click('#inscr label.choix:nth-of-type(2)'); await pg.click('#inscr button[type=submit]');
-  const sent=await pg.evaluate(()=>({u:window.__open,m:!document.getElementById('inscr-merci').hidden}));
-  if(!sent.u||!sent.u.startsWith('https://wa.me/972548726639?text=')||!decodeURIComponent(sent.u).includes('בדיקה')||!decodeURIComponent(sent.u).includes('רשימת המתנה')||!sent.m)errs.push(`${name}: le formulaire ne prépare pas le message (${sent.u})`);
+  const cas=[['hommes','details','','אשמח לקבל פרטים על מעגל הגברים (החל מ-6 בינואר 2027)'],['hommes','inscription','','אני רוצה להירשם למעגל הגברים (החל מ-6 בינואר 2027)'],
+    ['mixte','details','','אשמח לקבל פרטים על המעגל המעורב'],['mixte','inscription','מתאים לי ערב','אני רוצה להירשם לרשימת ההמתנה של המעגל המעורב'],['question',null,'מה מביאים?','יש לי שאלה: מה מביאים?']];
+  for (const [c,d,m,att] of cas){ const r=await envoi(c,d,m);
+    if(!r.wa||!r.u||!r.u.startsWith('שלום, אני דן (')||!r.u.includes('050-0000000')||!r.u.includes(att)||(m&&!r.u.includes(m))||!r.m)errs.push(`${name}: message ${c}/${d} incorrect (${r.u})`);
+    if(c==='question'&&r.dem)errs.push(`${name}: choix détails/inscription visible pour une simple question`); }
 
   // 6. mobile : en-tête sur une ligne, menu burger complet, zones tactiles
   if(name==='mobile'){
