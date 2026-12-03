@@ -24,7 +24,7 @@ def icon_wa(sz=22): return f'<svg viewBox="0 0 24 24" width="{sz}" height="{sz}"
 import re as _re
 NEW_TAB = ' target="_blank" rel="noopener noreferrer"'
 import hashlib as _h
-VER=_h.md5(b''.join((ROOT/p).read_bytes() for p in ['assets/style.css','assets/site.js','img/dos-carte.jpg','data/cartes.json'])).hexdigest()[:8]
+VER=_h.md5(b''.join((ROOT/p).read_bytes() for p in ['assets/style.css','assets/site.js','img/dos-lev.jpg','img/dos-had.jpg','data/cartes.json'])).hexdigest()[:8]
 def ext(href): return NEW_TAB if href.startswith("https://wa.me") else ""
 def cta(label, href, cls=""): return f'<a class="btn {cls}" href="{href}"{ext(href)}>{label}</a>'
 def md(s):
@@ -120,7 +120,7 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 
 def carte(i, pre):
     """une carte (dos + face) ; i = '' pour la carte לב, '2' pour la carte הדהוד (face = nouveau PDF 03/12)"""
-    return (f'<div class="card" id="card{i}"><div class="inner"><div class="back"><img src="{pre}img/dos-carte.jpg?v={VER}" alt="" width="260" height="354"></div>'
+    return (f'<div class="card" id="card{i}"><div class="inner"><div class="back"><img src="{pre}img/{'dos-had' if i else 'dos-lev'}.jpg?v={VER}" alt="" width="260" height="363"></div>'
             f'<div class="front"><img class="coeur" src="{pre}img/coeur-carte.png" alt="" width="48" height="47"><div class="fam"></div><span class="trois" aria-hidden="true">•••</span>'
             f'<p class="txt"></p><p class="sub"></p><span class="pts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></div></div>')
 
@@ -133,7 +133,7 @@ def tirage(pre):
   <input type="radio" name="mode" id="m2" value="group"><label for="m2">{E(C['mode_duo'])}</label></fieldset>
  <p class="mode-help" id="mode-help"></p>
  <div class="stage">
-  <button class="deck" id="deck" type="button" aria-label="לשלוף קלף לב מהחפיסה"><img src="{pre}img/dos-carte.jpg?v={VER}" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg?v={VER}" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg?v={VER}" alt="" width="260" height="354"><span class="hint">{E(C['cta'])}</span></button>
+  <button class="deck" id="deck" type="button" aria-label="לשלוף קלף לב מהחפיסה"><img src="{pre}img/dos-lev.jpg?v={VER}" alt="" width="260" height="363"><img src="{pre}img/dos-lev.jpg?v={VER}" alt="" width="260" height="363"><img src="{pre}img/dos-lev.jpg?v={VER}" alt="" width="260" height="363"><span class="hint">{E(C['cta'])}</span></button>
   <div class="cards">{carte("", pre)}{carte("2", pre)}</div>
   <div class="after" id="after"><button class="btn" id="echo" type="button" hidden>{E(C['tirer_echo'])}</button><button class="btn" id="again" type="button" data-solo="עוד קלף" data-duo="{E(C['nouveau'])}">עוד קלף</button>{cta(f"לחפיסה המלאה ({S['jeu']['prix']})", WA_DECK, "ghost")}</div>
   <p class="sr" id="live" role="status" aria-live="polite"></p>
@@ -289,7 +289,7 @@ kal = f"""
  {photo("circle-cards-altar", "../", "meeting-ph")}</div>
 </section>
 """
-prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי לב מדבר: קלפי שיח למעגל הקשבה","description":"חפיסת קלפי שיח להתנסות בבית, לבד או בזוג, ולטעימה מהשאלות של מעגל הקשבה.","image":BASE+"/img/dos-carte.jpg?v={VER}","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}
+prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי לב מדבר: קלפי שיח למעגל הקשבה","description":"חפיסת קלפי שיח להתנסות בבית, לבד או בזוג, ולטעימה מהשאלות של מעגל הקשבה.","image":BASE+"/img/dos-lev.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}
 page("kalafim/index.html", "קלפי לב מדבר: קלפי שיח למעגל הקשבה | לב מדבר",
      "קלפי שיח להתנסות בבית: נסו כמה קלפי לב והדהוד בחינם, לבד או בזוג, והזמינו את החפיסה הפיזית בוואטסאפ.",
      kal, [prod, crumbs_ld([(NOM,"/"),("הקלפים","/kalafim/")])], "0.8", nav="k")
