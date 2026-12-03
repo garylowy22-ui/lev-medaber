@@ -238,3 +238,7 @@ body{background:#F6F1E6!important}
 .cartes-ph{align-self:center}.cartes-ph img{aspect-ratio:303/317;border-radius:18px}
 @media (max-width:860px){.cartes-grid{grid-template-columns:1fr}.cartes-ph{max-width:300px;margin:0 auto;order:-1}}
 @media (max-width:620px){.modes label{white-space:nowrap;font-size:15px;padding:6px 13px}}
+
+/* jeu : prix visible sans devoir tirer */
+.jeu-prix{max-width:620px;margin:12px auto 0;text-align:center;font-size:17px}.jeu-prix strong{color:var(--forest);font-size:19px}
+.ph-band{margin:22px 0}

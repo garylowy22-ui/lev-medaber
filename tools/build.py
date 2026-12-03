@@ -104,7 +104,7 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 {f'<img src="{up}assets/logo.png" width="150" height="156" alt="לוגו לב מדבר: מדורה ולב בתוך מעגל" loading="lazy" class="pied-logo">' if LOGO else ''}
 <p>{prive} המפגשים אינם טיפול ואינם תחליף לטיפול.</p>
 <p>נתקלתם בקושי באתר? <a href="{WA_JOIN}"{NEW_TAB}>כתבו לי</a></p>
-<p>תמונת הפתיחה: <bdi>Pexels (Pexels License)</bdi> · שאר הצילומים מהמעגלים עצמם</p>
+<p>חלק מהתמונות: <bdi>Pexels (Pexels License)</bdi> · שאר הצילומים מהמעגלים עצמם</p>
 <p>© {S['annee']} {NOM}</p>
 </footer>
 <a class="wa" href="{WA_JOIN}"{NEW_TAB} aria-label="לשאול שאלה בוואטסאפ" title="לשאול שאלה בוואטסאפ">{icon_wa(28)}</a>
@@ -209,6 +209,7 @@ home = f"""
   <div class="cartes-intro"><h2>{E(C['h2'])}</h2><p>{E(C['p'])}</p></div>
   {tirage("")}
   <p class="note">{E(C['note'])} <a href="kalafim/">עוד על החפיסה</a></p>
+  <p class="jeu-prix">החפיסה המלאה: <strong>{E(S['jeu']['prix'])}</strong> · <a href="{WA_DECK}"{NEW_TAB}>להזמנה בוואטסאפ</a></p>
  </div>{photo("mains-tronc", "", "cartes-ph")}</div>
 </section>
 
@@ -242,12 +243,14 @@ mg = f"""
 <section class="wrap narrow" data-tone="parchemin"><p class="crumbs"><a href="../">לב מדבר</a> › המעגלים</p>
  <h1>מעגלי הקשבה ב{E(CH['ville'])} ובשרון</h1>
  <p class="lead">מעגל הקשבה זה דבר פשוט: כיסאות במעגל, נר באמצע, וחפץ דיבור שעובר מיד ליד. מי שמחזיק אותו מדבר. כל השאר מקשיבים.</p>
- <p>יש שני סוגים של מעגלים: מעגל גברים, ומעגל מעורב. מגיעים מנתניה, מרעננה, מחדרה, מעמק חפר ומהיישובים שבסביבה.</p></section>
+ <p>יש שני סוגים של מעגלים: מעגל גברים, ומעגל מעורב. מגיעים מנתניה, מרעננה, מחדרה, מעמק חפר ומהיישובים שבסביבה.</p>
+ <figure class="ph ph-band"><img src="../img/ph-cercle-large.jpg" width="1500" height="642" alt="אנשים יושבים במעגל על הדשא בשעת שקיעה, בין עצים וגבעות"></figure></section>
 <section class="wrap narrow" data-tone="teinte">
  <h2>מעגל גברים ב{E(CH['ville'])}: מחזור של {CH['rencontres']} מפגשים</h2>
  <p>רבים מאיתנו רגילים להחזיק, להסתדר ולפתור לבד, עד שזה נהיה כבד בשקט. מעגל גברים מציע מקום אחר: שיחה פשוטה, כנה ובלי תחרות, שבה אפשר להניח לרגע את העמדות ולהקשיב לקולות של גברים אחרים.</p>
  <ul class="accord"><li>{E(CH['adresse'])}, {E(FAITS['heure'])}</li><li>מ-{E(FAITS['date'])}, באותה קבוצה</li><li>מועדי המפגשים הבאים {E(CH.get('dates_suite',''))}</li><li>{E(CH['prix'])}</li></ul>
- {cta("להרשמה", "../#harshama")}
+ <div class="actions">{cta("להרשמה", "../#harshama")}<a class="btn ghost" href="{WA_JOIN}"{NEW_TAB}>{icon_wa(20)}<span>לשאול בוואטסאפ</span></a></div>
+ {photo("circle-thread-center", "../", "ph-band")}
 </section>
 <section class="wrap narrow" data-tone="parchemin">
  <h2>מעגל מעורב</h2>

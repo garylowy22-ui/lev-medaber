@@ -63,6 +63,8 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   if(bgM!=='rgb(246, 241, 230)'||bgK!=='rgb(246, 241, 230)')errs.push(`${name}: le fond doit rester parchemin #F6F1E6 (${bgM} / ${bgK})`);
   const moi=await pg.evaluate(()=>{const s=document.getElementById('moi');return {s:!!s,img:!!(s&&s.querySelector('img[src*="photo-animateur"]')),p:s?s.querySelectorAll('p').length:0,nav:!!document.querySelector('a[href$="#moi"]'),
     mains:!!document.querySelector('#cartes img[src*="ph-mains-tronc"]')}});
+  const prixVisible=await pg.evaluate(()=>{const e=document.querySelector('.jeu-prix');return !!e&&e.offsetParent!==null&&e.innerText.includes('89')});
+  if(!prixVisible)errs.push(`${name}: prix du jeu (89 ₪) invisible sur l'accueil sans tirage`);
   if(!moi.s||!moi.img||moi.p<3||!moi.nav)errs.push(`${name}: section « מי מנחה » incomplète (${JSON.stringify(moi)})`); if(!moi.mains)errs.push(`${name}: photo des mains absente du bloc des cartes`);
 
   // 4. tirage : seul = cartes לב ; en duo = d'abord une carte לב, puis (second temps) une carte הד, côte à côte
