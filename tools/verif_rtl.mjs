@@ -30,12 +30,20 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
     if(r.nosim)errs.push(`${name} ${u}: lien vers les pages gelées נושאים`); if(r.cap||r.ill)errs.push(`${name} ${u}: légende visible`); if(r.titles!==1)errs.push(`${name} ${u}: ${r.titles} balises title`);
     if(SHOTS){fs.mkdirSync(SHOTS,{recursive:true});await pg.screenshot({path:path.join(SHOTS,`${name}${u.replace(/\//g,'_')||'_home'}.png`),fullPage:true})}
   }
+  // harmonisation : mêmes polices, graisses, tailles et couleurs sur toutes les pages, gras présent partout
+  const sty=[];
+  for (const u of pages){ await pg.goto(base+u); sty.push(await pg.evaluate(()=>{const g=(sel,props)=>{const e=document.querySelector(sel);if(!e)return null;const c=getComputedStyle(e);return props.map(p=>c[p]).join('|')};
+    return {u:location.pathname,h2:g('main h2',['fontFamily','fontWeight','color']),titre:g('main h1, main .page-h1',['fontFamily','fontWeight','color']),
+      lead:g('main section:not(.hero) .lead',['fontSize','color','lineHeight']),p:g('main section p:not(.lead):not(.crumbs):not(.eyebrow):not(.mini):not(.note):not(.jeu-prix):not(.dana)',['fontSize','color','fontFamily']),
+      strong:document.querySelectorAll('main strong').length,bg:getComputedStyle(document.body).backgroundColor}})); }
+  for (const k of ['h2','lead','p','bg']){ const vals=new Set(sty.map(x=>x[k])); if(vals.size>1)errs.push(`${name}: style « ${k} » différent selon les pages ${JSON.stringify(sty.map(x=>[x.u,x[k]]))}`); }
+  for (const x of sty){ if(x.strong<2)errs.push(`${name} ${x.u}: pas de gras sur les mots-ancres`); }
   const g404=await pg.request.get(base+'/nosim/'); if(g404.status()!==404)errs.push(`${name}: /nosim/ est encore publié`);
 
   // 2. hero : photo plein cadre, voile doux (pas de boîte), carte d'événement unique qui mène au cercle de janvier
   await pg.goto(base+'/'); await pg.waitForTimeout(200);
   const h=await pg.evaluate(()=>{const bg=document.querySelector('.hero-bg').getBoundingClientRect(),v=document.querySelector('.hero-veil'),cs=getComputedStyle(v),ev=document.querySelector('.event-card');
-    const t=document.querySelector(ev?ev.getAttribute('href'):'#x');return {bgw:bg.width,vw:innerWidth,veil:/rgba\(251, 248, 243, 0\.[6-8]/.test(cs.backgroundColor)&&/\d{2}px \d{2}px/.test(cs.boxShadow),box:cs.borderStyle!=='none'&&parseFloat(cs.borderWidth)>0,
+    const t=document.querySelector(ev?ev.getAttribute('href'):'#x');return {bgw:bg.width,vw:innerWidth,veil:/rgba\(246, 241, 230, 0\.[6-8]/.test(cs.backgroundColor)&&/\d{2}px \d{2}px/.test(cs.boxShadow),box:cs.borderStyle!=='none'&&parseFloat(cs.borderWidth)>0,
       h1:(v.querySelector('h1')||{}).textContent,ev:ev&&ev.getAttribute('href'),target:!!t,reperes:document.querySelectorAll('.hero .reperes, .hero-card').length,strong:v.querySelectorAll('.lead strong').length}});
   if(h.bgw<h.vw-1)errs.push(`${name}: la photo du hero ne couvre pas la largeur`); if(!h.veil||h.box)errs.push(`${name}: le hero doit avoir un voile doux, pas une boîte`);
   if(h.h1!=='לעצור את המרוץ. פשוט להיות.')errs.push(`${name}: titre du hero (${h.h1})`); if(h.ev!=='#january-mens-circle'||!h.target)errs.push(`${name}: carte d'événement (${h.ev}, cible ${h.target})`);

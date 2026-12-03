@@ -238,51 +238,50 @@ page("index.html", "לב מדבר | מעגלי הקשבה ודיבור בשרו�
      "לעצור את המרוץ. מעגלי הקשבה ודיבור מהלב בשרון ובעמק חפר. מעגל גברים בקדימה-צורן מ-6 בינואר 2027, ורשימת המתנה למעגל מעורב.",
      home, [biz_ld(), faq_ld(CF['items']+faq), event_ld()], "1.0")
 
-# ---------- /maagalim/ ----------
+# ---------- /maagalim/ (mêmes composants que l'accueil) ----------
+MG, KA = T.MAAGALIM, T.KALAFIM
+def tete(X, crumb):
+    """en-tête de page secondaire : fil d'Ariane, surtitre, H1, lead (même style que les sections de l'accueil)"""
+    return (f'<p class="crumbs"><a href="../">{NOM}</a> › {E(crumb)}</p><p class="eyebrow">{E(X["eyebrow"])}</p>'
+            f'<h1 class="page-h1">{E(X["h1"])}</h1><p class="lead">{md(X["lead"])}</p>')
 mg = f"""
-<section class="wrap narrow" data-tone="parchemin"><p class="crumbs"><a href="../">לב מדבר</a> › המעגלים</p>
- <h1>מעגלי הקשבה ב{E(CH['ville'])} ובשרון</h1>
- <p class="lead">מעגל הקשבה זה דבר פשוט: כיסאות במעגל, נר באמצע, וחפץ דיבור שעובר מיד ליד. מי שמחזיק אותו מדבר. כל השאר מקשיבים.</p>
- <p>יש שני סוגים של מעגלים: מעגל גברים, ומעגל מעורב. מגיעים מנתניה, מרעננה, מחדרה, מעמק חפר ומהיישובים שבסביבה.</p>
- <figure class="ph ph-band"><img src="../img/ph-cercle-large.jpg" width="1500" height="642" alt="אנשים יושבים במעגל על הדשא בשעת שקיעה, בין עצים וגבעות"></figure></section>
-<section class="wrap narrow" data-tone="teinte">
- <h2>מעגל גברים ב{E(CH['ville'])}: מחזור של {CH['rencontres']} מפגשים</h2>
- <p>רבים מאיתנו רגילים להחזיק, להסתדר ולפתור לבד, עד שזה נהיה כבד בשקט. מעגל גברים מציע מקום אחר: שיחה פשוטה, כנה ובלי תחרות, שבה אפשר להניח לרגע את העמדות ולהקשיב לקולות של גברים אחרים.</p>
- <ul class="accord"><li>{E(CH['adresse'])}, {E(FAITS['heure'])}</li><li>מ-{E(FAITS['date'])}, באותה קבוצה</li><li>מועדי המפגשים הבאים {E(CH.get('dates_suite',''))}</li><li>{E(CH['prix'])}</li></ul>
- <div class="actions">{cta("להרשמה", "../#harshama")}<a class="btn ghost" href="{WA_JOIN}"{NEW_TAB}>{icon_wa(20)}<span>לשאול בוואטסאפ</span></a></div>
- {photo("circle-thread-center", "../", "ph-band")}
+<section class="wrap" data-tone="parchemin">
+ <div class="split"><div>{tete(MG, "המעגלים")}<p>{md(MG['p'])}</p>
+  <div class="actions">{cta("להרשמה", "../#harshama")}<a class="btn ghost" href="{WA_JOIN}"{NEW_TAB}>{icon_wa(20)}<span>לשאול בוואטסאפ</span></a></div></div>
+ <figure class="ph meeting-ph"><img src="../img/ph-cercle-large.jpg" width="1500" height="642" alt="אנשים יושבים במעגל על הדשא בשעת שקיעה, בין עצים וגבעות" fetchpriority="high"></figure></div>
 </section>
-<section class="wrap narrow" data-tone="parchemin">
- <h2>מעגל מעורב</h2>
- <p>לגברים ולנשים, מכל גיל. עוד אין תאריך. אפשר להירשם לרשימת ההמתנה, ואעדכן כשייפתח.</p>
- {cta("לרשימת ההמתנה", "../#harshama", "ghost")}
- <p class="mini" style="margin-top:28px"><a href="../#kavanot">ארבע הכוונות של המעגל</a> · <a href="../#confiance">שאלות שעולות לפני שמגיעים</a></p>
+<section class="wrap" data-tone="parchemin">
+ <div class="split"><div><h2>{E(MG['h2_hommes'])}</h2><p>{md(MG['hommes'])}</p></div>{photo("circle-thread-center", "../", "meeting-ph")}</div>
+</section>
+<section id="offres" class="wrap" data-tone="parchemin">
+ <h2>{E(MG['h2_offres'])}</h2>
+ <div class="cercles">{cercles}</div>
+ <div class="actions">{cta("להרשמה", "../#harshama")}<a class="btn ghost" href="{WA_JOIN}"{NEW_TAB}>{icon_wa(20)}<span>לשאול בוואטסאפ</span></a></div>
+ <p class="mini" style="margin-top:26px">{E(MG['liens'])} <a href="../#kavanot">ארבע הכוונות</a> · <a href="../#confiance">שאלות שעולות לפני שמגיעים</a> · <a href="../#moi">מי מנחה</a></p>
 </section>
 """
 page("maagalim/index.html", "מעגל גברים בקדימה-צורן ומעגלי הקשבה בשרון | לב מדבר",
      "מעגל גברים בקדימה-צורן: מחזור של 6 מפגשים מ-6 בינואר 2027, 20:30–22:30. מעגל מעורב: רשימת המתנה. מעגלי הקשבה בשרון ובעמק חפר.",
      mg, [event_ld(), crumbs_ld([(NOM,"/"),("המעגלים","/maagalim/")])], "0.9", nav="m")
 
-# ---------- /kalafim/ ----------
+# ---------- /kalafim/ (mêmes composants que l'accueil) ----------
 kal = f"""
-<section class="wrap narrow" data-tone="parchemin"><p class="crumbs"><a href="../">לב מדבר</a> › הקלפים</p>
- <h1>קלפי לב והד: קלפי שיח למעגל הקשבה</h1>
- <p class="lead">הקלפים הם דרך להתנסות בבית: להתחיל עבודה אישית קטנה, לטעום מהשאלות שעולות במעגלים, וכשמשחקים בזוג, לקבל כלים לשיחה אחרת.</p></section>
-<section class="wrap" data-tone="cannelle" style="padding-top:0">
- <p class="mini" style="text-align:center">{E(C['p'])}</p>
- {tirage("../")}
- <p class="note">{E(C['note'])}</p>
+<section class="wrap narrow" data-tone="parchemin">{tete(KA, "הקלפים")}</section>
+<section id="cartes" class="wrap" data-tone="parchemin" style="padding-top:0">
+ <div class="cartes-grid"><div class="cartes-jeu">
+  <div class="cartes-intro"><h2>{E(C['h2'])}</h2><p>{E(C['p'])}</p></div>
+  {tirage("../")}
+  <p class="note">{E(C['note'])}</p>
+  <p class="jeu-prix">החפיסה המלאה: <strong>{E(S['jeu']['prix'])}</strong> · <a href="{WA_DECK}"{NEW_TAB}>להזמנה בוואטסאפ</a></p>
+ </div>{photo("mains-tronc", "../", "cartes-ph")}</div>
 </section>
-<section class="wrap narrow" data-tone="teinte">
- <h2>איך משחקים</h2>
- <div class="doutes">
-  <article class="doute"><h3>לבד</h3><p>שולפים קלף לב, נושמים, וכותבים במחברת מה עולה.</p></article>
-  <article class="doute"><h3>בזוג</h3><p>אחד שולף קלף לב ומדבר. השני מקשיב, ואז מחזיר הד מקלף הד. מתחלפים.</p></article>
-  <article class="doute"><h3>במעגל</h3><p>נר באמצע, חפץ דיבור ביד מי שמדבר, וכולם מקשיבים.</p></article>
- </div>
- <p>החפיסה הפיזית כוללת עוד קלפים: פתיחה, צ׳ק-אין וסיום, והסבר קצר איך משחקים. מחיר החפיסה: {E(S['jeu']['prix'])}. ההזמנה בהודעת וואטסאפ.</p>
- {photo("circle-cards-altar", "../", "ph-band")}
- <div class="actions">{cta(f"להזמנת החפיסה ({S['jeu']['prix']})", WA_DECK)}{cta("למעגלים", "../maagalim/", "ghost")}</div>
+<section class="wrap" data-tone="parchemin">
+ <h2>{E(KA['h2_jeu'])}</h2>
+ <div class="doutes">{''.join(f'<article class="doute"><h3>{E(q)}</h3><p>{md(a)}</p></article>' for q,a in KA['modes'])}</div>
+ <div class="split"><div><h2>{E(KA['h2_jeu_physique'])}</h2><p>{md(KA['physique'])}</p>
+  <p class="jeu-prix" style="text-align:start;margin-inline:0">מחיר החפיסה: <strong>{E(S['jeu']['prix'])}</strong></p>
+  <div class="actions">{cta(f"להזמנת החפיסה ({S['jeu']['prix']})", WA_DECK)}{cta("למעגלים", "../maagalim/", "ghost")}</div></div>
+ {photo("circle-cards-altar", "../", "meeting-ph")}</div>
 </section>
 """
 prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי לב והד: קלפי שיח למעגל הקשבה","description":"חפיסת קלפי שיח להתנסות בבית, לבד או בזוג, ולטעימה מהשאלות של מעגל הקשבה.","image":BASE+"/img/dos-carte.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}

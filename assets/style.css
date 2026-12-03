@@ -61,7 +61,7 @@ header.top nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,22,18,.45) 0%,rgba(28,22,18,.25) 55%,#F6F1E6 100%);pointer-events:none}
 .hero-veil{position:relative;z-index:1;width:min(700px,100%);text-align:center;padding:clamp(26px,4vw,48px) clamp(18px,4vw,52px);
- background:rgba(251,248,243,.8);border-radius:56px;box-shadow:0 0 60px 44px rgba(251,248,243,.8)}   /* voile aux bords fondus, pas de boîte nette */
+ background:rgba(246,241,230,.8);border-radius:56px;box-shadow:0 0 60px 44px rgba(246,241,230,.8)}   /* voile aux bords fondus, pas de boîte nette */
 .hero-veil .eyebrow{justify-content:center}.hero-veil .eyebrow::before{display:none}
 .hero-veil h1{font-size:clamp(36px,6vw,64px)}
 .hero-veil .lead{color:var(--ink);margin-inline:auto}
@@ -242,3 +242,19 @@ body{background:#F6F1E6!important}
 /* jeu : prix visible sans devoir tirer */
 .jeu-prix{max-width:620px;margin:12px auto 0;text-align:center;font-size:17px}.jeu-prix strong{color:var(--forest);font-size:19px}
 .ph-band{margin:22px 0}
+
+/* pages secondaires : H1 au même gabarit que les titres de section de l'accueil */
+.page-h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.015em;margin:.2em 0 .45em}
+.crumbs+.eyebrow{margin-top:6px}
+/* confiance : cartes plus lisibles sur ordinateur */
+.doutes{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.doute{padding:24px 24px 22px}.doute h3{font-size:clamp(20px,2vw,23px)}.doute p{font-size:17.5px;line-height:1.6}
+/* hero mobile : voile plus compact, la photo respire en dessous */
+@media (max-width:620px){
+ .hero{padding:18px 12px 150px}
+ .hero-veil{padding:20px 14px;box-shadow:0 0 34px 22px rgba(246,241,230,.8);background:rgba(246,241,230,.8);border-radius:36px}
+ .hero-veil h1{font-size:34px}.hero-veil .lead{font-size:17.5px;line-height:1.55}
+}
+/* une seule couleur de texte : encre pour le texte courant et les leads ; gris-brun seulement pour les métadonnées */
+.lead,.temps-i p,.doute p,.kav-body>p,.cercle ul,.faq details p,.mode-help,.why-txt p,.about p{color:var(--ink)}
+.crumbs,.mini,.note,.kav-prev,.ev span,.dana,.cercle-note{color:var(--soft)}
