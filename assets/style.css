@@ -182,13 +182,18 @@ footer.pied p{margin:5px auto;max-width:640px}
 .card .inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .card.revealed .inner{transform:rotateY(180deg)}
 .card .back,.card .front{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden}
-.card .front{transform:rotateY(180deg);background:var(--card);border:1px solid var(--line);box-shadow:0 14px 34px rgba(80,60,30,.2);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px 24px}
-.card .wash{position:absolute;inset:0 0 auto 0;height:34%;background:radial-gradient(ellipse at 50% 60%,var(--w,#e8d5a8),transparent 72%);opacity:.8}
-.card.lev{--w:#ecbfc0}.card.had{--w:#c3d6b4}
-.card .fam{position:relative;margin-top:7%;font-family:"Frank Ruhl Libre",serif;font-size:24px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.card.lev .fam{color:var(--rose-d)}.card.had .fam{color:var(--sage-d)}
-.card .txt{position:relative;margin:auto 0;font-family:"Frank Ruhl Libre",serif;font-size:clamp(20px,2.4vw,23px);line-height:1.55}
-.card .sub{position:relative;font-size:13px;color:var(--soft)}
+.card .front{transform:rotateY(180deg);background:#F5E7CC;box-shadow:0 14px 34px rgba(80,60,30,.22);display:flex;flex-direction:column;align-items:center;text-align:center;padding:9% 13% 9%;--c:#A0535D;--l:#D9A9A3}
+.card.had .front{--c:#566A42;--l:#AFBC98}
+.card .front::before,.card .front::after{content:"";position:absolute;border:1.5px solid var(--l);border-radius:12px;pointer-events:none}
+.card .front::before{inset:12px}.card .front::after{inset:17px;border-width:1px;border-radius:9px}
+.card .coeur{position:relative;width:17%;height:auto;margin-top:2%}
+.card .trois{color:var(--l);font-size:14px;letter-spacing:4px;line-height:1;margin-top:2px}
+.card .pts{position:relative;display:flex;gap:7px;margin-top:auto}.card .pts i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--l)}
+.card.lev .pts i:nth-child(3),.card.had .pts i:nth-child(4){background:var(--l);border-color:var(--l)}
+
+.card .fam{position:relative;font-family:"Amatic SC","Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(38px,4.4vw,46px);line-height:1;color:var(--c)}
+.card .txt{position:relative;margin:auto 0;font-family:"Assistant","Heebo",sans-serif;font-weight:600;font-size:clamp(19px,2.2vw,22px);line-height:1.5;color:#4A3A2E}
+.card .sub{display:none}
 .after{display:none;gap:12px;flex-wrap:wrap;justify-content:center}.after.on{display:flex}
 .note{max-width:620px;color:var(--soft);font-size:16px;text-align:center}
 /* mouvement réduit : tout est ouvert et immobile */
@@ -251,10 +256,17 @@ body{background:#F6F1E6!important}
 .doute{padding:24px 24px 22px}.doute h3{font-size:clamp(20px,2vw,23px)}.doute p{font-size:17.5px;line-height:1.6}
 /* hero mobile : voile plus compact, la photo respire en dessous */
 @media (max-width:620px){
- .hero{padding:18px 12px 150px}
- .hero-veil{padding:20px 14px;box-shadow:0 0 34px 22px rgba(246,241,230,.8);background:rgba(246,241,230,.8);border-radius:36px}
- .hero-veil h1{font-size:34px}.hero-veil .lead{font-size:17.5px;line-height:1.55}
+ .hero{padding:14px 18px 46svh}
+ .hero-bg{object-position:50% 100%}
+ .hero::before{background:linear-gradient(180deg,rgba(28,22,18,.35) 0%,rgba(28,22,18,.05) 60%,#F6F1E6 100%)}
+ .hero-veil{padding:14px 14px 16px;box-shadow:0 0 16px 10px rgba(246,241,230,.62);background:rgba(246,241,230,.62);border-radius:24px}
+ .hero-veil h1{font-size:30px;margin:.1em 0 .25em}.hero-veil .lead{font-size:16.5px;line-height:1.5;margin-block:.4em}
+ .hero-veil .eyebrow{font-size:13px}.hero-veil .dana{display:none}
+ .hero-veil .event-card{margin-block:10px}.hero-veil .actions{margin-top:10px}
 }
 /* une seule couleur de texte : encre pour le texte courant et les leads ; gris-brun seulement pour les métadonnées */
 .lead,.temps-i p,.doute p,.kav-body>p,.cercle ul,.faq details p,.mode-help,.why-txt p,.about p{color:var(--ink)}
 .crumbs,.mini,.note,.kav-prev,.ev span,.dana,.cercle-note{color:var(--soft)}
+
+.cartes-ph.jeu img{aspect-ratio:auto;border-radius:18px}
+@media (max-width:860px){.cartes-ph.jeu{max-width:460px}}

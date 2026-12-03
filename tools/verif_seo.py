@@ -57,7 +57,7 @@ for f in sorted(pages):
     # liens internes
     for h in p.links:
         if h.startswith(("http","mailto:","tel:","data:")): continue
-        path, _, frag = h.partition("#")
+        path, _, frag = h.partition("#"); path = path.split("?")[0]   # ?v= : version anti-cache
         tgt = f if not path else (f.parent/path)
         if path:
             tgt = tgt.resolve()

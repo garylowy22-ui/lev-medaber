@@ -23,6 +23,8 @@ def jl(o): return '<script type="application/ld+json">'+json.dumps(o, ensure_asc
 def icon_wa(sz=22): return f'<svg viewBox="0 0 24 24" width="{sz}" height="{sz}" aria-hidden="true" focusable="false"><path fill="currentColor" d="{WA_D}"/></svg>'
 import re as _re
 NEW_TAB = ' target="_blank" rel="noopener noreferrer"'
+import hashlib as _h
+VER=_h.md5(b''.join((ROOT/p).read_bytes() for p in ['assets/style.css','assets/site.js','img/dos-carte.jpg','data/cartes.json'])).hexdigest()[:8]
 def ext(href): return NEW_TAB if href.startswith("https://wa.me") else ""
 def cta(label, href, cls=""): return f'<a class="btn {cls}" href="{href}"{ext(href)}>{label}</a>'
 def md(s):
@@ -80,7 +82,9 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/img/logo-og.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
 {'<meta name="robots" content="noindex">' if path=="404.html" else ''}<meta name="theme-color" content="#F6F1E6">
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@600&display=swap">
+<link rel="stylesheet" href="{up}assets/style.css?v={VER}">
 {f'<link rel="icon" href="{up}assets/logo-embleme.png" type="image/png">' if LOGO else ''}
 <script>document.documentElement.classList.add('js')</script>
 {''.join(jl(x) for x in ld)}
@@ -108,16 +112,17 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 <p>© {S['annee']} {NOM}</p>
 </footer>
 <a class="wa" href="{WA_JOIN}"{NEW_TAB} aria-label="לשאול שאלה בוואטסאפ" title="לשאול שאלה בוואטסאפ">{icon_wa(28)}</a>
-<script src="{up}assets/site.js" defer></script>
+<script src="{up}assets/site.js?v={VER}" defer></script>
 </body>
 </html>
 """
     PAGES.append((path, out, prio))
 
 def carte(i, pre):
-    """une carte (dos + face) ; i = '' pour la carte לב, '2' pour la carte הד"""
-    return (f'<div class="card" id="card{i}"><div class="inner"><div class="back"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"></div>'
-            f'<div class="front"><div class="wash"></div><div class="fam"></div><p class="txt"></p><p class="sub"></p></div></div></div>')
+    """une carte (dos + face) ; i = '' pour la carte לב, '2' pour la carte הדהוד (face = nouveau PDF 03/12)"""
+    return (f'<div class="card" id="card{i}"><div class="inner"><div class="back"><img src="{pre}img/dos-carte.jpg?v={VER}" alt="" width="260" height="354"></div>'
+            f'<div class="front"><img class="coeur" src="{pre}img/coeur-carte.png" alt="" width="48" height="47"><div class="fam"></div><span class="trois" aria-hidden="true">•••</span>'
+            f'<p class="txt"></p><p class="sub"></p><span class="pts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></div></div>')
 
 def tirage(pre):
     data = json.dumps(CARTES, ensure_ascii=False).replace("</", "<\\/")
@@ -128,7 +133,7 @@ def tirage(pre):
   <input type="radio" name="mode" id="m2" value="group"><label for="m2">{E(C['mode_duo'])}</label></fieldset>
  <p class="mode-help" id="mode-help"></p>
  <div class="stage">
-  <button class="deck" id="deck" type="button" aria-label="לשלוף קלף לב מהחפיסה"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg" alt="" width="260" height="354"><span class="hint">{E(C['cta'])}</span></button>
+  <button class="deck" id="deck" type="button" aria-label="לשלוף קלף לב מהחפיסה"><img src="{pre}img/dos-carte.jpg?v={VER}" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg?v={VER}" alt="" width="260" height="354"><img src="{pre}img/dos-carte.jpg?v={VER}" alt="" width="260" height="354"><span class="hint">{E(C['cta'])}</span></button>
   <div class="cards">{carte("", pre)}{carte("2", pre)}</div>
   <div class="after" id="after"><button class="btn" id="echo" type="button" hidden>{E(C['tirer_echo'])}</button><button class="btn" id="again" type="button" data-solo="עוד קלף" data-duo="{E(C['nouveau'])}">עוד קלף</button>{cta(f"לחפיסה המלאה ({S['jeu']['prix']})", WA_DECK, "ghost")}</div>
   <p class="sr" id="live" role="status" aria-live="polite"></p>
@@ -273,7 +278,7 @@ kal = f"""
   {tirage("../")}
   <p class="note">{E(C['note'])}</p>
   <p class="jeu-prix">החפיסה המלאה: <strong>{E(S['jeu']['prix'])}</strong> · <a href="{WA_DECK}"{NEW_TAB}>להזמנה בוואטסאפ</a></p>
- </div>{photo("cartes-bougie", "../", "cartes-ph") or photo("mains-tronc", "../", "cartes-ph")}</div>
+ </div>{photo("cartes-jeu", "../", "cartes-ph jeu") or photo("mains-tronc", "../", "cartes-ph")}</div>
 </section>
 <section class="wrap" data-tone="parchemin">
  <h2>{E(KA['h2_jeu'])}</h2>
@@ -284,7 +289,7 @@ kal = f"""
  {photo("circle-cards-altar", "../", "meeting-ph")}</div>
 </section>
 """
-prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי לב מדבר: קלפי שיח למעגל הקשבה","description":"חפיסת קלפי שיח להתנסות בבית, לבד או בזוג, ולטעימה מהשאלות של מעגל הקשבה.","image":BASE+"/img/dos-carte.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}
+prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי לב מדבר: קלפי שיח למעגל הקשבה","description":"חפיסת קלפי שיח להתנסות בבית, לבד או בזוג, ולטעימה מהשאלות של מעגל הקשבה.","image":BASE+"/img/dos-carte.jpg?v={VER}","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}
 page("kalafim/index.html", "קלפי לב מדבר: קלפי שיח למעגל הקשבה | לב מדבר",
      "קלפי שיח להתנסות בבית: נסו כמה קלפי לב והדהוד בחינם, לבד או בזוג, והזמינו את החפיסה הפיזית בוואטסאפ.",
      kal, [prod, crumbs_ld([(NOM,"/"),("הקלפים","/kalafim/")])], "0.8", nav="k")
