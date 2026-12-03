@@ -91,6 +91,22 @@
    "ai_generated": false,
    "pos": "50% 50%",
    "largeur": 600
+  },
+  {
+   "id": "cartes-bougie",
+   "source_file": "img/source/cartes-bougie.jpg",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "slot": "kalafim_cartes",
+   "page": "kalafim",
+   "alt_he": "קלפי לב מדבר על שולחן עץ ליד נר דולק: קלף לב בראש החפיסה",
+   "ai_generated": false,
+   "pos": "50% 50%",
+   "largeur": 1100
   }
  ]
 }

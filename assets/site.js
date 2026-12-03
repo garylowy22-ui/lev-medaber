@@ -1,13 +1,13 @@
 /* Lev Medaber : JavaScript minimal. Aucun calcul par image au défilement. */
 (function(){
-/* tirage : seul = une carte לב ; en duo = d'abord une carte לב (celui qui parle), puis, en second temps, une carte הד (celui qui écoute) */
+/* tirage : seul = une carte לב ; en duo = d'abord une carte לב (celui qui parle), puis, en second temps, une carte הדהוד (celui qui écoute) */
 var el=document.getElementById('cartes-data');if(!el)return;
 var ALL=JSON.parse(el.textContent),mode='solo',bags={lev:[],had:[]},busy=false;
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var $=function(s){return document.querySelector(s)};
 var deck=$('#deck'),c1=$('#card'),c2=$('#card2'),after=$('#after'),help=$('#mode-help'),live=$('#live'),echo=$('#echo'),again=$('#again');
-var HELP={solo:'קלף לב: שאלה קטנה להתבוננות אישית.',group:'קודם קלף לב למי שמדבר, ואז קלף הד למי שמקשיב.'};
-var SUB={lev:'לדבר מהלב, בגוף ראשון',had:'הד: להחזיר בלי עצות'},LAB={lev:'לב',had:'הד'};
+var HELP={solo:'קלף לב: שאלה קטנה להתבוננות אישית.',group:'קודם קלף לב למי שמדבר, ואז קלף הדהוד למי שמקשיב.'};
+var SUB={lev:'לדבר מהלב, בגוף ראשון',had:'הדהוד: להחזיר בלי עצות'},LAB={lev:'לב',had:'הדהוד'};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick(f){if(!bags[f].length)bags[f]=shuffle(ALL.filter(function(c){return c.famille===f}));return bags[f].pop()}
 function show(card,c,then){card.className='card shown '+c.famille;card.querySelector('.fam').textContent=LAB[c.famille];card.querySelector('.txt').textContent=c.texte;card.querySelector('.sub').textContent=SUB[c.famille];

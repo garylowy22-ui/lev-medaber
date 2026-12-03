@@ -273,7 +273,7 @@ kal = f"""
   {tirage("../")}
   <p class="note">{E(C['note'])}</p>
   <p class="jeu-prix">החפיסה המלאה: <strong>{E(S['jeu']['prix'])}</strong> · <a href="{WA_DECK}"{NEW_TAB}>להזמנה בוואטסאפ</a></p>
- </div>{photo("mains-tronc", "../", "cartes-ph")}</div>
+ </div>{photo("cartes-bougie", "../", "cartes-ph") or photo("mains-tronc", "../", "cartes-ph")}</div>
 </section>
 <section class="wrap" data-tone="parchemin">
  <h2>{E(KA['h2_jeu'])}</h2>
@@ -284,9 +284,9 @@ kal = f"""
  {photo("circle-cards-altar", "../", "meeting-ph")}</div>
 </section>
 """
-prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי לב והד: קלפי שיח למעגל הקשבה","description":"חפיסת קלפי שיח להתנסות בבית, לבד או בזוג, ולטעימה מהשאלות של מעגל הקשבה.","image":BASE+"/img/dos-carte.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}
-page("kalafim/index.html", "קלפי לב והד: קלפי שיח למעגל הקשבה | לב מדבר",
-     "קלפי שיח להתנסות בבית: נסו כמה קלפי לב והד בחינם, לבד או בזוג, והזמינו את החפיסה הפיזית בוואטסאפ.",
+prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי לב מדבר: קלפי שיח למעגל הקשבה","description":"חפיסת קלפי שיח להתנסות בבית, לבד או בזוג, ולטעימה מהשאלות של מעגל הקשבה.","image":BASE+"/img/dos-carte.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}
+page("kalafim/index.html", "קלפי לב מדבר: קלפי שיח למעגל הקשבה | לב מדבר",
+     "קלפי שיח להתנסות בבית: נסו כמה קלפי לב והדהוד בחינם, לבד או בזוג, והזמינו את החפיסה הפיזית בוואטסאפ.",
      kal, [prod, crumbs_ld([(NOM,"/"),("הקלפים","/kalafim/")])], "0.8", nav="k")
 
 page("404.html", "העמוד לא נמצא | לב מדבר, מעגלי הקשבה", "העמוד שחיפשתם לא נמצא. אפשר לחזור לעמוד הראשי של לב מדבר ולמצוא מעגלי הקשבה בשרון ובעמק חפר.",

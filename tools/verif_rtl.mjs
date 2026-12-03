@@ -91,7 +91,7 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
       await pg.click('#echo'); await pg.waitForFunction(()=>document.getElementById('card2').classList.contains('revealed'),null,{timeout:4000}); s=await st();
       if(!s.c2.includes('had')||!s.c1.includes('revealed')||s.echo||!s.again)errs.push(`${name} ${u} duo, 2e temps : ${JSON.stringify(s)}`); }
     if(!(await pg.isVisible('#after a')))errs.push(`${name} ${u}: lien d'achat invisible`);
-    const lab=await pg.evaluate(()=>document.querySelector('label[for=m2]').textContent); if(lab!=='בזוג: קלף לב, ואז קלף הד')errs.push(`${name}: libellé du mode duo (${lab})`);
+    const lab=await pg.evaluate(()=>document.querySelector('label[for=m2]').textContent); if(lab!=='בזוג או יותר: לב, ואז הדהוד')errs.push(`${name}: libellé du mode duo (${lab})`);
   }
 
   // 5. formulaire : erreur si vide ; sinon message WhatsApp clair selon le choix (cercle + détails / inscription, ou question)
