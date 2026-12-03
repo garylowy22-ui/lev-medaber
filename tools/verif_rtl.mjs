@@ -60,7 +60,10 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   const bgM=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);
   await pg.evaluate(()=>document.querySelector('#kavanot').scrollIntoView({block:'center'})); await pg.waitForTimeout(1500);
   const bgK=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);
-  if(bgM!=='rgb(246, 240, 231)'||bgK!=='rgb(243, 230, 214)')errs.push(`${name}: ambiance de couleur (${bgM} / ${bgK})`);
+  if(bgM!=='rgb(246, 241, 230)'||bgK!=='rgb(246, 241, 230)')errs.push(`${name}: le fond doit rester parchemin #F6F1E6 (${bgM} / ${bgK})`);
+  const moi=await pg.evaluate(()=>{const s=document.getElementById('moi');return {s:!!s,img:!!(s&&s.querySelector('img[src*="photo-animateur"]')),p:s?s.querySelectorAll('p').length:0,nav:!!document.querySelector('a[href$="#moi"]'),
+    mains:!!document.querySelector('#cartes img[src*="ph-mains-tronc"]')}});
+  if(!moi.s||!moi.img||moi.p<3||!moi.nav)errs.push(`${name}: section « מי מנחה » incomplète (${JSON.stringify(moi)})`); if(!moi.mains)errs.push(`${name}: photo des mains absente du bloc des cartes`);
 
   // 4. tirage : seul = cartes לב ; en duo = d'abord une carte לב, puis (second temps) une carte הד, côte à côte
   for (const u of ['/','/kalafim/']) {
@@ -118,7 +121,7 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
       const o=await pg.evaluate(()=>{const w=document.querySelector('.wa');if(getComputedStyle(w).opacity<.5)return null;const r=w.getBoundingClientRect();
         const hit=q=>!(q.right<r.left||q.left>r.right||q.bottom<r.top||q.top>r.bottom);const bad=[];
         document.querySelectorAll('main a.btn, main button.btn').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&q.bottom>0&&q.top<innerHeight&&hit(q))bad.push('BTN:'+e.textContent.trim().slice(0,20))});
-        document.querySelectorAll('main p,main h1,main h2,main h3,main li,main summary').forEach(e=>{const rg=document.createRange();rg.selectNodeContents(e);for(const q of rg.getClientRects()){if(q.width>0&&q.bottom>0&&q.top<innerHeight&&hit(q)){bad.push(e.tagName+':'+(e.textContent||'').trim().slice(0,20));break}}});
+        document.querySelectorAll('main p,main h1,main h2,main h3,main li:not(.kav),main summary').forEach(e=>{if(e.closest('.kav:not(.open) .kav-body'))return;const rg=document.createRange();rg.selectNodeContents(e);for(const q of rg.getClientRects()){if(q.width>0&&q.bottom>0&&q.top<innerHeight&&hit(q)){bad.push(e.tagName+':'+(e.textContent||'').trim().slice(0,20));break}}});
         return bad});
       if(o&&o.length){errs.push(`${name} WhatsApp chevauche ${u} @${y}: ${o.slice(0,2)}`);break} } }
 

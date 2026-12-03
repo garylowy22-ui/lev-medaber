@@ -44,13 +44,7 @@ document.addEventListener('keydown',function(e){if(bg.getAttribute('aria-expande
 addEventListener('resize',function(){if(innerWidth>860&&bg.getAttribute('aria-expanded')==='true')close(false)});
 })();
 
-(function(){
-/* ambiance : la couleur du fond glisse doucement d'une section à l'autre (parchemin, teinte, cannelle) */
-var T={nuit:'#FBF8F3',parchemin:'#FBF8F3',teinte:'#F6F0E7',cannelle:'#F3E6D6'},secs=document.querySelectorAll('[data-tone]');
-if(!secs.length||!('IntersectionObserver' in window))return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)document.body.style.backgroundColor=T[e.target.dataset.tone]||T.parchemin})},{rootMargin:'-45% 0px -45% 0px'});
-secs.forEach(function(s){io.observe(s)});
-})();
+/* fond : parchemin fixe (#F6F1E6), plus de changement de couleur entre les sections (demande de Gg) */
 
 (function(){
 /* les quatre kavanot : s'ouvrent au survol, au focus ou au toucher ; se referment quand on quitte la case ou qu'elle sort de l'écran */

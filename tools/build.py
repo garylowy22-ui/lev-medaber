@@ -62,7 +62,7 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
     home = up or "./"
     url = BASE + "/" + path.replace("index.html", "")
     t, d = E(title), E(desc)
-    items = [(f"{home}#why-circle","למה מעגל",""),(f"{home}#kavanot","ארבע הכוונות",""),("maagalim/","המעגלים","m"),("kalafim/","הקלפים","k"),(f"{home}#confiance","שאלות","")]
+    items = [(f"{home}#why-circle","למה מעגל",""),(f"{home}#kavanot","ארבע הכוונות",""),("maagalim/","המעגלים","m"),("kalafim/","הקלפים","k"),(f"{home}#moi","מי מנחה",""),(f"{home}#confiance","שאלות","")]
     cur = lambda k: ' aria-current="page"' if (k and nav == k) else ""
     href = lambda h: h if h.startswith(home) else up+h
     navl = "".join(f'<a href="{href(h)}"{cur(k)}>{l}</a>' for h,l,k in items)
@@ -163,7 +163,7 @@ def illu(k):
 
 # ---------- ACCUEIL ----------
 H, P, MT, K, C, CF, M, I = T.HERO, T.POURQUOI, T.MEETING, T.KAVANOT, T.CARTES, T.CONFIANCE, T.MOI, T.INSCRIPTION
-faq = [(q, fx(a)) for q, a in T.FAQ] + [("קצת עליי", " ".join(M["ps"]))]
+faq = [(q, fx(a)) for q, a in T.FAQ]
 cercles = "".join(f"""<article class="cercle" id="{c['id']}"><h3>{E(fx(c['titre']))}</h3>
  <ul><li>{E(fx(c['quand']))}</li><li>{E(fx(c['ou']))}</li></ul><p class="cercle-note">{E(fx(c['note']))}</p></article>""" for c in I["cercles"])
 home = f"""
@@ -205,9 +205,16 @@ home = f"""
 </section>
 
 <section id="cartes" class="wrap" data-tone="teinte">
- <div class="cartes-intro"><h2>{E(C['h2'])}</h2><p>{E(C['p'])}</p></div>
- {tirage("")}
- <p class="note">{E(C['note'])} <a href="kalafim/">עוד על החפיסה</a></p>
+ <div class="cartes-grid"><div class="cartes-jeu">
+  <div class="cartes-intro"><h2>{E(C['h2'])}</h2><p>{E(C['p'])}</p></div>
+  {tirage("")}
+  <p class="note">{E(C['note'])} <a href="kalafim/">עוד על החפיסה</a></p>
+ </div>{photo("mains-tronc", "", "cartes-ph")}</div>
+</section>
+
+<section id="moi" class="wrap" data-tone="parchemin">
+ <div class="about"><figure><img src="photo-animateur.jpg" width="900" height="1200" loading="lazy" alt="{E(M['alt'])}"></figure>
+ <div><h2>{E(M['h2'])}</h2>{''.join(f'<p>{md(x)}</p>' for x in M['ps'])}</div></div>
 </section>
 
 <section id="confiance" class="wrap" data-tone="parchemin">

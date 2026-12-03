@@ -1,8 +1,8 @@
 /* Lev Medaber : une seule feuille, propre. Ambiance cannelle, carnet de conte, RTL. */
-:root{--paper:#FBF8F3;--tint:#F6F0E7;--cannelle:#F3E6D6;--card:#F5EFE6;--ink:#26221E;--soft:#4A433D;--cin:#8B5E3C;--forest:#46593B;--forest-d:#3a4a31;--ochre:#8a5f1c;--gold:#C49545;--terra:#C86D44;--line:rgba(139,94,60,.18);--rose-d:#8c4f4a;--sage-d:#46593B;--r:16px;--bg:var(--paper)}
+:root{--paper:#F6F1E6;--tint:#F6F1E6;--cannelle:#F6F1E6;--card:#FCF9F2;--ink:#26221E;--soft:#4A433D;--cin:#8B5E3C;--forest:#46593B;--forest-d:#3a4a31;--ochre:#8a5f1c;--gold:#C49545;--terra:#C86D44;--line:rgba(139,94,60,.18);--rose-d:#8c4f4a;--sage-d:#46593B;--r:16px;--bg:var(--paper)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Heebo","Assistant","Noto Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);transition:background-color 1.2s ease;overflow-x:hidden}
+body{margin:0;font-family:"Heebo","Assistant","Noto Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);overflow-x:hidden}
 h1,h2,h3,.logo,.num{font-family:"Frank Ruhl Libre","Noto Serif Hebrew","David Libre",Georgia,serif;font-weight:400;line-height:1.2;color:var(--ink)}
 h1{font-size:clamp(32px,5vw,54px);margin:.15em 0 .35em;letter-spacing:-.01em}
 h2{font-size:clamp(28px,3.8vw,42px);margin:0 0 .5em}
@@ -59,7 +59,7 @@ header.top nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:
 /* hero : la photo de nuit respire en fond, un voile doux (pas de boîte) porte le texte, fondu vers la page */
 .hero{position:relative;min-height:min(92svh,860px);display:flex;align-items:flex-start;justify-content:center;padding:clamp(24px,6vh,70px) 16px 90px;overflow:hidden;background:#1c1612}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,22,18,.45) 0%,rgba(28,22,18,.25) 55%,#FBF8F3 100%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,22,18,.45) 0%,rgba(28,22,18,.25) 55%,#F6F1E6 100%);pointer-events:none}
 .hero-veil{position:relative;z-index:1;width:min(700px,100%);text-align:center;padding:clamp(26px,4vw,48px) clamp(18px,4vw,52px);
  background:rgba(251,248,243,.8);border-radius:56px;box-shadow:0 0 60px 44px rgba(251,248,243,.8)}   /* voile aux bords fondus, pas de boîte nette */
 .hero-veil .eyebrow{justify-content:center}.hero-veil .eyebrow::before{display:none}
@@ -228,3 +228,13 @@ body{font-size:17.5px;line-height:1.65}
 @media (max-width:860px){.nav-cta{font-size:14px;padding:6px 13px}.logo span{white-space:nowrap}}
 @media (max-width:370px){.logo span{display:none}}
 @media (max-width:620px){.ev strong{font-size:15.5px;white-space:nowrap}.event-card{gap:4px 14px;padding:10px 14px}}
+
+/* fond parchemin fixe */
+body{background:#F6F1E6!important}
+/* les chaises, à gauche (côté fin de ligne en RTL), aussi sur mobile */
+@media (max-width:860px){.why-deco{justify-self:end;margin:-10px 0 -24px;max-width:62%}}
+/* les cartes, avec la photo des mains à côté */
+.cartes-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,32%);gap:clamp(24px,4vw,48px);align-items:center}
+.cartes-ph{align-self:center}.cartes-ph img{aspect-ratio:303/317;border-radius:18px}
+@media (max-width:860px){.cartes-grid{grid-template-columns:1fr}.cartes-ph{max-width:300px;margin:0 auto;order:-1}}
+@media (max-width:620px){.modes label{white-space:nowrap;font-size:15px;padding:6px 13px}}

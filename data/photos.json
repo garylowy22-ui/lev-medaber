@@ -75,6 +75,22 @@
    "alt_he": "מפגש מעגל הקשבה וחיבור בטבע ובחיק היער",
    "ai_generated": false,
    "pos": "50% 50%"
+  },
+  {
+   "id": "mains-tronc",
+   "source_file": "img/source/mains-tronc.png",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "slot": "cartes_mains",
+   "page": "",
+   "alt_he": "ידיים של כמה אנשים מונחות יחד על גזע עץ ביער",
+   "ai_generated": false,
+   "pos": "50% 50%",
+   "largeur": 600
   }
  ]
 }
