@@ -83,7 +83,7 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
 {'<meta name="robots" content="noindex">' if path=="404.html" else ''}<meta name="theme-color" content="#F6F1E6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@600&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{up}assets/style.css?v={VER}">
 {f'<link rel="icon" href="{up}assets/logo-embleme.png" type="image/png">' if LOGO else ''}
 <script>document.documentElement.classList.add('js')</script>
