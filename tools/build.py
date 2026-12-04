@@ -169,8 +169,25 @@ def illu(k):
 # ---------- ACCUEIL ----------
 H, P, MT, K, C, CF, M, I = T.HERO, T.POURQUOI, T.MEETING, T.KAVANOT, T.CARTES, T.CONFIANCE, T.MOI, T.INSCRIPTION
 faq = [(q, fx(a)) for q, a in T.FAQ]
-cercles = "".join(f"""<article class="cercle" id="{c['id']}"><h3>{E(fx(c['titre']))}</h3>
- <ul><li>{E(fx(c['quand']))}</li><li>{E(fx(c['ou']))}</li></ul><p class="cercle-note">{E(fx(c['note']))}</p></article>""" for c in I["cercles"])
+_JOURS = ["שני","שלישי","רביעי","חמישי","שישי","שבת","ראשון"]; _MOIS = ["","ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"]
+import datetime as _dt
+_d = _dt.date.fromisoformat(CH["date_iso"])
+_IC = {"clock":'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',"pin":'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',"gift":'<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7S10 2 7.5 3.5 8 7 12 7zm0 0s2-5 4.5-3.5S16 7 12 7z"/>'}
+def ico(k): return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_IC[k]}</svg>'
+def prochain(pre=""):
+    X = I["prochain"]; reserve = "#inscr" if not pre else pre+"#inscr"
+    return f"""<article class="prochain" id="january-mens-circle">
+ <div class="pr-date" aria-label="{E(CH['date_he'])}"><span>יום {_JOURS[_d.weekday()]}</span><strong>{_d.day:02d}</strong><span>{_MOIS[_d.month]} {_d.year}</span></div>
+ <div class="pr-body"><p class="pr-badge">{E(X['badge'])}</p><h3>{E(fx(X['titre']))}</h3><p class="pr-desc">{E(X['desc'])}</p>
+  <ul class="pr-meta"><li>{ico('clock')}<span>{E(FAITS['heure'])}</span></li><li>{ico('pin')}<span>{E(CH['adresse'])}</span></li><li>{ico('gift')}<span>{E(X['dana'])}</span></li></ul>
+  <div class="actions">{cta(E(X['reserver']) + " ←", reserve)}<a class="btn ghost" href="{WA_JOIN}"{NEW_TAB}>{E(X['question'])}</a></div>
+  <p class="mini pr-suite">{E(X['suite'])}</p></div></article>"""
+def cercles_html(pre=""):
+    return prochain(pre) + '<div class="cercles">' + "".join(f"""<article class="cercle" id="{c['id']}"><h3>{E(fx(c['titre']))}</h3>
+ <ul><li>{E(fx(c['quand']))}</li><li>{E(fx(c['ou']))}</li></ul><p class="cercle-note">{E(fx(c['note']))}</p></article>""" for c in I["cercles"][1:]) + '</div>'
+cercles = cercles_html(); cercles_sub = cercles_html("../")
+bande = '<div class="bande" aria-hidden="true"><div class="bande-piste">' + ''.join('<ul>' + ''.join(f'<li>{E(w)}</li>' for w in T.BANDE) + '</ul>' for _ in range(2)) + '</div></div>'
+
 home = f"""
 <section class="hero" data-tone="nuit">
  <img class="hero-bg" src="img/hero.jpg" width="1200" height="1800" alt="{E(H['alt'])}" fetchpriority="high">
@@ -188,10 +205,13 @@ home = f"""
  </div>
 </section>
 
+{bande}
+
 <section id="why-circle" class="wrap why" data-tone="parchemin">
  <img class="why-deco" src="img/deco-chaises.jpg" width="900" height="672" alt="" aria-hidden="true" loading="lazy">
  <div class="why-txt">
  <h2>{E(P['h2'])}</h2>
+ <div class="why-sub">{E(P["sub"])}</div>
  <p class="lead">{md(P['lead'])}</p>
  <ol class="temps">{''.join(f'<li class="temps-i"><h3>{E(x)}</h3><p>{md(y)}</p></li>' for x,y in P['temps'])}</ol>
  <blockquote class="citation">{E(P['citation'])}</blockquote>
@@ -208,6 +228,8 @@ home = f"""
  <ul class="kavanot">{''.join(f"""<li class="kav"><h3 class="kav-h"><button class="kav-btn" type="button" aria-expanded="false" aria-controls="kav-{i}">{illu(k)}<span class="kav-t"><span class="kav-title">{E(t1)}</span><span class="kav-prev">{E(pv)}</span></span></button></h3>
   <div class="kav-body" id="kav-{i}"><p>{md(dt)}</p></div></li>""" for i,(k,t1,pv,dt) in enumerate(K['items']))}</ul>
 </section>
+
+<section class="wrap phrase-wrap" data-tone="parchemin"><blockquote class="phrase"><p>{E(T.PHRASE['txt'])} <em>{E(T.PHRASE['fin'])}</em></p></blockquote></section>
 
 <section id="cartes" class="wrap" data-tone="teinte">
  <div class="cartes-grid"><div class="cartes-jeu">
@@ -230,8 +252,9 @@ home = f"""
 </section>
 
 <section id="harshama" class="wrap" data-tone="cannelle">
+ <p class="eyebrow">{E(I['eyebrow'])}</p>
  <h2>{E(I['h2'])}</h2>
- <div class="cercles">{cercles}</div>
+ {cercles}
  <div class="split inscr-wrap"><div>
   <h3>{E(I['form_titre'])}</h3>
   {formulaire()}
@@ -260,7 +283,7 @@ mg = f"""
 </section>
 <section id="offres" class="wrap" data-tone="parchemin">
  <h2>{E(MG['h2_offres'])}</h2>
- <div class="cercles">{cercles}</div>
+ {cercles_sub}
  <div class="actions">{cta("להרשמה", "../#harshama")}<a class="btn ghost" href="{WA_JOIN}"{NEW_TAB}>{icon_wa(20)}<span>לשאול בוואטסאפ</span></a></div>
  <p class="mini" style="margin-top:26px">{E(MG['liens'])} <a href="../#kavanot">ארבע הכוונות</a> · <a href="../#confiance">שאלות שעולות לפני שמגיעים</a> · <a href="../#moi">מי מנחה</a></p>
 </section>
