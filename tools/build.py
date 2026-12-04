@@ -85,7 +85,7 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@600&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{up}assets/style.css?v={VER}">
-{f'<link rel="icon" href="{up}assets/logo-embleme.png" type="image/png">' if LOGO else ''}
+<link rel="icon" href="{up}assets/favicon.png" type="image/png">
 <script>document.documentElement.classList.add('js')</script>
 {''.join(jl(x) for x in ld)}
 </head>
@@ -109,7 +109,7 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 <p>{prive} המפגשים אינם טיפול ואינם תחליף לטיפול.</p>
 <p>נתקלתם בקושי באתר? <a href="{WA_JOIN}"{NEW_TAB}>כתבו לי</a></p>
 <p>חלק מהתמונות: <bdi>Pexels (Pexels License)</bdi> · שאר הצילומים מהמעגלים עצמם</p>
-<p>© {S['annee']} {NOM}</p>
+<p><img src="{up}assets/coeur.png" width="22" height="22" alt="" class="pied-coeur" loading="lazy"> © {S['annee']} {NOM}</p>
 </footer>
 <a class="wa" href="{WA_JOIN}"{NEW_TAB} aria-label="לשאול שאלה בוואטסאפ" title="לשאול שאלה בוואטסאפ">{icon_wa(28)}</a>
 <script src="{up}assets/site.js?v={VER}" defer></script>
@@ -193,6 +193,8 @@ _ROT = ["-1.1deg", ".8deg", "-.5deg", "1deg", "-.9deg", ".6deg"]
 voix_html = "" if not TEMO else '<section id="voix" class="wrap" data-tone="parchemin">\n <h2>' + E(T.VOIX['h2']) + '</h2><p class="lead">' + E(T.VOIX['sub']) + '</p>\n <div class="voix">' + "".join(f'<figure class="mot{" mot-fonce" if i == 0 else ""}" style="--rot:{_ROT[i % 6]}"><span class="mot-bande" aria-hidden="true"></span><blockquote>{E(x["texte"])}</blockquote><cite class="mot-auteur">{E(x["auteur"])}</cite></figure>' for i, x in enumerate(TEMO)) + '</div>\n</section>'
 import random as _rnd
 _r = _rnd.Random(11)
+_l1,_l2=[x.strip() for x in H['h1'].split('. ',1)]
+h1_html=f'<span class="h1-l">{E(_l1+".")}</span> <img class="h1-coeur" src="assets/coeur.png" width="40" height="40" alt="" aria-hidden="true"> <span class="h1-l">{E(_l2)}</span>'
 embers = "".join(f'<i style="left:{_r.uniform(43,62):.1f}%;--x:{_r.randint(-34,34)}px;--d:{_r.uniform(5,9):.1f}s;--delay:-{_r.uniform(0,9):.1f}s"></i>' for _ in range(16))
 home = f"""
 <section class="hero" data-tone="nuit">
@@ -200,7 +202,7 @@ home = f"""
  <div class="hero-fx" aria-hidden="true">{embers}</div></div>
  <div class="hero-veil">
   <p class="eyebrow">{E(H['eyebrow'])}</p>
-  <h1>{E(H['h1'])}</h1>
+  <h1>{h1_html}</h1>
   <p class="lead">{md(H['p1'])}</p>
   <a class="event-card" href="#january-mens-circle" aria-label="{E(fx(H['lead_in']))} {E(H['carte_hint'])}">
    <span class="ev"><strong>מעגל גברים</strong><span>מ-{E(FAITS['date'])}</span></span>

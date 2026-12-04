@@ -374,3 +374,8 @@ body{background:#F6F1E6!important}
 .rappel img{width:clamp(72px,12vw,104px);height:auto;border-radius:10px;box-shadow:0 8px 18px rgba(80,60,30,.2);transform:rotate(-4deg);flex:none}
 .rappel-t{display:flex;flex-direction:column;gap:4px;flex:1}.rappel-t strong{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",Georgia,serif;font-size:clamp(21px,2.6vw,28px);font-weight:500}.rappel-t span{color:var(--ink)}
 @media (max-width:600px){.rappel{flex-wrap:wrap}.rappel .btn{width:100%;text-align:center}}
+
+/* cœur-signature : titre du hero et pied de page */
+.hero h1 .h1-l{display:block}
+.hero h1 .h1-coeur{display:block;width:32px;height:32px;margin:.12em auto .1em;opacity:.95}
+.pied-coeur{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-inline-end:6px}

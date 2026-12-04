@@ -46,7 +46,7 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
     const t=document.querySelector(ev?ev.getAttribute('href'):'#x');return {bgw:bg.width,vw:innerWidth,veil:/rgba\(2[45]\d, 2[34]\d, 2[23]\d, 0\.[6-9]/.test(cs.backgroundColor)&&/\d{2}px \d{2}px/.test(cs.boxShadow),box:cs.borderStyle!=='none'&&parseFloat(cs.borderWidth)>0,
       h1:(v.querySelector('h1')||{}).textContent,ev:ev&&ev.getAttribute('href'),target:!!t,reperes:document.querySelectorAll('.hero .reperes, .hero-card').length,strong:v.querySelectorAll('.lead strong').length}});
   if(h.bgw<h.vw-1)errs.push(`${name}: la photo du hero ne couvre pas la largeur`); if(!h.veil||h.box)errs.push(`${name}: le hero doit avoir un voile doux, pas une boîte`);
-  if(h.h1!=='לעצור את המרוץ. פשוט להיות.')errs.push(`${name}: titre du hero (${h.h1})`); if(h.ev!=='#january-mens-circle'||!h.target)errs.push(`${name}: carte d'événement (${h.ev}, cible ${h.target})`);
+  if((h.h1||'').replace(/\s+/g,' ').trim()!=='לעצור את המרוץ. פשוט להיות.')errs.push(`${name}: titre du hero (${h.h1})`); if(h.ev!=='#january-mens-circle'||!h.target)errs.push(`${name}: carte d'événement (${h.ev}, cible ${h.target})`);
   if(h.reperes)errs.push(`${name}: anciens encadrés encore dans le hero`); if(h.strong<2)errs.push(`${name}: gras du sous-titre absent`);
   const waBad=await pg.evaluate(()=>[...document.querySelectorAll('a[href^="https://wa.me"]')].filter(a=>a.target!=='_blank'||!/noopener/.test(a.rel)||!/noreferrer/.test(a.rel)).length);
   if(waBad)errs.push(`${name}: ${waBad} lien(s) WhatsApp sans nouvel onglet`);
