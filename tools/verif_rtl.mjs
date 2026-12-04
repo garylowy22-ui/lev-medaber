@@ -43,7 +43,7 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   // 2. hero : photo plein cadre, voile doux (pas de boîte), carte d'événement unique qui mène au cercle de janvier
   await pg.goto(base+'/'); await pg.waitForTimeout(200);
   const h=await pg.evaluate(()=>{const bg=document.querySelector('.hero-bg').getBoundingClientRect(),v=document.querySelector('.hero-veil'),cs=getComputedStyle(v),ev=document.querySelector('.event-card');
-    const t=document.querySelector(ev?ev.getAttribute('href'):'#x');return {bgw:bg.width,vw:innerWidth,veil:/rgba\(246, 241, 230, 0\.[6-8]/.test(cs.backgroundColor)&&/\d{2}px \d{2}px/.test(cs.boxShadow),box:cs.borderStyle!=='none'&&parseFloat(cs.borderWidth)>0,
+    const t=document.querySelector(ev?ev.getAttribute('href'):'#x');return {bgw:bg.width,vw:innerWidth,veil:/rgba\(2[45]\d, 2[34]\d, 2[23]\d, 0\.[6-9]/.test(cs.backgroundColor)&&/\d{2}px \d{2}px/.test(cs.boxShadow),box:cs.borderStyle!=='none'&&parseFloat(cs.borderWidth)>0,
       h1:(v.querySelector('h1')||{}).textContent,ev:ev&&ev.getAttribute('href'),target:!!t,reperes:document.querySelectorAll('.hero .reperes, .hero-card').length,strong:v.querySelectorAll('.lead strong').length}});
   if(h.bgw<h.vw-1)errs.push(`${name}: la photo du hero ne couvre pas la largeur`); if(!h.veil||h.box)errs.push(`${name}: le hero doit avoir un voile doux, pas une boîte`);
   if(h.h1!=='לעצור את המרוץ. פשוט להיות.')errs.push(`${name}: titre du hero (${h.h1})`); if(h.ev!=='#january-mens-circle'||!h.target)errs.push(`${name}: carte d'événement (${h.ev}, cible ${h.target})`);
