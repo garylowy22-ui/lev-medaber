@@ -26,7 +26,7 @@ POURQUOI = dict(
 )
 
 # phrase mise en avant (sans attribution : ce n'est pas le témoignage d'un participant précis)
-PHRASE = dict(txt="אדם שמקשיבים לו באמת —", fin="לא שוכח את זה אף פעם.")
+PHRASE = dict(txt="אדם שמקשיבים לו באמת", fin="לא שוכח את זה אף פעם.")   # sans tiret (trop « IA »)
 BANDE = ["מרחב", "לב", "הקשבה", "נוכחות", "אחווה", "שקט", "אמת"]
 
 MEETING = dict(
@@ -79,7 +79,7 @@ POUR_QUI = dict(
 )
 
 # « מה שנשאר אחרי שהנר כבה » : n'affiche QUE de vrais retours, avec accord de l'auteur (data/temoignages.json)
-VOIX = dict(h2="מה שנשאר אחרי שהנר כבה", sub="משפטים מהמעגל, באישור הכותבים. השמות: אות בלבד.")
+VOIX = dict(h2="מה שנשאר אחרי שהנר כבה", sub="מה שמשתתפים כתבו לי. השמות מקוצרים.")
 
 CARTES = dict(
     h2="רוצים לטעום רגע מהמעגל?",

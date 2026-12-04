@@ -327,6 +327,11 @@ body{background:#F6F1E6!important}
 .mot-bande{position:absolute;inset-block-start:-12px;inset-inline-start:50%;width:84px;height:24px;margin-inline-start:-42px;background:rgba(227,197,138,.55);transform:rotate(-2deg)}
 .mot blockquote{margin:0 0 16px;font-family:"Frank Ruhl Libre","Noto Serif Hebrew",Georgia,serif;font-size:21px;line-height:1.5;color:var(--ink)}
 .mot blockquote::before{content:"“";display:block;font-size:46px;line-height:.6;color:var(--gold);margin-bottom:8px}
-.mot figcaption{font-size:14.5px;color:var(--soft);display:flex;align-items:center;gap:10px}.mot figcaption::before{content:"";width:26px;height:1px;background:var(--line)}
-.mot-fonce{background:var(--forest-d);border-color:transparent}.mot-fonce blockquote{color:#F6F1E6}.mot-fonce figcaption{color:#E3C58A}.mot-fonce blockquote::before{color:#E3C58A}.mot-fonce .mot-bande{background:rgba(227,197,138,.45)}
+.mot-auteur{font-style:normal;font-size:14.5px;color:var(--soft);display:flex;align-items:center;gap:10px}.mot-auteur::before{content:"";width:26px;height:1px;background:var(--line)}
+.mot-fonce{background:var(--forest-d);border-color:transparent}.mot-fonce blockquote{color:#F6F1E6}.mot-fonce .mot-auteur{color:#E3C58A}.mot-fonce blockquote::before{color:#E3C58A}.mot-fonce .mot-bande{background:rgba(227,197,138,.45)}
 @media (prefers-reduced-motion:reduce){.mot{transform:none}}
+
+/* phrase : une seule ligne sur écran large, deux lignes sur mobile */
+.phrase em{display:inline}
+@media (min-width:861px){.phrase p{white-space:nowrap;font-size:clamp(30px,3.4vw,44px)}}
+@media (max-width:860px){.phrase em{display:block}}

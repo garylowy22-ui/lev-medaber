@@ -190,7 +190,7 @@ cercles = cercles_html(); cercles_sub = cercles_html("../")
 bande = '<div class="bande" aria-hidden="true"><div class="bande-piste">' + ''.join('<ul>' + ''.join(f'<li>{E(w)}</li>' for w in T.BANDE) + '</ul>' for _ in range(2)) + '</div></div>'
 
 _ROT = ["-1.1deg", ".8deg", "-.5deg", "1deg", "-.9deg", ".6deg"]
-voix_html = "" if not TEMO else '<section id="voix" class="wrap" data-tone="parchemin">\n <h2>' + E(T.VOIX['h2']) + '</h2><p class="lead">' + E(T.VOIX['sub']) + '</p>\n <div class="voix">' + "".join(f'<figure class="mot{" mot-fonce" if i == 0 else ""}" style="--rot:{_ROT[i % 6]}"><span class="mot-bande" aria-hidden="true"></span><blockquote>{E(x["texte"])}</blockquote><figcaption>{E(x["auteur"])}</figcaption></figure>' for i, x in enumerate(TEMO)) + '</div>\n</section>'
+voix_html = "" if not TEMO else '<section id="voix" class="wrap" data-tone="parchemin">\n <h2>' + E(T.VOIX['h2']) + '</h2><p class="lead">' + E(T.VOIX['sub']) + '</p>\n <div class="voix">' + "".join(f'<figure class="mot{" mot-fonce" if i == 0 else ""}" style="--rot:{_ROT[i % 6]}"><span class="mot-bande" aria-hidden="true"></span><blockquote>{E(x["texte"])}</blockquote><cite class="mot-auteur">{E(x["auteur"])}</cite></figure>' for i, x in enumerate(TEMO)) + '</div>\n</section>'
 home = f"""
 <section class="hero" data-tone="nuit">
  <img class="hero-bg" src="img/hero.jpg" width="1200" height="1800" alt="{E(H['alt'])}" fetchpriority="high">
