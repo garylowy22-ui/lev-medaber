@@ -70,16 +70,18 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   const bgK=await pg.evaluate(()=>getComputedStyle(document.body).backgroundColor);
   if(bgM!=='rgb(246, 241, 230)'||bgK!=='rgb(246, 241, 230)')errs.push(`${name}: le fond doit rester parchemin #F6F1E6 (${bgM} / ${bgK})`);
   const moi=await pg.evaluate(()=>{const s=document.getElementById('moi');return {s:!!s,img:!!(s&&s.querySelector('img[src*="photo-animateur"]')),p:s?s.querySelectorAll('p').length:0,nav:!!document.querySelector('a[href$="#moi"]'),
-    mains:!!document.querySelector('#cartes img[src*="ph-mains-tronc"]')}});
-  const prixVisible=await pg.evaluate(()=>{const e=document.querySelector('.jeu-prix');return !!e&&e.offsetParent!==null&&e.innerText.includes('89')});
-  if(!prixVisible)errs.push(`${name}: prix du jeu (89 ₪) invisible sur l'accueil sans tirage`);
-  if(!moi.s||!moi.img||moi.p<3||!moi.nav)errs.push(`${name}: section « מי מנחה » incomplète (${JSON.stringify(moi)})`); if(!moi.mains)errs.push(`${name}: photo des mains absente du bloc des cartes`);
+    rappel:!!document.querySelector('#cartes a.rappel[href="kalafim/#cartes"]'),sansPrix:!document.querySelector('#cartes .jeu-prix, #cartes a[href*="wa.me"]')&&!/89/.test((document.getElementById('cartes')||{innerText:''}).innerText),pas_de_tirage:!document.getElementById('deck')}});
+  if(!moi.s||!moi.img||moi.p<3||!moi.nav)errs.push(`${name}: section « מי מנחה » incomplète (${JSON.stringify(moi)})`); if(!moi.rappel||!moi.sansPrix||!moi.pas_de_tirage)errs.push(`${name}: sur l'accueil les cartes = simple rappel vers /kalafim/, sans tirage, sans prix ni commande (${JSON.stringify(moi)})`);
+  /* étincelles + anneau des 4 intentions (sens des aiguilles : haut, droite, bas, gauche) */
+  const fx=await pg.evaluate(()=>{const f=document.querySelectorAll('.hero-fx i').length;const n=[...document.querySelectorAll('.anneau .noeud')].map(e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});return {f,n:n.length,vis:getComputedStyle(document.querySelector('.anneau')).display}});
+  if(fx.f<10)errs.push(`${name}: étincelles du feu absentes`);
+  if(name==='desktop'){ if(fx.vis==='none'||fx.n!==4)errs.push(`${name}: anneau des 4 intentions absent`); else { const pts=await pg.evaluate(()=>[...document.querySelectorAll('.anneau .noeud')].map(e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})); const [a,b2,c2,d2]=pts; const ok=a[1]<b2[1]&&b2[0]>a[0]&&c2[1]>b2[1]&&d2[0]<c2[0]; if(!ok)errs.push(`${name}: l'anneau doit tourner dans le sens des aiguilles (haut, droite, bas, gauche) ${JSON.stringify(pts)}`);} }
   const pq=await pg.evaluate(()=>({cit:!!document.querySelector('#moi .citation-moi'),oui:document.querySelectorAll('#pour-qui .pq-oui li').length,non:document.querySelectorAll('#pour-qui .pq-non li').length,voix:document.querySelectorAll('#voix .mot').length,faux:/ESSAI|lorem|test/i.test(document.body.innerText)}));
   if(!pq.cit||pq.oui<3||pq.non<3)errs.push(`${name}: citation dans « מי מנחה » ou section « pour qui / pas pour qui » incomplète (${JSON.stringify(pq)})`);
   if(pq.faux)errs.push(`${name}: texte d'essai visible`);   /* la section des témoignages n'existe que s'il y a de vrais retours avec accord (data/temoignages.json) */
 
   // 4. tirage : seul = cartes לב ; en duo = d'abord une carte לב, puis (second temps) une carte הד, côte à côte
-  for (const u of ['/','/kalafim/']) {
+  for (const u of ['/kalafim/']) {
     await pg.goto(base+u); await pg.evaluate(()=>document.getElementById('deck').scrollIntoView({block:'center'}));
     const st=async()=>pg.evaluate(()=>({c1:document.getElementById('card').className,c2:document.getElementById('card2').className,t:document.querySelector('#card .txt').textContent,echo:!document.getElementById('echo').hidden,again:!document.getElementById('again').hidden}));
     const texts=new Set(); let s;

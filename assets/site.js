@@ -50,7 +50,8 @@ addEventListener('resize',function(){if(innerWidth>860&&bg.getAttribute('aria-ex
 /* les quatre kavanot : s'ouvrent au survol, au focus ou au toucher ; se referment quand on quitte la case ou qu'elle sort de l'écran */
 var ks=[].slice.call(document.querySelectorAll('.kav'));if(!ks.length)return;
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-function set(k,on){k.classList.toggle('open',on);k.querySelector('.kav-btn').setAttribute('aria-expanded',on?'true':'false')}
+var nd=document.querySelectorAll('.anneau .noeud');
+function set(k,on){k.classList.toggle('open',on);var n=nd[ks.indexOf(k)];if(n)n.classList.toggle('on',on);k.querySelector('.kav-btn').setAttribute('aria-expanded',on?'true':'false')}
 ks.forEach(function(k){var b=k.querySelector('.kav-btn');
  if(fine){k.addEventListener('mouseenter',function(){set(k,true)});k.addEventListener('mouseleave',function(){if(document.activeElement!==b)set(k,false)})}
  b.addEventListener('focus',function(){if(b.matches(':focus-visible'))set(k,true)});b.addEventListener('blur',function(){if(!fine||!k.matches(':hover'))set(k,false)});

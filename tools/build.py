@@ -191,9 +191,13 @@ bande = '<div class="bande" aria-hidden="true"><div class="bande-piste">' + ''.j
 
 _ROT = ["-1.1deg", ".8deg", "-.5deg", "1deg", "-.9deg", ".6deg"]
 voix_html = "" if not TEMO else '<section id="voix" class="wrap" data-tone="parchemin">\n <h2>' + E(T.VOIX['h2']) + '</h2><p class="lead">' + E(T.VOIX['sub']) + '</p>\n <div class="voix">' + "".join(f'<figure class="mot{" mot-fonce" if i == 0 else ""}" style="--rot:{_ROT[i % 6]}"><span class="mot-bande" aria-hidden="true"></span><blockquote>{E(x["texte"])}</blockquote><cite class="mot-auteur">{E(x["auteur"])}</cite></figure>' for i, x in enumerate(TEMO)) + '</div>\n</section>'
+import random as _rnd
+_r = _rnd.Random(11)
+embers = "".join(f'<i style="left:{_r.uniform(43,62):.1f}%;--x:{_r.randint(-34,34)}px;--d:{_r.uniform(5,9):.1f}s;--delay:-{_r.uniform(0,9):.1f}s"></i>' for _ in range(16))
 home = f"""
 <section class="hero" data-tone="nuit">
- <img class="hero-bg" src="img/hero.jpg" width="1200" height="1800" alt="{E(H['alt'])}" fetchpriority="high">
+ <div class="hero-photo"><img class="hero-bg" src="img/hero.jpg" width="1200" height="1800" alt="{E(H['alt'])}" fetchpriority="high">
+ <div class="hero-fx" aria-hidden="true">{embers}</div></div>
  <div class="hero-veil">
   <p class="eyebrow">{E(H['eyebrow'])}</p>
   <h1>{E(H['h1'])}</h1>
@@ -228,19 +232,16 @@ home = f"""
 <section id="kavanot" class="wrap narrow" data-tone="cannelle">
  <h2>{E(K['h2'])}</h2>
  <p class="lead">{md(K['intro'])}</p>
- <ul class="kavanot">{''.join(f"""<li class="kav"><h3 class="kav-h"><button class="kav-btn" type="button" aria-expanded="false" aria-controls="kav-{i}">{illu(k)}<span class="kav-t"><span class="kav-title">{E(t1)}</span><span class="kav-prev">{E(pv)}</span></span></button></h3>
+ <div class="kav-wrap"><ul class="kavanot">{''.join(f"""<li class="kav"><h3 class="kav-h"><button class="kav-btn" type="button" aria-expanded="false" aria-controls="kav-{i}">{illu(k)}<span class="kav-t"><span class="kav-title">{E(t1)}</span><span class="kav-prev">{E(pv)}</span></span></button></h3>
   <div class="kav-body" id="kav-{i}"><p>{md(dt)}</p></div></li>""" for i,(k,t1,pv,dt) in enumerate(K['items']))}</ul>
+ <div class="anneau" aria-hidden="true"><svg class="bougie" viewBox="0 0 60 110"><ellipse class="halo-b" cx="30" cy="30" rx="26" ry="28" fill="#F4D9A0" opacity=".55"/><path class="flamme" d="M30 8c7 9 9 15 9 21a9 9 0 0 1-18 0c0-6 2-12 9-21z" fill="#F2A73B"/><path d="M30 20c3 4 4 7 4 10a4 4 0 0 1-8 0c0-3 1-6 4-10z" fill="#FFE2A3"/><rect x="21" y="40" width="18" height="52" rx="4" fill="#FBF3E4" stroke="#C9A878" stroke-width="1.4"/><ellipse cx="30" cy="95" rx="22" ry="5" fill="#E8D5B0"/></svg>
+  {''.join(f'<span class="noeud n{i}" data-k="{i}">{illu(k)}</span>' for i,(k,_a,_b,_c) in enumerate(K['items']))}</div></div>
 </section>
 
 <section class="wrap phrase-wrap" data-tone="parchemin"><blockquote class="phrase"><p>{E(T.PHRASE['txt'])} <em>{E(T.PHRASE['fin'])}</em></p></blockquote></section>
 
 <section id="cartes" class="wrap" data-tone="teinte">
- <div class="cartes-grid"><div class="cartes-jeu">
-  <div class="cartes-intro"><h2>{E(C['h2'])}</h2><p>{E(C['p'])}</p></div>
-  {tirage("")}
-  <p class="note">{E(C['note'])} <a href="kalafim/">עוד על החפיסה</a></p>
-  <p class="jeu-prix">החפיסה המלאה: <strong>{E(S['jeu']['prix'])}</strong> · <a href="{WA_DECK}"{NEW_TAB}>להזמנה בוואטסאפ</a></p>
- </div>{photo("mains-tronc", "", "cartes-ph")}</div>
+ <a class="rappel" href="kalafim/#cartes"><img src="img/dos-lev.jpg?v={VER}" alt="" width="260" height="363" loading="lazy"><span class="rappel-t"><strong>{E(T.TEASER['h'])}</strong><span>{E(T.TEASER['p'])}</span></span><span class="btn">{E(T.TEASER['cta'])}</span></a>
 </section>
 
 <section id="moi" class="wrap" data-tone="parchemin">

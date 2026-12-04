@@ -335,3 +335,42 @@ body{background:#F6F1E6!important}
 .phrase em{display:inline}
 @media (min-width:861px){.phrase p{white-space:nowrap;font-size:clamp(30px,3.4vw,44px)}}
 @media (max-width:860px){.phrase em{display:block}}
+
+/* ---- étincelles du feu (CSS seul, transform + opacity) : la couche reprend le cadrage « cover » de la photo ---- */
+.hero-photo{position:absolute;inset:0;container-type:size;overflow:hidden;--py:.7}
+@media (min-width:861px){.hero-photo{--py:.58}}
+@media (max-width:620px){.hero-photo{--py:1}}
+.hero-fx{position:absolute;aspect-ratio:2/3;width:max(100cqw,66.667cqh);left:calc((100cqw - max(100cqw,66.667cqh))*.5);top:calc((100cqh - max(100cqw,66.667cqh)*1.5)*var(--py));pointer-events:none}
+.hero-fx i{position:absolute;top:69%;width:4px;height:4px;border-radius:50%;background:#ffc37a;box-shadow:0 0 8px 2px rgba(255,150,60,.7);opacity:0;animation:braise var(--d,6s) linear var(--delay,0s) infinite;will-change:transform,opacity}
+@keyframes braise{0%{opacity:0;transform:translate(0,0) scale(1)}12%{opacity:.95}70%{opacity:.5}100%{opacity:0;transform:translate(var(--x,20px),-230px) scale(.3)}}
+@media (prefers-reduced-motion:reduce){.hero-fx{display:none}}
+
+/* ---- anneau des quatre intentions : nos icônes autour de la bougie, dans le sens des aiguilles d'une montre (haut → droite → bas → gauche) ---- */
+.kav-wrap{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
+.anneau{display:none}
+@media (min-width:961px){
+ .kav-wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,70px)}
+ .anneau{display:block;position:relative;width:min(100%,400px);aspect-ratio:1;margin-inline:auto}
+ .anneau::before{content:"";position:absolute;inset:11%;border:1.5px dashed rgba(139,94,60,.35);border-radius:50%}
+ .anneau::after{content:"";position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle,rgba(244,217,160,.5),rgba(244,217,160,0) 70%)}
+ .bougie{position:absolute;inset-block:30% auto;inset-inline:0;margin:auto;width:17%;height:auto;z-index:1;top:30%}
+ .flamme{transform-origin:30px 38px;animation:vacille 3.2s ease-in-out infinite}
+ .halo-b{animation:respire 3.2s ease-in-out infinite}
+ .noeud{position:absolute;width:21%;aspect-ratio:1;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transition:transform .5s,box-shadow .5s,border-color .5s,background .5s;z-index:2}
+ .noeud .illu{width:82%;height:82%}
+ .noeud.n0{top:0;left:50%;margin-left:-10.5%}      /* 1 · haut */
+ .noeud.n1{right:0;top:50%;margin-top:-10.5%}      /* 2 · droite */
+ .noeud.n2{bottom:0;left:50%;margin-left:-10.5%}   /* 3 · bas */
+ .noeud.n3{left:0;top:50%;margin-top:-10.5%}       /* 4 · gauche */
+ .noeud.on{transform:scale(1.14);border-color:rgba(139,94,60,.55);background:#FBF3E9;box-shadow:0 10px 24px rgba(139,94,60,.2)}
+}
+@keyframes vacille{0%,100%{transform:scale(1) rotate(-1.5deg)}30%{transform:scale(.94,1.06) rotate(2deg)}60%{transform:scale(1.04,.96) rotate(-2.5deg)}}
+@keyframes respire{50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.flamme,.halo-b{animation:none}.noeud{transition:none}}
+
+/* ---- rappel des cartes sur l'accueil ---- */
+.rappel{display:flex;align-items:center;gap:clamp(16px,3vw,32px);max-width:760px;margin:0 auto;padding:clamp(16px,2.5vw,26px);background:var(--card);border:1px solid var(--line);border-radius:24px;text-decoration:none;color:var(--ink);box-shadow:0 10px 26px rgba(80,60,30,.08);transition:transform .3s,box-shadow .3s}
+.rappel:hover,.rappel:focus-visible{transform:translateY(-2px);box-shadow:0 16px 32px rgba(80,60,30,.14)}
+.rappel img{width:clamp(72px,12vw,104px);height:auto;border-radius:10px;box-shadow:0 8px 18px rgba(80,60,30,.2);transform:rotate(-4deg);flex:none}
+.rappel-t{display:flex;flex-direction:column;gap:4px;flex:1}.rappel-t strong{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",Georgia,serif;font-size:clamp(21px,2.6vw,28px);font-weight:500}.rappel-t span{color:var(--ink)}
+@media (max-width:600px){.rappel{flex-wrap:wrap}.rappel .btn{width:100%;text-align:center}}
