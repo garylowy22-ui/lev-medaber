@@ -167,6 +167,7 @@ def illu(k):
             f'<g fill="none" stroke="#7A5A2E" color="#7A5A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ILLU[k]}</g></svg>')
 
 # ---------- ACCUEIL ----------
+TEMO = [x for x in json.loads((ROOT/'data/temoignages.json').read_text(encoding='utf-8')).get('items', []) if x.get('consentement') is True and x.get('texte') and x.get('auteur')]
 H, P, MT, K, C, CF, M, I = T.HERO, T.POURQUOI, T.MEETING, T.KAVANOT, T.CARTES, T.CONFIANCE, T.MOI, T.INSCRIPTION
 faq = [(q, fx(a)) for q, a in T.FAQ]
 _JOURS = ["שני","שלישי","רביעי","חמישי","שישי","שבת","ראשון"]; _MOIS = ["","ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"]
@@ -188,6 +189,8 @@ def cercles_html(pre=""):
 cercles = cercles_html(); cercles_sub = cercles_html("../")
 bande = '<div class="bande" aria-hidden="true"><div class="bande-piste">' + ''.join('<ul>' + ''.join(f'<li>{E(w)}</li>' for w in T.BANDE) + '</ul>' for _ in range(2)) + '</div></div>'
 
+_ROT = ["-1.1deg", ".8deg", "-.5deg", "1deg", "-.9deg", ".6deg"]
+voix_html = "" if not TEMO else '<section id="voix" class="wrap" data-tone="parchemin">\n <h2>' + E(T.VOIX['h2']) + '</h2><p class="lead">' + E(T.VOIX['sub']) + '</p>\n <div class="voix">' + "".join(f'<figure class="mot{" mot-fonce" if i == 0 else ""}" style="--rot:{_ROT[i % 6]}"><span class="mot-bande" aria-hidden="true"></span><blockquote>{E(x["texte"])}</blockquote><figcaption>{E(x["auteur"])}</figcaption></figure>' for i, x in enumerate(TEMO)) + '</div>\n</section>'
 home = f"""
 <section class="hero" data-tone="nuit">
  <img class="hero-bg" src="img/hero.jpg" width="1200" height="1800" alt="{E(H['alt'])}" fetchpriority="high">
@@ -242,7 +245,17 @@ home = f"""
 
 <section id="moi" class="wrap" data-tone="parchemin">
  <div class="about"><figure><img src="photo-animateur.jpg" width="900" height="1200" loading="lazy" alt="{E(M['alt'])}"></figure>
- <div><h2>{E(M['h2'])}</h2>{''.join(f'<p>{md(x)}</p>' for x in M['ps'])}</div></div>
+ <div><h2>{E(M['h2'])}</h2>{''.join(f'<p>{md(x)}</p>' for x in M['ps'])}<blockquote class="citation citation-moi">{E(M['citation'])}</blockquote></div></div>
+</section>
+
+{voix_html}
+<section id="pour-qui" class="wrap" data-tone="parchemin">
+ <h2>{E(T.POUR_QUI['h2'])}</h2><p class="lead">{E(T.POUR_QUI['lead'])}</p>
+ <div class="pq">
+  <article class="pq-col pq-oui"><h3>{E(T.POUR_QUI['oui_h'])}</h3><ul>{''.join(f'<li><span class="pq-i" aria-hidden="true">✓</span>{E(x)}</li>' for x in T.POUR_QUI['oui'])}</ul></article>
+  <article class="pq-col pq-non"><h3>{E(T.POUR_QUI['non_h'])}</h3><ul>{''.join(f'<li><span class="pq-i" aria-hidden="true">×</span>{E(x)}</li>' for x in T.POUR_QUI['non'])}</ul>
+   <p class="pq-fin"><strong>{E(T.POUR_QUI['fin'])}</strong></p>{cta(E(T.POUR_QUI['cta']) + " ←", "#harshama")}</article>
+ </div>
 </section>
 
 <section id="confiance" class="wrap" data-tone="parchemin">

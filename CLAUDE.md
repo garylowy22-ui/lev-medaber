@@ -10,3 +10,6 @@
 - **Tout vérifier** : `tools/check.sh [dossier_captures]` (build, SEO, hébreu, navigateur, lenteur au défilement). Doit finir par ✓.
 - **Hébreu** : relu par le relecteur (baba), puis par Gg en dernier. Zéro faux avis, faux chiffre, fausse page locale.
 - **Déploiement** : le workflow Pages part sur `main`.
+
+- **Témoignages** : `data/temoignages.json` (vide). La section « מה שנשאר אחרי שהנר כבה » n'apparaît que s'il y a de vrais retours de participants avec `consentement:true`. Jamais de faux avis, ni de citation attribuée à un participant inventé.
+- **Pour qui / pas pour qui** (« בואו נדבר תכל׳ס ») : accueil, entre « מי מנחה » et la FAQ ; âges et zones repris de `CONFIANCE`, rien d'inventé.

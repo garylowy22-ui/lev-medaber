@@ -74,6 +74,9 @@ for (const [name,vp] of [['mobile',{width:390,height:844}],['desktop',{width:128
   const prixVisible=await pg.evaluate(()=>{const e=document.querySelector('.jeu-prix');return !!e&&e.offsetParent!==null&&e.innerText.includes('89')});
   if(!prixVisible)errs.push(`${name}: prix du jeu (89 ₪) invisible sur l'accueil sans tirage`);
   if(!moi.s||!moi.img||moi.p<3||!moi.nav)errs.push(`${name}: section « מי מנחה » incomplète (${JSON.stringify(moi)})`); if(!moi.mains)errs.push(`${name}: photo des mains absente du bloc des cartes`);
+  const pq=await pg.evaluate(()=>({cit:!!document.querySelector('#moi .citation-moi'),oui:document.querySelectorAll('#pour-qui .pq-oui li').length,non:document.querySelectorAll('#pour-qui .pq-non li').length,voix:document.querySelectorAll('#voix .mot').length,faux:/ESSAI|lorem|test/i.test(document.body.innerText)}));
+  if(!pq.cit||pq.oui<3||pq.non<3)errs.push(`${name}: citation dans « מי מנחה » ou section « pour qui / pas pour qui » incomplète (${JSON.stringify(pq)})`);
+  if(pq.faux)errs.push(`${name}: texte d'essai visible`);   /* la section des témoignages n'existe que s'il y a de vrais retours avec accord (data/temoignages.json) */
 
   // 4. tirage : seul = cartes לב ; en duo = d'abord une carte לב, puis (second temps) une carte הד, côte à côte
   for (const u of ['/','/kalafim/']) {
