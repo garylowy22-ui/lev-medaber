@@ -333,7 +333,7 @@ kal = f"""
   <ul>{''.join(f'<li>{E(x)}</li>' for x in T.KIT['items'])}</ul>
   <p class="jeu-prix" style="text-align:start;margin-inline:0">מחיר הערכה: <strong>{E(S['kit']['prix'])}</strong> · {E(T.KIT['note'])}</p>
   <div class="actions">{cta(f"להזמנת הערכה ({S['kit']['prix']})", WA_KIT)}</div></div>
- <img class="kit-ph" src="../img/kit-maagal-babait.jpg?v={VER}" alt="כריכת הערכה מעגל הקשבה בבית" width="497" height="702" loading="lazy"></div>
+ <img class="kit-ph" src="../img/kit-maagal-babait.jpg?v={VER}" alt="הערכה מודפסת: חוברת מעגל הקשבה בבית וקלפים בגודל אמיתי על שולחן" width="1000" height="667" loading="lazy"></div>
 </section>
 """
 prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי לב מדבר: קלפי שיח למעגל הקשבה","description":"חפיסת קלפי שיח להתנסות בבית, לבד או בזוג, ולטעימה מהשאלות של מעגל הקשבה.","image":BASE+"/img/dos-lev.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}
