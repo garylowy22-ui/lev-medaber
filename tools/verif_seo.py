@@ -27,7 +27,7 @@ class P(HTMLParser):
     def handle_data(s,d):
         if s._t: s.title+=d
         if s._ld: s.ldbuf+=d
-pages = [p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "node_modules" not in p.parts]
+pages = [p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "node_modules" not in p.parts and not p.name.startswith("google")]  # fichier de vérification Search Console exclu
 for f in sorted(pages):
     rel = f.relative_to(ROOT).as_posix(); raw = f.read_text(encoding="utf-8")
     p = P(); p.feed(raw); e = lambda m: errs.append(f"{rel}: {m}")

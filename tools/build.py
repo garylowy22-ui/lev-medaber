@@ -231,7 +231,7 @@ home = f"""
  <div class="split"><div><h2>{E(MT['h2'])}</h2><p>{md(MT['p'])}</p></div>{photo(MT['photo'], "", "meeting-ph")}</div>
 </section>
 
-<section id="kavanot" class="wrap narrow" data-tone="cannelle">
+<section id="kavanot" class="wrap narrow" data-tone="parchemin">
  <h2>{E(K['h2'])}</h2>
  <p class="lead">{md(K['intro'])}</p>
  <div class="kav-wrap"><ul class="kavanot">{''.join(f"""<li class="kav"><h3 class="kav-h"><button class="kav-btn" type="button" aria-expanded="false" aria-controls="kav-{i}">{illu(k)}<span class="kav-t"><span class="kav-title">{E(t1)}</span><span class="kav-prev">{E(pv)}</span></span></button></h3>
@@ -240,19 +240,19 @@ home = f"""
   {''.join(f'<span class="noeud n{i}" data-k="{i}">{illu(k)}</span>' for i,(k,_a,_b,_c) in enumerate(K['items']))}</div></div>
 </section>
 
-<section class="wrap phrase-wrap" data-tone="parchemin"><blockquote class="phrase"><p>{E(T.PHRASE['txt'])} <em>{E(T.PHRASE['fin'])}</em></p></blockquote></section>
+<section class="wrap phrase-wrap" data-tone="teinte"><blockquote class="phrase"><p>{E(T.PHRASE['txt'])} <em>{E(T.PHRASE['fin'])}</em></p></blockquote></section>
 
-<section id="cartes" class="wrap" data-tone="teinte">
+<section id="cartes" class="wrap" data-tone="parchemin">
  <a class="rappel" href="kalafim/#cartes"><img src="img/dos-lev.jpg?v={VER}" alt="" width="260" height="363" loading="lazy"><span class="rappel-t"><strong>{E(T.TEASER['h'])}</strong><span>{E(T.TEASER['p'])}</span></span><span class="btn">{E(T.TEASER['cta'])}</span></a>
 </section>
 
-<section id="moi" class="wrap" data-tone="parchemin">
+<section id="moi" class="wrap" data-tone="teinte">
  <div class="about"><figure><img src="photo-animateur.jpg" width="900" height="1200" loading="lazy" alt="{E(M['alt'])}"></figure>
  <div><h2>{E(M['h2'])}</h2>{''.join(f'<p>{md(x)}</p>' for x in M['ps'])}<blockquote class="citation citation-moi">{E(M['citation'])}</blockquote></div></div>
 </section>
 
 {voix_html}
-<section id="pour-qui" class="wrap" data-tone="parchemin">
+<section id="pour-qui" class="wrap" data-tone="teinte">
  <h2>{E(T.POUR_QUI['h2'])}</h2><p class="lead">{E(T.POUR_QUI['lead'])}</p>
  <div class="pq">
   <article class="pq-col pq-oui"><h3>{E(T.POUR_QUI['oui_h'])}</h3><ul>{''.join(f'<li><span class="pq-i" aria-hidden="true">✓</span>{E(x)}</li>' for x in T.POUR_QUI['oui'])}</ul></article>

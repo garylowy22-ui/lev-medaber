@@ -2,7 +2,7 @@
 :root{--paper:#F6F1E6;--tint:#F6F1E6;--cannelle:#F6F1E6;--card:#FCF9F2;--ink:#26221E;--soft:#4A433D;--cin:#8B5E3C;--forest:#46593B;--forest-d:#3a4a31;--ochre:#8a5f1c;--gold:#C49545;--terra:#C86D44;--line:rgba(139,94,60,.18);--rose-d:#8c4f4a;--sage-d:#46593B;--r:16px;--bg:var(--paper)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Heebo","Assistant","Noto Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);overflow-x:hidden}
+body{margin:0;font-family:"Heebo","Assistant","Noto Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,.logo,.num{font-family:"Frank Ruhl Libre","Noto Serif Hebrew","David Libre",Georgia,serif;font-weight:400;line-height:1.2;color:var(--ink)}
 h1{font-size:clamp(32px,5vw,54px);margin:.15em 0 .35em;letter-spacing:-.01em}
 h2{font-size:clamp(28px,3.8vw,42px);margin:0 0 .5em}
@@ -22,7 +22,8 @@ main p{max-width:65ch}
 .narrow{max-width:760px}
 main{display:block}
 /* en-tête */
-header.top{position:sticky;top:0;z-index:30;background:rgba(246,241,230,.96);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:30;background:rgba(246,241,230,.97);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.top.scrolled{box-shadow:0 6px 22px rgba(44,42,37,.10)}
 header.top nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px 22px;padding:8px 22px;flex-wrap:nowrap}
 .logo{display:flex;align-items:center;gap:10px;font-size:26px;color:var(--forest);text-decoration:none;margin-inline-end:auto;white-space:nowrap}
 .logo-img{display:block;height:54px;width:auto}
@@ -379,3 +380,11 @@ body{background:#F6F1E6!important}
 .hero h1 .h1-l{display:block}
 .hero h1 .h1-coeur{display:block;width:32px;height:32px;margin:.12em auto .1em;opacity:.95}
 .pied-coeur{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-inline-end:6px}
+
+/* Bandes de sections : fonds alternés pleine largeur */
+[data-tone="teinte"]{--bg:#EDE3D0}
+[data-tone="cannelle"]{--bg:#F2E3D1}
+main>section[data-tone]:not(.hero){position:relative;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+main>section[data-tone="teinte"]::before,main>section[data-tone="teinte"]::after,main>section[data-tone="cannelle"]::before{content:"";position:absolute;inset-inline:-100vmax;height:1px;background:var(--line);pointer-events:none}
+main>section[data-tone="teinte"]::before,main>section[data-tone="cannelle"]::before{top:0}
+main>section[data-tone="teinte"]::after{bottom:0}

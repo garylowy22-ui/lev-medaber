@@ -111,3 +111,5 @@ var until=0,loop=false,lastC=0;function frame(t){if(t-lastC>90){lastC=t;check()}
 function req(){until=performance.now()+900;if(!loop){loop=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);document.addEventListener('transitionend',req,true);document.addEventListener('load',req,true);if('ResizeObserver' in window){new ResizeObserver(req).observe(document.body)}document.addEventListener('click',function(){setTimeout(req,50)});req();
 })();
+
+(function(){var h=document.querySelector("header.top");if(!h)return;var f=function(){h.classList.toggle("scrolled",window.scrollY>8)};f();window.addEventListener("scroll",f,{passive:true})})();
