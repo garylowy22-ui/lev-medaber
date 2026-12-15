@@ -385,3 +385,7 @@ body{background:#F6F1E6!important}
 [data-tone="teinte"]{--bg:#EDE3D0}
 [data-tone="cannelle"]{--bg:#F2E3D1}
 main>section[data-tone]:not(.hero){position:relative;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+
+/* ערכה להדפסה */
+.kit-ph{display:block;width:100%;max-width:560px;height:auto;margin-inline:auto;border-radius:10px}
+#erka ul{padding-inline-start:1.2em;margin:.6em 0 1em}

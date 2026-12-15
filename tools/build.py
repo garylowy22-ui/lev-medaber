@@ -18,6 +18,7 @@ WA_D = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.1
 
 def wa(txt): return f"https://wa.me/{S['whatsapp']}?text={quote(txt)}"
 WA_JOIN = wa("שלום, אשמח לשמוע על המעגלים")
+WA_KIT = wa("שלום, אני רוצה את הערכה להדפסה ״מעגל הקשבה בבית״")
 WA_DECK = wa("שלום, אני רוצה להזמין את חפיסת הקלפים למעגל הקשבה")
 def jl(o): return '<script type="application/ld+json">'+json.dumps(o, ensure_ascii=False)+'</script>'
 def icon_wa(sz=22): return f'<svg viewBox="0 0 24 24" width="{sz}" height="{sz}" aria-hidden="true" focusable="false"><path fill="currentColor" d="{WA_D}"/></svg>'
@@ -326,6 +327,13 @@ kal = f"""
   <p class="jeu-prix" style="text-align:start;margin-inline:0">מחיר החפיסה: <strong>{E(S['jeu']['prix'])}</strong></p>
   <div class="actions">{cta(f"להזמנת החפיסה ({S['jeu']['prix']})", WA_DECK)}{cta("למעגלים", "../maagalim/", "ghost")}</div></div>
  {photo("circle-cards-altar", "../", "meeting-ph")}</div>
+</section>
+<section id="erka" class="wrap" data-tone="parchemin">
+ <div class="split"><div><h2>{E(T.KIT['h2'])}</h2><p>{md(T.KIT['p'])}</p>
+  <ul>{''.join(f'<li>{E(x)}</li>' for x in T.KIT['items'])}</ul>
+  <p class="jeu-prix" style="text-align:start;margin-inline:0">מחיר הערכה: <strong>{E(S['kit']['prix'])}</strong> · {E(T.KIT['note'])}</p>
+  <div class="actions">{cta(f"להזמנת הערכה ({S['kit']['prix']})", WA_KIT)}</div></div>
+ <img class="kit-ph" src="../img/kit-maagal-babait.jpg?v={VER}" alt="כריכת הערכה מעגל הקשבה בבית" width="497" height="702" loading="lazy"></div>
 </section>
 """
 prod = {"@context":"https://schema.org","@type":"Product","name":"קלפי לב מדבר: קלפי שיח למעגל הקשבה","description":"חפיסת קלפי שיח להתנסות בבית, לבד או בזוג, ולטעימה מהשאלות של מעגל הקשבה.","image":BASE+"/img/dos-lev.jpg","brand":{"@type":"Brand","name":NOM},"url":BASE+"/kalafim/"}
