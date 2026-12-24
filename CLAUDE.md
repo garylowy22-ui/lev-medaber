@@ -11,5 +11,6 @@
 - **Hébreu** : relu par le relecteur (baba), puis par Gg en dernier. Zéro faux avis, faux chiffre, fausse page locale.
 - **Déploiement** : le workflow Pages part sur `main`.
 
-- **Témoignages** : `data/temoignages.json` (vide). La section « מה שנשאר אחרי שהנר כבה » n'apparaît que s'il y a de vrais retours de participants avec `consentement:true`. Jamais de faux avis, ni de citation attribuée à un participant inventé.
+- **Témoignages** : `data/temoignages.json` : 3 VRAIS retours de participants, vrais noms tels que donnés par Gg (confirmé 12/2026), section visible. La section « מה שנשאר אחרי שהנר כבה » n'apparaît que s'il y a de vrais retours de participants avec `consentement:true`. Jamais de faux avis, ni de citation attribuée à un participant inventé.
 - **Pour qui / pas pour qui** (« בואו נדבר תכל׳ס ») : accueil, entre « מי מנחה » et la FAQ ; âges et zones repris de `CONFIANCE`, rien d'inventé.
+- **Barre fixe d'inscription** : bas d'écran, après le hero, masquée devant `#harshama` et quand le menu est ouvert. Date prise dans `data/site.json`. Aucun nombre de places affiché (pas de fausse rareté).

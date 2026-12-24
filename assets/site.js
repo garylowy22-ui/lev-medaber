@@ -113,3 +113,16 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);add
 })();
 
 (function(){var h=document.querySelector("header.top");if(!h)return;var f=function(){h.classList.toggle("scrolled",window.scrollY>8)};f();window.addEventListener("scroll",f,{passive:true})})();
+
+(function(){
+/* barre d'inscription : apparaît après le hero, disparaît devant le formulaire. Un seul test au franchissement du seuil, pas de calcul par image. */
+var b=document.getElementById('barre');if(!b)return;
+var past=false,inForm=false,t=0;
+function show(){var on=past&&!inForm;if(on&&b.hidden){b.hidden=false;void b.offsetWidth}b.classList.toggle('on',on);document.body.classList.toggle('has-barre',on);b.toggleAttribute('inert',!on)}
+if('IntersectionObserver' in window){
+ var top=document.querySelector('.hero')||document.querySelector('main');
+ new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;show()}).observe(top);
+ var fm=document.getElementById('harshama');if(fm)new IntersectionObserver(function(es){inForm=es[0].isIntersecting;show()},{rootMargin:'0px 0px -20% 0px'}).observe(fm);
+}else{past=true;show()}
+b.setAttribute('inert','');
+})();

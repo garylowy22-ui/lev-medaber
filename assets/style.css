@@ -385,3 +385,16 @@ body{background:#F6F1E6!important}
 [data-tone="teinte"]{--bg:#EDE3D0}
 [data-tone="cannelle"]{--bg:#F2E3D1}
 main>section[data-tone]:not(.hero){position:relative;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+
+/* barre fixe de la prochaine séance : fine, apparaît après le hero, se range devant le formulaire */
+.barre{position:fixed;inset-inline:0;bottom:0;z-index:24;display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--forest-d);color:#F6F1E6;box-shadow:0 -4px 18px rgba(44,42,37,.18);transform:translateY(110%);transition:transform .35s ease}
+.barre[hidden]{display:none}
+.barre.on{transform:none}
+.barre p{margin:0;font-size:16px;line-height:1.3}.barre strong{font-weight:600}
+.barre .btn{min-height:40px;padding:7px 22px;font-size:16px;background:#F6F1E6;color:var(--forest-d);border-color:#F6F1E6;flex:none}
+.barre .btn:hover{background:#fff;color:var(--forest-d)}
+.barre .btn:focus-visible{outline:3px solid #F6F1E6;outline-offset:3px}
+body.has-barre .wa{bottom:calc(72px + env(safe-area-inset-bottom))}
+body.menu-open .barre{transform:translateY(110%)}
+@media (max-width:560px){.barre p span{display:none}.barre{justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){.barre{transition:none}}

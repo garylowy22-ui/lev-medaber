@@ -111,6 +111,7 @@ def page(path, title, desc, body, ld=(), prio="0.7", nav=""):
 <p>חלק מהתמונות: <bdi>Pexels (Pexels License)</bdi> · שאר הצילומים מהמעגלים עצמם</p>
 <p><img src="{up}assets/coeur.png?v={VER}" width="22" height="22" alt="" class="pied-coeur" loading="lazy"> © {S['annee']} {NOM}</p>
 </footer>
+<div class="barre" id="barre" role="region" aria-label="המעגל הקרוב" hidden><p><strong>מעגל גברים מ-{BAR_DATE}</strong><span> · {CH['rencontres']} מפגשים · דאנה</span></p><a class="btn" href="{home}#harshama">להרשמה</a></div>
 <a class="wa" href="{WA_JOIN}"{NEW_TAB} aria-label="לשאול שאלה בוואטסאפ" title="לשאול שאלה בוואטסאפ">{icon_wa(28)}</a>
 <script src="{up}assets/site.js?v={VER}" defer></script>
 </body>
@@ -173,6 +174,7 @@ faq = [(q, fx(a)) for q, a in T.FAQ]
 _JOURS = ["שני","שלישי","רביעי","חמישי","שישי","שבת","ראשון"]; _MOIS = ["","ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"]
 import datetime as _dt
 _d = _dt.date.fromisoformat(CH["date_iso"])
+BAR_DATE = f"{_d.day} ב{_MOIS[_d.month]}"
 _IC = {"clock":'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',"pin":'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',"gift":'<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7S10 2 7.5 3.5 8 7 12 7zm0 0s2-5 4.5-3.5S16 7 12 7z"/>'}
 def ico(k): return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_IC[k]}</svg>'
 def prochain(pre=""):
